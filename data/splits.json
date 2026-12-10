@@ -1,0 +1,8 @@
+{
+  "seed": 0,
+  "train": [
+    "sum_array"
+  ],
+  "val": [],
+  "test": []
+}
