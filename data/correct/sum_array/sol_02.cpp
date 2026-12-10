@@ -2,14 +2,17 @@
 using namespace std;
 
 int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
     int n;
-    scanf("%d", &n);
+    cin >> n;
     int s = 0;
     for (int i = 0; i < n; i++) {
         long long x;
-        scanf("%lld", &x);
+        cin >> x;
         s += x;
     }
-    printf("%d\n", s);
+    cout << s << '\n';
     return 0;
 }
