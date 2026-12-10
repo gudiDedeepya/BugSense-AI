@@ -1,0 +1,232 @@
+"""Tests for the end-to-end dataset pipeline."""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import src.pipeline as pipeline
+from src.pipeline import check_reference, main, run_pipeline
+from src.stress import load_generator
+
+
+_GENERATOR_SOURCE = """def generate() -> str:
+    \"\"\"Return a small input for the test program.\"\"\"
+    return "1\\n"
+"""
+_VALID_SOLUTION = """#include <iostream>
+int main() {
+    long long value;
+    std::cin >> value;
+    std::cout << value << '\\n';
+}
+"""
+
+
+def _create_problem(
+    base_dir: Path,
+    name: str,
+    solution: str = _VALID_SOLUTION,
+    generator: str = _GENERATOR_SOURCE,
+) -> None:
+    """Create one fake problem's solution and generator files."""
+    solution_dir = base_dir / "data" / "correct" / name
+    generator_dir = base_dir / "data" / "generators"
+    solution_dir.mkdir(parents=True, exist_ok=True)
+    generator_dir.mkdir(parents=True, exist_ok=True)
+    (solution_dir / "sol_01.cpp").write_text(solution, encoding="utf-8")
+    if generator is not None:
+        (generator_dir / f"{name}.py").write_text(generator, encoding="utf-8")
+
+
+def _write_solution(base_dir: Path, problem: str, filename: str, source: str) -> Path:
+    """Write an additional solution for a test problem."""
+    solution_path = base_dir / "data" / "correct" / problem / filename
+    solution_path.write_text(source, encoding="utf-8")
+    return solution_path
+
+
+def _solution_with_result(expression: str) -> str:
+    """Return a C++ solution that prints an expression based on its input."""
+    return f"""#include <iostream>
+int main() {{
+    int value;
+    std::cin >> value;
+    std::cout << {expression} << '\\n';
+}}
+"""
+
+
+def test_missing_generator_is_skipped_with_warning(
+    tmp_path: Path, capsys: Any
+) -> None:
+    """Skip a problem without a matching generator."""
+    _create_problem(tmp_path, "missing", generator=None)
+
+    result = run_pipeline(
+        tmp_path, problems=["missing"], trials=2, seed=0, skip_build=True
+    )
+
+    assert result["problems"][0].solutions_used == 0
+    assert "generator not found" in capsys.readouterr().out
+
+
+def test_nondeterministic_solution_fails_self_check(tmp_path: Path) -> None:
+    """Reject a solution whose output changes between repeated runs."""
+    nondeterministic = """#include <cstdlib>
+#include <ctime>
+#include <iostream>
+    #include <sys/time.h>
+int main() {
+        timeval now{};
+        gettimeofday(&now, nullptr);
+        std::srand(static_cast<unsigned int>(std::time(nullptr) ^ now.tv_usec));
+    std::cout << std::rand() << '\\n';
+}
+"""
+    _create_problem(tmp_path, "randomized", solution=nondeterministic)
+    generate = load_generator(tmp_path / "data" / "generators" / "randomized.py")
+
+    usable, excluded = check_reference(
+        "randomized", tmp_path, generate, trials=1, timeout=3.0
+    )
+
+    assert usable == []
+    assert excluded == [tmp_path / "data" / "correct" / "randomized" / "sol_01.cpp"]
+
+
+def test_three_solutions_exclude_only_the_minority_solution(
+    tmp_path: Path, capsys: Any
+) -> None:
+    """Use per-input majority outputs and reject only the dissenting solution."""
+    _create_problem(tmp_path, "three")
+    second = _write_solution(
+        tmp_path, "three", "sol_02.cpp", _solution_with_result("value")
+    )
+    third = _write_solution(
+        tmp_path, "three", "sol_03.cpp", _solution_with_result("value + 1")
+    )
+    generate = load_generator(tmp_path / "data" / "generators" / "three.py")
+
+    accepted, excluded = check_reference(
+        "three", tmp_path, generate, trials=1
+    )
+
+    assert [path.name for path in accepted] == ["sol_01.cpp", "sol_02.cpp"]
+    assert excluded == [third]
+    output = capsys.readouterr().out
+    assert "excluding sol_03.cpp" in output
+    assert "input='1\\n'" in output
+    assert "majority='1'" in output
+    assert second in accepted
+
+
+def test_two_disagreeing_solutions_are_both_excluded(
+    tmp_path: Path, capsys: Any
+) -> None:
+    """Reject both programs when two valid solutions cannot arbitrate."""
+    _create_problem(tmp_path, "two")
+    second = _write_solution(
+        tmp_path, "two", "sol_02.cpp", _solution_with_result("value + 1")
+    )
+    generate = load_generator(tmp_path / "data" / "generators" / "two.py")
+
+    accepted, excluded = check_reference(
+        "two", tmp_path, generate, trials=1
+    )
+
+    assert accepted == []
+    assert [path.name for path in excluded] == ["sol_01.cpp", "sol_02.cpp"]
+    output = capsys.readouterr().out
+    assert "problem two: solutions disagree and cannot be arbitrated; fix or remove one" in output
+    assert "input='1\\n'" in output
+    assert "sol_01.cpp='1\\n'" in output
+    assert "sol_02.cpp='2\\n'" in output
+    assert second in excluded
+
+
+def test_keep_disagreeing_preserves_both_solutions_and_cli_flag(
+    tmp_path: Path, monkeypatch: Any, capsys: Any
+) -> None:
+    """Keep disagreements with the override and ensure the CLI forwards it."""
+    _create_problem(tmp_path, "keep")
+    second = _write_solution(
+        tmp_path, "keep", "sol_02.cpp", _solution_with_result("value + 1")
+    )
+    generate = load_generator(tmp_path / "data" / "generators" / "keep.py")
+
+    accepted, excluded = check_reference(
+        "keep", tmp_path, generate, trials=1, keep_disagreeing=True
+    )
+
+    assert [path.name for path in accepted] == ["sol_01.cpp", "sol_02.cpp"]
+    assert excluded == []
+    assert "kept by --keep-disagreeing" in capsys.readouterr().out
+
+    captured: dict[str, Any] = {}
+
+    def fake_run_pipeline(base_dir: Path, **options: Any) -> dict[str, Any]:
+        """Capture CLI options without running the repository pipeline."""
+        captured.update(options)
+        return {}
+
+    monkeypatch.setattr(pipeline, "run_pipeline", fake_run_pipeline)
+    assert main(["--problems", "keep", "--keep-disagreeing"]) == 0
+    assert captured["keep_disagreeing"] is True
+    assert second.exists()
+
+
+def test_valid_problem_generates_and_validates_mutants(
+    tmp_path: Path, capsys: Any
+) -> None:
+    """Run a valid problem through mutant generation and validation."""
+    _create_problem(tmp_path, "tiny")
+
+    result = run_pipeline(
+        tmp_path, problems=["tiny"], trials=2, seed=0, skip_build=True
+    )
+
+    mutant_dir = tmp_path / "data" / "mutants" / "tiny"
+    assert result["problems"][0].mutants_generated > 0
+    problem_result = result["problems"][0]
+    assert problem_result.compile_calls == 3
+    assert problem_result.program_launches == 104
+    assert problem_result.launches_saved == (
+        problem_result.mutants_generated * 2 * 2 - 4
+    )
+    assert problem_result.input_generation_seconds > 0
+    summary = capsys.readouterr().out
+    assert "(3 compiles)" in summary
+    assert "(104 launches)" in summary
+    assert "input gen" in summary
+    assert (mutant_dir / "meta.jsonl").is_file()
+    assert (mutant_dir / "validated.jsonl").is_file()
+    records = [
+        json.loads(line)
+        for line in (mutant_dir / "validated.jsonl").read_text(
+            encoding="utf-8"
+        ).splitlines()
+    ]
+    assert records
+
+
+def test_error_in_one_problem_does_not_stop_the_next(tmp_path: Path) -> None:
+    """Continue processing after a generator raises for one problem."""
+    broken_generator = """def generate() -> str:
+    \"\"\"Raise to simulate a broken problem generator.\"\"\"
+    raise RuntimeError("generator failed")
+"""
+    _create_problem(tmp_path, "broken", generator=broken_generator)
+    _create_problem(tmp_path, "healthy")
+
+    result = run_pipeline(
+        tmp_path,
+        problems=["broken", "healthy"],
+        trials=2,
+        seed=0,
+        skip_build=True,
+    )
+
+    assert result["problems"][0].error is not None
+    assert result["problems"][1].error is None
+    assert result["problems"][1].mutants_generated > 0
+    assert (tmp_path / "data" / "mutants" / "healthy" / "validated.jsonl").exists()

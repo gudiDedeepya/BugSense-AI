@@ -1,6 +1,7 @@
 import importlib.util
 import os
 import tempfile
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,44 @@ def _unique_executable(source: Path) -> Path:
     return Path(name)
 
 
+def _generate_timed(
+    generate: Callable[[], str], timings: dict[str, float | int] | None
+) -> str:
+    """Generate one input and optionally accumulate its execution time."""
+    if timings is None:
+        return generate()
+    started = time.perf_counter()
+    try:
+        return generate()
+    finally:
+        timings["input_generation_seconds"] = (
+            float(timings.get("input_generation_seconds", 0.0))
+            + time.perf_counter()
+            - started
+        )
+
+
+def _run_timed(
+    executable: Path,
+    input_text: str,
+    timeout: float,
+    timings: dict[str, float | int] | None,
+) -> tuple[str, str]:
+    """Run one executable and optionally accumulate time and launch count."""
+    if timings is None:
+        return run_exe(executable, input_text, timeout=timeout)
+    started = time.perf_counter()
+    try:
+        return run_exe(executable, input_text, timeout=timeout)
+    finally:
+        timings["run_seconds"] = (
+            float(timings.get("run_seconds", 0.0))
+            + time.perf_counter()
+            - started
+        )
+        timings["program_launches"] = int(timings.get("program_launches", 0)) + 1
+
+
 def run_trials(
     ref_exe: Path,
     test_exe: Path,
@@ -36,6 +75,7 @@ def run_trials(
     trials: int,
     stop_on_fail: bool,
     timeout: float = 2.0,
+    timings: dict[str, float | int] | None = None,
 ) -> dict[str, Any]:
     """Compare two executables on generated inputs and report trial failures."""
     trials_run = 0
@@ -44,9 +84,11 @@ def run_trials(
     first_fail: dict[str, Any] | None = None
 
     for trial in range(trials):
-        input_text = generate()
-        reference_status, expected = run_exe(ref_exe, input_text, timeout=timeout)
-        status, actual = run_exe(test_exe, input_text, timeout=timeout)
+        input_text = _generate_timed(generate, timings)
+        reference_status, expected = _run_timed(
+            ref_exe, input_text, timeout, timings
+        )
+        status, actual = _run_timed(test_exe, input_text, timeout, timings)
         trials_run += 1
         output_differs = (
             reference_status == "ok"

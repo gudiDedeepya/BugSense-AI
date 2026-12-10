@@ -1,5 +1,5 @@
 id,problem_id,parent,category,operator,line,failure_rate,code,split
-m000001,sum_array,data/correct/sum_array/sol_01.cpp,integer_overflow,narrow_decl_type,10,0.5733333333333334,"#include <bits/stdc++.h>
+m000001,sum_array,data/correct/sum_array/sol_01.cpp,integer_overflow,narrow_decl_type,10,0.55,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {

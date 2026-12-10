@@ -32,7 +32,7 @@
 
 | Category         | Mean failure rate |
 | ---------------- | ----------------- |
-| integer_overflow | 0.573333          |
+| integer_overflow | 0.550000          |
 
 ## Skipped and dropped items
 
