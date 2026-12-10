@@ -4,7 +4,7 @@
 
 | Split | Rows |
 | ----- | ---- |
-| train | 1    |
+| train | 5    |
 | val   | 0    |
 | test  | 0    |
 
@@ -13,12 +13,16 @@
 | Category         | Train | Val | Test | Total |
 | ---------------- | ----- | --- | ---- | ----- |
 | integer_overflow | 1     | 0   | 0    | 1     |
+| off_by_one       | 4     | 0   | 0    | 4     |
 
 ## Rows per operator
 
 | Operator         | Rows |
 | ---------------- | ---- |
+| flip_boundary    | 1    |
 | narrow_decl_type | 1    |
+| shift_loop_bound | 2    |
+| shift_loop_start | 1    |
 
 ## Problems per split
 
@@ -33,12 +37,13 @@
 | Category         | Mean failure rate |
 | ---------------- | ----------------- |
 | integer_overflow | 0.550000          |
+| off_by_one       | 1.000000          |
 
 ## Skipped and dropped items
 
 | Counter                | Count |
 | ---------------------- | ----- |
-| records_read           | 2     |
+| records_read           | 6     |
 | skipped_unvalidated    | 1     |
 | skipped_missing_file   | 0     |
 | dropped_label_conflict | 0     |
@@ -46,4 +51,4 @@
 
 ## Low-support warning
 
-**Warning:** Categories with fewer than 20 rows in train: integer_overflow
+**Warning:** Categories with fewer than 20 rows in train: integer_overflow, off_by_one

@@ -6,14 +6,19 @@ be handled later.
 """
 
 import argparse
-import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
 from tree_sitter import Node
 
-from src.mutators.base import Mutant, has_syntax_errors, parse_cpp, replace_range
+from src.mutators.base import (
+    Mutant,
+    has_syntax_errors,
+    parse_cpp,
+    replace_range,
+    write_mutants,
+)
 
 
 CATEGORY = "integer_overflow"
@@ -184,34 +189,17 @@ def main() -> int:
     source_path: Path = args.source
     source = source_path.read_text(encoding="utf-8")
     mutants = generate_mutants(source)
-    problem_name = source_path.parent.name
-    output_dir = Path("data") / "mutants" / problem_name
-    output_dir.mkdir(parents=True, exist_ok=True)
-    metadata_path = output_dir / "meta.jsonl"
+    output_paths = write_mutants(source_path, mutants, CATEGORY)
 
-    entries: list[tuple[Path, Mutant]] = []
-    with metadata_path.open("a", encoding="utf-8") as metadata_file:
-        for index, mutant in enumerate(mutants, start=1):
-            output_path = output_dir / (
-                f"{source_path.stem}__{CATEGORY}__{index}.cpp"
-            )
-            output_path.write_text(mutant.source, encoding="utf-8")
-            entry = {
-                "file": output_path.as_posix(),
-                "category": mutant.category,
-                "operator": mutant.operator,
-                "line": mutant.line,
-                "original_snippet": mutant.original_snippet,
-                "mutated_snippet": mutant.mutated_snippet,
-                "parent": source_path.as_posix(),
-            }
-            metadata_file.write(json.dumps(entry) + "\n")
-            entries.append((output_path, mutant))
-
-    print(f"Created {len(entries)} {CATEGORY} mutant(s)")
+    print(f"Created {len(output_paths)} {CATEGORY} mutant(s)")
     print(f"{'No.':<5} {'Operator':<18} {'Line':<6} File")
-    for index, (output_path, mutant) in enumerate(entries, start=1):
-        print(f"{index:<5} {mutant.operator:<18} {mutant.line:<6} {output_path}")
+    for index, (output_path, mutant) in enumerate(
+        zip(output_paths, mutants), start=1
+    ):
+        print(
+            f"{index:<5} {mutant.operator:<18} {mutant.line:<6} "
+            f"{output_path.as_posix()}"
+        )
     return 0
 
 

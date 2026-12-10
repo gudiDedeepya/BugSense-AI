@@ -17,3 +17,75 @@ int main() {
     cout << s << '\n';
     return 0;
 }",train
+m000002,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 0; i <= n; i++) {
+        long long x;
+        cin >> x;
+        s += x;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
+m000003,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_start,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 1; i < n; i++) {
+        long long x;
+        cin >> x;
+        s += x;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
+m000004,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 0; i < (n - 1); i++) {
+        long long x;
+        cin >> x;
+        s += x;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
+m000005,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 0; i < (n + 1); i++) {
+        long long x;
+        cin >> x;
+        s += x;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
