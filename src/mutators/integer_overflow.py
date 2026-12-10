@@ -1,0 +1,219 @@
+"""Generate single-edit integer-overflow mutants.
+
+Known limitation: sources containing printf/scanf format strings, or common
+integer aliases/macros, are skipped; format specifiers and type aliases will
+be handled later.
+"""
+
+import argparse
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterator
+
+from tree_sitter import Node
+
+from src.mutators.base import Mutant, has_syntax_errors, parse_cpp, replace_range
+
+
+CATEGORY = "integer_overflow"
+_SKIP_MARKERS = (
+    "scanf",
+    "printf",
+    "%lld",
+    "#define int long long",
+    "typedef long long",
+    "using ll",
+)
+_WIDE_TYPES = {"long long", "long long int", "int64_t", "long"}
+_DECLARATION_NODES = {
+    "declaration",
+    "field_declaration",
+    "for_range_declaration",
+    "parameter_declaration",
+}
+
+
+@dataclass(frozen=True)
+class Site:
+    """A byte range and replacement for one mutation site."""
+
+    start_byte: int
+    end_byte: int
+    operator: str
+    snippet: str
+    replacement: str
+
+
+def _walk(node: Node) -> Iterator[Node]:
+    """Yield a syntax-tree node and all of its descendants."""
+    yield node
+    for child in node.named_children:
+        yield from _walk(child)
+
+
+def _contains_function_declarator(node: Node) -> bool:
+    """Return whether a declaration declares a function rather than a variable."""
+    return any(descendant.type == "function_declarator" for descendant in _walk(node))
+
+
+def _site(
+    source_bytes: bytes, node: Node, operator: str, replacement: str
+) -> Site:
+    """Build a mutation site from a syntax node and replacement text."""
+    return Site(
+        start_byte=node.start_byte,
+        end_byte=node.end_byte,
+        operator=operator,
+        snippet=source_bytes[node.start_byte : node.end_byte].decode("utf-8"),
+        replacement=replacement,
+    )
+
+
+def _declaration_sites(source_bytes: bytes, root: Node) -> list[Site]:
+    """Find wide types used in variables and function parameters."""
+    sites: list[Site] = []
+    for node in _walk(root):
+        if node.type not in _DECLARATION_NODES:
+            continue
+        if node.type != "parameter_declaration" and _contains_function_declarator(node):
+            continue
+        for child in node.named_children:
+            if child.type not in {"primitive_type", "sized_type_specifier", "type_identifier"}:
+                continue
+            type_text = source_bytes[child.start_byte : child.end_byte].decode("utf-8")
+            if type_text in _WIDE_TYPES:
+                sites.append(_site(source_bytes, child, "narrow_decl_type", "int"))
+    return sites
+
+
+def _cast_sites(source_bytes: bytes, root: Node) -> list[Site]:
+    """Find explicit casts to a supported wide integer type."""
+    sites: list[Site] = []
+    for node in _walk(root):
+        if node.type != "cast_expression":
+            continue
+        type_node = next(
+            (child for child in node.named_children if child.type == "type_descriptor"),
+            None,
+        )
+        operand = next(
+            (child for child in node.named_children if child.type != "type_descriptor"),
+            None,
+        )
+        if type_node is None or operand is None:
+            continue
+        type_text = source_bytes[type_node.start_byte : type_node.end_byte].decode("utf-8")
+        if type_text not in _WIDE_TYPES:
+            continue
+        replacement = source_bytes[operand.start_byte : operand.end_byte].decode("utf-8")
+        sites.append(_site(source_bytes, node, "drop_ll_cast", replacement))
+    return sites
+
+
+def _leading_literal_sites(source_bytes: bytes, root: Node) -> list[Site]:
+    """Find products whose left operand is the widening literal 1LL or 1ll."""
+    sites: list[Site] = []
+    for node in _walk(root):
+        if node.type != "binary_expression":
+            continue
+        if not any(child.type == "*" for child in node.children):
+            continue
+        named_children = node.named_children
+        if len(named_children) < 2 or named_children[0].type != "number_literal":
+            continue
+        literal = source_bytes[
+            named_children[0].start_byte : named_children[0].end_byte
+        ]
+        if literal not in {b"1LL", b"1ll"}:
+            continue
+        replacement = source_bytes[
+            named_children[1].start_byte : named_children[1].end_byte
+        ].decode("utf-8")
+        sites.append(_site(source_bytes, node, "drop_ll_cast", replacement))
+    return sites
+
+
+def find_sites(source: str) -> list[Site]:
+    """Find eligible one-edit integer-overflow mutation sites."""
+    if any(marker in source for marker in _SKIP_MARKERS):
+        return []
+
+    source_bytes = source.encode("utf-8")
+    root = parse_cpp(source).root_node
+    return (
+        _declaration_sites(source_bytes, root)
+        + _cast_sites(source_bytes, root)
+        + _leading_literal_sites(source_bytes, root)
+    )
+
+
+def apply_site(source: str, site: Site) -> Mutant:
+    """Apply one mutation site and return its source and edit metadata."""
+    source_bytes = source.encode("utf-8")
+    mutated_source = replace_range(
+        source_bytes, site.start_byte, site.end_byte, site.replacement
+    )
+    line = source_bytes[: site.start_byte].count(b"\n") + 1
+    return Mutant(
+        source=mutated_source,
+        category=CATEGORY,
+        operator=site.operator,
+        line=line,
+        original_snippet=site.snippet,
+        mutated_snippet=site.replacement,
+    )
+
+
+def generate_mutants(source: str) -> list[Mutant]:
+    """Generate syntax-valid mutants with exactly one edit each."""
+    mutants: list[Mutant] = []
+    for site in find_sites(source):
+        mutant = apply_site(source, site)
+        if mutant.source != source and not has_syntax_errors(mutant.source):
+            mutants.append(mutant)
+    return mutants
+
+
+def main() -> int:
+    """Generate mutant files and append their metadata for a C++ input file."""
+    argument_parser = argparse.ArgumentParser()
+    argument_parser.add_argument("source", type=Path, help="path to a C++ source file")
+    args = argument_parser.parse_args()
+
+    source_path: Path = args.source
+    source = source_path.read_text(encoding="utf-8")
+    mutants = generate_mutants(source)
+    problem_name = source_path.parent.name
+    output_dir = Path("data") / "mutants" / problem_name
+    output_dir.mkdir(parents=True, exist_ok=True)
+    metadata_path = output_dir / "meta.jsonl"
+
+    entries: list[tuple[Path, Mutant]] = []
+    with metadata_path.open("a", encoding="utf-8") as metadata_file:
+        for index, mutant in enumerate(mutants, start=1):
+            output_path = output_dir / (
+                f"{source_path.stem}__{CATEGORY}__{index}.cpp"
+            )
+            output_path.write_text(mutant.source, encoding="utf-8")
+            entry = {
+                "file": output_path.as_posix(),
+                "category": mutant.category,
+                "operator": mutant.operator,
+                "line": mutant.line,
+                "original_snippet": mutant.original_snippet,
+                "mutated_snippet": mutant.mutated_snippet,
+                "parent": str(source_path),
+            }
+            metadata_file.write(json.dumps(entry) + "\n")
+            entries.append((output_path, mutant))
+
+    print(f"Created {len(entries)} {CATEGORY} mutant(s)")
+    print(f"{'No.':<5} {'Operator':<18} {'Line':<6} File")
+    for index, (output_path, mutant) in enumerate(entries, start=1):
+        print(f"{index:<5} {mutant.operator:<18} {mutant.line:<6} {output_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
