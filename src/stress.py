@@ -1,37 +1,134 @@
 import importlib.util
+import os
+import tempfile
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
+
 from src.runner import compile_cpp, run_exe
 
 
-def load_generator(path):
+def load_generator(path: str | Path) -> Callable[[], str]:
+    """Load a generator module and return its generate function."""
     spec = importlib.util.spec_from_file_location("gen", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load generator from {path}")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod.generate
 
 
-def stress(ref_cpp, test_cpp, gen_py, trials=200):
-    ref_exe, test_exe = Path("tmp/ref.exe"), Path("tmp/test.exe")
+def _unique_executable(source: Path) -> Path:
+    """Reserve a unique executable path under tmp using the source stem."""
+    tmp_dir = Path("tmp")
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(
+        prefix=f"{source.stem}_", suffix=".exe", dir=tmp_dir
+    )
+    os.close(descriptor)
+    return Path(name)
 
-    ok, msg = compile_cpp(Path(ref_cpp), ref_exe)
-    assert ok, f"reference failed to compile:\n{msg}"
 
-    ok, msg = compile_cpp(Path(test_cpp), test_exe)
-    if not ok:
-        return {"result": "compile_error", "message": msg}
+def run_trials(
+    ref_exe: Path,
+    test_exe: Path,
+    generate: Callable[[], str],
+    trials: int,
+    stop_on_fail: bool,
+    timeout: float = 2.0,
+) -> dict[str, Any]:
+    """Compare two executables on generated inputs and report trial failures."""
+    trials_run = 0
+    failures: list[dict[str, Any]] = []
+    first_fail_trial: int | None = None
+    first_fail: dict[str, Any] | None = None
 
-    generate = load_generator(gen_py)
-    for t in range(trials):
-        inp = generate()
-        _, expected = run_exe(ref_exe, inp)
-        status, actual = run_exe(test_exe, inp)
-        if status != "ok" or expected.split() != actual.split():
-            return {"result": "fail", "trial": t, "status": status,
-                    "input": inp, "expected": expected, "actual": actual}
-    return {"result": "pass", "trials": trials}
+    for trial in range(trials):
+        input_text = generate()
+        reference_status, expected = run_exe(ref_exe, input_text, timeout=timeout)
+        status, actual = run_exe(test_exe, input_text, timeout=timeout)
+        trials_run += 1
+        output_differs = (
+            reference_status == "ok"
+            and status == "ok"
+            and expected.split() != actual.split()
+        )
+        status_differs = (
+            status in {"runtime_error", "timeout"}
+            and status != reference_status
+        )
+        differs = status_differs or output_differs
+        if not differs:
+            continue
+
+        failure = {
+            "input": input_text,
+            "expected": expected,
+            "actual": actual,
+            "status": status,
+            "reference_status": reference_status,
+        }
+        failures.append(failure)
+        if first_fail is None:
+            first_fail_trial = trial
+            first_fail = failure
+        if stop_on_fail:
+            break
+
+    return {
+        "trials_run": trials_run,
+        "failures": len(failures),
+        "first_fail_trial": first_fail_trial,
+        "first_fail": first_fail,
+        "failure_details": failures,
+    }
+
+
+def stress(
+    ref_cpp: str | Path,
+    test_cpp: str | Path,
+    gen_py: str | Path,
+    trials: int = 200,
+) -> dict[str, Any]:
+    """Compile both programs and stop at the first differing trial."""
+    ref_source = Path(ref_cpp)
+    test_source = Path(test_cpp)
+    ref_exe = _unique_executable(ref_source)
+    test_exe = _unique_executable(test_source)
+
+    try:
+        ok, msg = compile_cpp(ref_source, ref_exe)
+        assert ok, f"reference failed to compile:\n{msg}"
+
+        ok, msg = compile_cpp(test_source, test_exe)
+        if not ok:
+            return {"result": "compile_error", "message": msg}
+
+        result = run_trials(
+            ref_exe,
+            test_exe,
+            load_generator(gen_py),
+            trials,
+            stop_on_fail=True,
+        )
+        first_fail = result["first_fail"]
+        if first_fail is not None:
+            return {
+                "result": "fail",
+                "trial": result["first_fail_trial"],
+                "status": first_fail["status"],
+                "input": first_fail["input"],
+                "expected": first_fail["expected"],
+                "actual": first_fail["actual"],
+            }
+        return {"result": "pass", "trials": result["trials_run"]}
+    finally:
+        ref_exe.unlink(missing_ok=True)
+        test_exe.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
     import sys
+
     ref, test, gen = sys.argv[1:4]
     print(stress(ref, test, gen))

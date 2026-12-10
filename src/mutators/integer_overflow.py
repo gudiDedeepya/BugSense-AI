@@ -203,7 +203,7 @@ def main() -> int:
                 "line": mutant.line,
                 "original_snippet": mutant.original_snippet,
                 "mutated_snippet": mutant.mutated_snippet,
-                "parent": str(source_path),
+                "parent": source_path.as_posix(),
             }
             metadata_file.write(json.dumps(entry) + "\n")
             entries.append((output_path, mutant))
