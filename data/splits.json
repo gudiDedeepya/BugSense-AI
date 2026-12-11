@@ -1,15 +1,16 @@
 {
   "seed": 0,
   "train": [
-    "second_max",
+    "rotate_left",
     "first_min_index",
     "count_greater",
-    "array_max"
+    "array_max",
+    "second_max"
   ],
   "val": [
-    "sum_array"
+    "palindrome_check"
   ],
   "test": [
-    "palindrome_check"
+    "sum_array"
   ]
 }
