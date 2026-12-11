@@ -36,7 +36,7 @@
 
 | Category         | Mean failure rate |
 | ---------------- | ----------------- |
-| integer_overflow | 0.550000          |
+| integer_overflow | 0.580000          |
 | off_by_one       | 1.000000          |
 
 ## Skipped and dropped items
@@ -45,6 +45,7 @@
 | ---------------------- | ----- |
 | records_read           | 6     |
 | skipped_unvalidated    | 1     |
+| skipped_unstable       | 0     |
 | skipped_missing_file   | 0     |
 | dropped_label_conflict | 0     |
 | dropped_duplicate      | 0     |
