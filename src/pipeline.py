@@ -434,6 +434,7 @@ def run_pipeline(
     workers: int | None = None,
     stage_a: int = 100,
     no_two_stage: bool = False,
+    no_stability_check: bool = False,
 ) -> dict[str, Any]:
     """Run reference checks, mutant generation, validation, and dataset building."""
     probe_bounds_checking(base_dir / "tmp")
@@ -508,6 +509,7 @@ def run_pipeline(
                     workers=workers,
                     stage_a=stage_a,
                     no_two_stage=no_two_stage,
+                    stability_check=not no_stability_check,
                 )
                 _apply_validation_counts(result, validation_records)
             finally:
@@ -618,6 +620,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int)
     parser.add_argument("--stage-a", type=int, default=100)
     parser.add_argument("--no-two-stage", action="store_true")
+    parser.add_argument("--no-stability-check", action="store_true")
     args = parser.parse_args(argv)
     base_dir = Path(__file__).resolve().parents[1]
     run_pipeline(
@@ -631,6 +634,7 @@ def main(argv: list[str] | None = None) -> int:
         workers=args.workers,
         stage_a=args.stage_a,
         no_two_stage=args.no_two_stage,
+        no_stability_check=args.no_stability_check,
     )
     return 0
 

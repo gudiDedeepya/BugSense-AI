@@ -249,6 +249,70 @@ def test_valid_problem_generates_and_validates_mutants(
     assert records
 
 
+def test_no_stability_check_cli_records_null_stability(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Run a tiny problem through the CLI without checking mutant stability."""
+    generator = """def generate() -> str:
+    \"\"\"Return inputs that expose a swapped addition operator.\"\"\"
+    return "7 2\\n"
+"""
+    solution = """#include <iostream>
+int main() {
+    long long a, b;
+    std::cin >> a >> b;
+    std::cout << a + b << '\\n';
+}
+"""
+    _create_problem(
+        tmp_path, "no_stability", solution=solution, generator=generator
+    )
+
+    original_pipeline_file = pipeline.__file__
+    original_run_pipeline = run_pipeline
+
+    def run_in_fake_project(base_dir: Path, **options: Any) -> dict[str, Any]:
+        """Use real mutator discovery while running in the fake project."""
+        with monkeypatch.context() as context:
+            context.setattr(pipeline, "__file__", original_pipeline_file)
+            return original_run_pipeline(base_dir, **options)
+
+    monkeypatch.setattr(
+        pipeline, "__file__", str(tmp_path / "src" / "pipeline.py")
+    )
+    monkeypatch.setattr(pipeline, "run_pipeline", run_in_fake_project)
+
+    assert main(
+        [
+            "--problems",
+            "no_stability",
+            "--trials",
+            "1",
+            "--workers",
+            "1",
+            "--stage-a",
+            "1",
+            "--skip-build",
+            "--no-stability-check",
+        ]
+    ) == 0
+
+    validated_path = (
+        tmp_path / "data" / "mutants" / "no_stability" / "validated.jsonl"
+    )
+    records = [
+        json.loads(line)
+        for line in validated_path.read_text(encoding="utf-8").splitlines()
+    ]
+    killed_records = [record for record in records if record["validated"]]
+
+    assert killed_records
+    assert all(
+        "stable" in record and record["stable"] is None
+        for record in killed_records
+    )
+
+
 def test_error_in_one_problem_does_not_stop_the_next(tmp_path: Path) -> None:
     """Continue processing after a generator raises for one problem."""
     broken_generator = """def generate() -> str:
