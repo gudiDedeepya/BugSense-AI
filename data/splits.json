@@ -1,9 +1,12 @@
 {
   "seed": 0,
   "train": [
-    "array_max",
+    "array_max"
+  ],
+  "val": [
     "sum_array"
   ],
-  "val": [],
-  "test": []
+  "test": [
+    "count_greater"
+  ]
 }
