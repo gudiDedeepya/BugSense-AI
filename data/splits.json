@@ -2,12 +2,13 @@
   "seed": 0,
   "train": [
     "first_min_index",
+    "count_greater",
     "array_max"
   ],
   "val": [
-    "count_greater"
+    "sum_array"
   ],
   "test": [
-    "sum_array"
+    "second_max"
   ]
 }
