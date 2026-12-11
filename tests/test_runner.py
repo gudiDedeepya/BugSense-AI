@@ -35,22 +35,62 @@ def test_compile_cpp_includes_optional_extra_flags(
 
     assert compiled
     assert message == ""
-    assert "-D_GLIBCXX_ASSERTIONS" in captured["command"]
+    assert "-D_GLIBCXX_DEBUG" in captured["command"]
+
+
+def test_bounds_probe_accepts_nonzero_exit_and_caches_result(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Treat a failed probe execution as active checking and run it once."""
+    monkeypatch.setattr(runner, "_bounds_checking_result", None)
+    compile_calls = 0
+    run_calls = 0
+
+    def compile_probe(
+        source: Path,
+        executable: Path,
+        extra_flags: list[str] | None = None,
+    ) -> tuple[bool, str]:
+        """Record the probe compilation and its checked flags."""
+        nonlocal compile_calls
+        compile_calls += 1
+        assert extra_flags == CHECKED_FLAGS
+        return True, ""
+
+    def run_probe(
+        executable: Path,
+        input_text: str,
+        timeout: float = 2.0,
+    ) -> tuple[str, str]:
+        """Represent the non-zero exit from checked vector access."""
+        nonlocal run_calls
+        run_calls += 1
+        return "runtime_error", ""
+
+    monkeypatch.setattr(runner, "compile_cpp", compile_probe)
+    monkeypatch.setattr(runner, "run_exe", run_probe)
+
+    assert runner.probe_bounds_checking(tmp_path) is True
+    assert runner.probe_bounds_checking(tmp_path / "not_used") is True
+    assert compile_calls == 1
+    assert run_calls == 1
 
 
 def test_bounds_probe_warns_when_checked_build_is_inactive(
     tmp_path: Path, monkeypatch: Any, capsys: Any
 ) -> None:
     """Warn when the bounds-check probe program exits successfully."""
-    def compile_without_assertions(
+    monkeypatch.setattr(runner, "_bounds_checking_result", None)
+
+    def compile_without_debug_mode(
         source: Path,
         executable: Path,
         extra_flags: list[str] | None = None,
     ) -> tuple[bool, str]:
-        """Pretend compilation succeeds without implementing assertions."""
+        """Pretend compilation succeeds without implementing debug mode."""
         return True, ""
 
-    def run_without_assertions(
+    def run_without_debug_mode(
         executable: Path,
         input_text: str,
         timeout: float = 2.0,
@@ -61,9 +101,9 @@ def test_bounds_probe_warns_when_checked_build_is_inactive(
     monkeypatch.setattr(
         runner,
         "compile_cpp",
-        compile_without_assertions,
+        compile_without_debug_mode,
     )
-    monkeypatch.setattr(runner, "run_exe", run_without_assertions)
+    monkeypatch.setattr(runner, "run_exe", run_without_debug_mode)
 
     assert runner.probe_bounds_checking(tmp_path) is False
     assert (

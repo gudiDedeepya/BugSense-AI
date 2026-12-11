@@ -1,13 +1,22 @@
+"""C++ build and execution helpers.
+
+Debug mode does not cover raw C arrays such as ``int a[10]`` and makes vector
+accesses slower, which is acceptable for validation.
+"""
+
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 
-CHECKED_FLAGS = ["-D_GLIBCXX_ASSERTIONS"]
+CHECKED_FLAGS = ["-D_GLIBCXX_DEBUG"]
 _BOUNDS_PROBE_WARNING = (
     "Warning: bounds checking is not active on this compiler; "
     "out-of-bounds mutants will remain unstable"
 )
+_bounds_checking_result: bool | None = None
+_bounds_checking_lock = threading.Lock()
 
 
 def compile_cpp(
@@ -27,6 +36,19 @@ def compile_cpp(
 
 def probe_bounds_checking(temp_root: Path | None = None) -> bool:
     """Probe whether CHECKED_FLAGS abort on an out-of-bounds vector access."""
+    global _bounds_checking_result
+    if _bounds_checking_result is not None:
+        return _bounds_checking_result
+
+    with _bounds_checking_lock:
+        if _bounds_checking_result is not None:
+            return _bounds_checking_result
+        _bounds_checking_result = _run_bounds_checking_probe(temp_root)
+        return _bounds_checking_result
+
+
+def _run_bounds_checking_probe(temp_root: Path | None) -> bool:
+    """Compile and run the checked-build bounds probe."""
     if temp_root is not None:
         temp_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(
@@ -39,7 +61,7 @@ def probe_bounds_checking(temp_root: Path | None = None) -> bool:
         source.write_text(
             "#include <bits/stdc++.h>\n"
             "using namespace std;\n"
-            "int main() { vector<int> v(3); int i = 5; cout << v[i]; }\n",
+            "int main() { vector<int> v(3); cout << v[5]; }\n",
             encoding="utf-8",
         )
         try:
@@ -48,7 +70,7 @@ def probe_bounds_checking(temp_root: Path | None = None) -> bool:
             compiled = False
         if compiled:
             try:
-                status, _output = run_exe(executable, "", timeout=2.0)
+                status, _output = run_exe(executable, "", timeout=5.0)
             except OSError:
                 status = "launch_error"
             if status == "runtime_error":

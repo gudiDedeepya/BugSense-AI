@@ -392,7 +392,7 @@ def validate_problem(
     trials: int = 300,
     seed: int = 0,
     data_dir: Path = Path("data"),
-    timeout: float = 2.0,
+    timeout: float | None = None,
     timings: dict[str, float | int] | None = None,
     workers: int | None = None,
     stage_a: int = 100,
@@ -409,6 +409,9 @@ def validate_problem(
     if worker_count < 1:
         raise ValueError("workers must be at least 1")
     extra_flags = [] if plain_build else list(CHECKED_FLAGS)
+    if timeout is None:
+        # MinGW's debug-mode diagnostic can exceed the normal 2-second limit.
+        timeout = 5.0 if extra_flags and os.name == "nt" else 2.0
     build_flags = " ".join(["-O2", "-std=c++17", *extra_flags])
 
     random.seed(seed)

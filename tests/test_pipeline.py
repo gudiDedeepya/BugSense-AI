@@ -99,9 +99,9 @@ int main() {
 def test_reference_out_of_bounds_is_rejected_by_checked_self_check(
     tmp_path: Path, capsys: Any
 ) -> None:
-    """Reject a solution whose vector access trips checked-build assertions."""
+    """Reject a solution whose vector access trips checked-build debug mode."""
     if not probe_bounds_checking(tmp_path):
-        pytest.skip("compiler does not implement _GLIBCXX_ASSERTIONS")
+        pytest.skip("compiler does not implement _GLIBCXX_DEBUG")
     out_of_bounds_solution = """#include <bits/stdc++.h>
 using namespace std;
 int main() {

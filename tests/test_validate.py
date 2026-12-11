@@ -71,7 +71,7 @@ def _create_project(
 
 def _validate(
     data_dir: Path,
-    timeout: float = 2.0,
+    timeout: float | None = None,
     seed: int = 0,
     workers: int = 1,
     stage_a: int = 5,
@@ -125,7 +125,7 @@ def test_wrong_output_mutant_is_killed(tmp_path: Path) -> None:
 def test_checked_build_catches_vector_out_of_bounds(tmp_path: Path) -> None:
     """Turn an out-of-range vector access into a stable runtime failure."""
     if not probe_bounds_checking(tmp_path):
-        pytest.skip("compiler does not implement _GLIBCXX_ASSERTIONS")
+        pytest.skip("compiler does not implement _GLIBCXX_DEBUG")
     generator = """def generate() -> str:
     \"\"\"Return a vector and its values.\"\"\"
     return "3\\n1 2 3\\n"
@@ -152,10 +152,10 @@ int main() {
 
     assert result["outcome"] == "killed_runtime_error"
     assert result["stable"] is True
-    assert "-D_GLIBCXX_ASSERTIONS" in result["build_flags"]
+    assert "-D_GLIBCXX_DEBUG" in result["build_flags"]
 
 
-def test_plain_build_omits_assertion_flag(tmp_path: Path) -> None:
+def test_plain_build_omits_debug_flag(tmp_path: Path) -> None:
     """Record the traditional compiler flags when plain mode is selected."""
     mutant = _REFERENCE_SOURCE.replace("std::cout << value", "std::cout << 9999")
     data_dir = _create_project(tmp_path, mutant)
@@ -163,7 +163,7 @@ def test_plain_build_omits_assertion_flag(tmp_path: Path) -> None:
     result = _validate(data_dir, plain_build=True)
 
     assert result["outcome"] == "killed_wrong_output"
-    assert "-D_GLIBCXX_ASSERTIONS" not in result["build_flags"]
+    assert "-D_GLIBCXX_DEBUG" not in result["build_flags"]
     assert result["build_flags"] == "-O2 -std=c++17"
 
 
@@ -204,7 +204,7 @@ def test_syntax_error_mutant_is_compile_error(tmp_path: Path) -> None:
 
     assert result["outcome"] == "compile_error"
     assert result["validated"] is False
-    assert "-D_GLIBCXX_ASSERTIONS" in result["build_flags"]
+    assert "-D_GLIBCXX_DEBUG" in result["build_flags"]
 
 
 def test_infinite_loop_mutant_is_killed_by_timeout(tmp_path: Path) -> None:

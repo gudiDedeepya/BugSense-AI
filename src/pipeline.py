@@ -2,6 +2,7 @@
 
 import argparse
 import importlib
+import os
 import random
 import shutil
 import tempfile
@@ -92,11 +93,14 @@ def check_reference(
     base_dir: Path,
     generate: Callable[[], str],
     trials: int = 50,
-    timeout: float = 2.0,
+    timeout: float | None = None,
     keep_disagreeing: bool = False,
     timings: dict[str, float | int] | None = None,
 ) -> tuple[list[Path], list[Path]]:
     """Self-check solutions and return accepted and excluded source paths."""
+    if timeout is None:
+        # MinGW's debug-mode diagnostic can exceed the normal 2-second limit.
+        timeout = 5.0 if os.name == "nt" else 2.0
     problem_dir = base_dir / "data" / "correct" / problem
     solutions = _ordered_solutions(problem_dir)
     if not solutions:
