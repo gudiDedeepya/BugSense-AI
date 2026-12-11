@@ -1,8 +1,8 @@
 """Generate single-edit integer-overflow mutants.
 
-Known limitation: sources containing printf/scanf format strings, or common
-integer aliases/macros, are skipped; format specifiers and type aliases will
-be handled later.
+Known limitation: sources containing ``scanf``, ``printf``, ``%lld``,
+``#define int long long``, ``typedef long long``, or ``using ll`` are skipped;
+format specifiers and type aliases will be handled later.
 """
 
 import argparse
@@ -116,6 +116,91 @@ def _cast_sites(source_bytes: bytes, root: Node) -> list[Site]:
     return sites
 
 
+def _template_argument_sites(source_bytes: bytes, root: Node) -> list[Site]:
+    """Find supported wide integer types inside template type arguments."""
+    sites: list[Site] = []
+    seen_ranges: set[tuple[int, int]] = set()
+    for node in _walk(root):
+        if node.type != "template_type":
+            continue
+        argument_list = next(
+            (
+                child
+                for child in node.named_children
+                if child.type == "template_argument_list"
+            ),
+            None,
+        )
+        if argument_list is None:
+            continue
+        for argument in _walk(argument_list):
+            if argument.type != "type_descriptor":
+                continue
+            type_text = source_bytes[
+                argument.start_byte : argument.end_byte
+            ].decode("utf-8")
+            edit_range = (argument.start_byte, argument.end_byte)
+            if type_text in _WIDE_TYPES and edit_range not in seen_ranges:
+                sites.append(
+                    _site(source_bytes, argument, "narrow_template_arg", "int")
+                )
+                seen_ranges.add(edit_range)
+    return sites
+
+
+def _narrow_cast_sites(source_bytes: bytes, root: Node) -> list[Site]:
+    """Find C-style and static_cast targets with supported wide integer types."""
+    sites: list[Site] = []
+    for node in _walk(root):
+        type_nodes: list[Node] = []
+        if node.type == "cast_expression":
+            type_nodes = [
+                child
+                for child in node.named_children
+                if child.type == "type_descriptor"
+            ]
+        elif node.type == "template_function":
+            function_name = next(
+                (
+                    child
+                    for child in node.named_children
+                    if child.type == "identifier"
+                ),
+                None,
+            )
+            if function_name is None:
+                continue
+            name_text = source_bytes[
+                function_name.start_byte : function_name.end_byte
+            ]
+            if name_text != b"static_cast":
+                continue
+            argument_list = next(
+                (
+                    child
+                    for child in node.named_children
+                    if child.type == "template_argument_list"
+                ),
+                None,
+            )
+            if argument_list is not None:
+                type_nodes = [
+                    child
+                    for child in argument_list.named_children
+                    if child.type == "type_descriptor"
+                ]
+
+        for type_node in type_nodes:
+            type_text = source_bytes[
+                type_node.start_byte : type_node.end_byte
+            ].decode("utf-8")
+            if type_text in _WIDE_TYPES:
+                sites.append(
+                    _site(source_bytes, type_node, "narrow_cast_type", "int")
+                )
+    return sites
+
+
 def _leading_literal_sites(source_bytes: bytes, root: Node) -> list[Site]:
     """Find products whose left operand is the widening literal 1LL or 1ll."""
     sites: list[Site] = []
@@ -148,7 +233,9 @@ def find_sites(source: str) -> list[Site]:
     root = parse_cpp(source).root_node
     return (
         _declaration_sites(source_bytes, root)
+        + _template_argument_sites(source_bytes, root)
         + _cast_sites(source_bytes, root)
+        + _narrow_cast_sites(source_bytes, root)
         + _leading_literal_sites(source_bytes, root)
     )
 
@@ -173,10 +260,16 @@ def apply_site(source: str, site: Site) -> Mutant:
 def generate_mutants(source: str) -> list[Mutant]:
     """Generate syntax-valid mutants with exactly one edit each."""
     mutants: list[Mutant] = []
+    seen_sources: set[str] = set()
     for site in find_sites(source):
         mutant = apply_site(source, site)
-        if mutant.source != source and not has_syntax_errors(mutant.source):
+        if (
+            mutant.source != source
+            and mutant.source not in seen_sources
+            and not has_syntax_errors(mutant.source)
+        ):
             mutants.append(mutant)
+            seen_sources.add(mutant.source)
     return mutants
 
 

@@ -5,12 +5,13 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import random
+import subprocess
 import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
-from src.runner import compile_cpp, run_exe
+from src.runner import CHECKED_FLAGS, compile_cpp, probe_bounds_checking, run_exe
 from src.stress import load_generator
 
 
@@ -26,6 +27,7 @@ _OUTCOME_ORDER = (
     "killed_timeout",
     "survived",
 )
+_REFERENCE_UNSTABLE_REASON = "reference differs at -O0"
 
 
 def is_ambiguous(record: dict[str, Any]) -> bool:
@@ -45,10 +47,12 @@ def _resolve_path(value: str, project_root: Path) -> Path:
     return project_root / path
 
 
-def _new_executable_path(source: Path, directory: Path) -> Path:
+def _new_executable_path(
+    source: Path, directory: Path, label: str = ""
+) -> Path:
     """Reserve a unique executable path named from the source stem."""
     descriptor, name = tempfile.mkstemp(
-        prefix=f"{source.stem}_", suffix=".exe", dir=directory
+        prefix=f"{label}{source.stem}_", suffix=".exe", dir=directory
     )
     os.close(descriptor)
     return Path(name)
@@ -57,11 +61,35 @@ def _new_executable_path(source: Path, directory: Path) -> Path:
 def _compile_timed(
     source: Path,
     executable: Path,
+    extra_flags: list[str],
 ) -> tuple[bool, str, float]:
     """Compile one C++ source and return its elapsed time."""
     started = time.perf_counter()
-    compiled, message = compile_cpp(source, executable)
+    compiled, message = compile_cpp(source, executable, extra_flags)
     return compiled, message, time.perf_counter() - started
+
+
+def _compile_o0_timed(
+    source: Path,
+    executable: Path,
+    extra_flags: list[str],
+) -> tuple[bool, str, float]:
+    """Compile one C++ source at -O0 and return its elapsed time."""
+    started = time.perf_counter()
+    result = subprocess.run(
+        [
+            "g++",
+            "-O0",
+            "-std=c++17",
+            *extra_flags,
+            str(source),
+            "-o",
+            str(executable),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    return result.returncode == 0, result.stderr, time.perf_counter() - started
 
 
 def _run_reference(
@@ -92,6 +120,150 @@ def _run_reference(
     return outputs, run_seconds, launches, error
 
 
+def _failure_kind(
+    status: str,
+    actual: str,
+    reference_status: str,
+    expected: str,
+) -> str | None:
+    """Classify one execution difference relative to its reference output."""
+    if status == "timeout" and reference_status != "timeout":
+        return "timeout"
+    if status == "runtime_error" and reference_status != "runtime_error":
+        return "runtime_error"
+    if (
+        status == "ok"
+        and reference_status == "ok"
+        and expected.split() != actual.split()
+    ):
+        return "wrong_output"
+    return None
+
+
+def _check_stability(
+    failure_details: list[dict[str, Any]],
+    inputs: list[str],
+    reference_outputs: list[tuple[str, str]],
+    parent_source: Path,
+    mutant_source: Path,
+    mutant_o2_executable: Path,
+    executable_dir: Path,
+    timeout: float,
+    extra_flags: list[str],
+) -> tuple[bool, str | None, float, int, int]:
+    """Repeat failed cases, then verify the verdict with an -O0 build."""
+    started = time.perf_counter()
+    compile_calls = 0
+    launches = 0
+
+    def finish(
+        stable: bool, reason: str | None
+    ) -> tuple[bool, str | None, float, int, int]:
+        """Return the stability verdict with elapsed work counters."""
+        return (
+            stable,
+            reason,
+            time.perf_counter() - started,
+            compile_calls,
+            launches,
+        )
+
+    for detail in failure_details[:20]:
+        index = int(detail["trial"])
+        baseline = (str(detail["status"]), str(detail["actual"]).split())
+        repeated: list[tuple[str, list[str]]] = []
+        for _ in range(3):
+            status, stdout = run_exe(
+                mutant_o2_executable, inputs[index], timeout=timeout
+            )
+            launches += 1
+            repeated.append((status, stdout.split()))
+        if any(result != baseline for result in repeated):
+            return finish(False, "output differs between repeated runs")
+
+    timeout_details = [
+        detail
+        for detail in failure_details[:20]
+        if detail["status"] == "timeout"
+    ]
+    for detail in timeout_details:
+        status, _stdout = run_exe(
+            mutant_o2_executable,
+            inputs[int(detail["trial"])],
+            timeout=10.0,
+        )
+        launches += 1
+        if status != "timeout":
+            return finish(False, "timeout depends on load")
+
+    reference_o0_executable = _new_executable_path(
+        parent_source, executable_dir, label="O0_reference_"
+    )
+    mutant_o0_executable = _new_executable_path(
+        mutant_source, executable_dir, label="O0_mutant_"
+    )
+    reference_compiled, _reference_message, _reference_compile_seconds = (
+        _compile_o0_timed(parent_source, reference_o0_executable, extra_flags)
+    )
+    compile_calls += 1
+    if not reference_compiled:
+        return finish(False, _REFERENCE_UNSTABLE_REASON)
+
+    mutant_compiled, _mutant_message, _mutant_compile_seconds = _compile_o0_timed(
+        mutant_source, mutant_o0_executable, extra_flags
+    )
+    compile_calls += 1
+    if not mutant_compiled:
+        return finish(False, "mutant fails to compile at -O0")
+
+    o2_kinds: list[str] = []
+    o0_kinds: list[str | None] = []
+    for detail in failure_details[:20]:
+        index = int(detail["trial"])
+        o2_reference_status, o2_expected = reference_outputs[index]
+        o2_kind = _failure_kind(
+            str(detail["status"]),
+            str(detail["actual"]),
+            o2_reference_status,
+            o2_expected,
+        )
+        o2_kinds.append(o2_kind or "")
+
+        reference_status, reference_stdout = run_exe(
+            reference_o0_executable, inputs[index], timeout=timeout
+        )
+        launches += 1
+        if (
+            reference_status != o2_reference_status
+            or reference_stdout.split() != o2_expected.split()
+        ):
+            return finish(False, _REFERENCE_UNSTABLE_REASON)
+
+        mutant_status, mutant_stdout = run_exe(
+            mutant_o0_executable, inputs[index], timeout=timeout
+        )
+        launches += 1
+        o0_kinds.append(
+            _failure_kind(
+                mutant_status,
+                mutant_stdout,
+                reference_status,
+                reference_stdout,
+            )
+        )
+
+    count = len(o2_kinds)
+    if count == 0 or sum(kind is not None for kind in o0_kinds) / count < 0.9:
+        return finish(False, "passes at -O0")
+    matching_kinds = sum(
+        o0_kind == o2_kind
+        for o0_kind, o2_kind in zip(o0_kinds, o2_kinds)
+    )
+    if matching_kinds / count < 0.9:
+        return finish(False, "failure type differs at -O0")
+    return finish(True, None)
+
+
 def _run_mutant(
     record: dict[str, Any],
     executable: Path,
@@ -102,7 +274,8 @@ def _run_mutant(
     two_stage: bool,
     timeout: float,
     seed: int,
-) -> tuple[dict[str, Any], float, int]:
+    build_flags: str,
+) -> tuple[dict[str, Any], float, int, list[dict[str, Any]]]:
     """Run one mutant using cached reference outputs and staged trial limits."""
     failure_details: list[dict[str, Any]] = []
     run_seconds = 0.0
@@ -163,12 +336,16 @@ def _run_mutant(
         "first_fail_input": (
             first_fail["input"][:500] if first_fail is not None else None
         ),
+        "fail_indices": [
+            int(detail["trial"]) for detail in failure_details[:20]
+        ],
         "seed": seed,
         "validated": outcome in _KILLED_OUTCOMES,
         "stage_a": stage_a,
         "n_total": n_total,
+        "build_flags": build_flags,
     }
-    return validated_record, run_seconds, launches
+    return validated_record, run_seconds, launches, failure_details
 
 
 def _accumulate_timing(
@@ -220,6 +397,8 @@ def validate_problem(
     workers: int | None = None,
     stage_a: int = 100,
     no_two_stage: bool = False,
+    stability_check: bool = True,
+    plain_build: bool = False,
 ) -> list[dict[str, Any]]:
     """Compile and concurrently validate mutants against cached parent outputs."""
     if trials < 0:
@@ -229,6 +408,8 @@ def validate_problem(
     worker_count = workers if workers is not None else min(8, os.cpu_count() or 1)
     if worker_count < 1:
         raise ValueError("workers must be at least 1")
+    extra_flags = [] if plain_build else list(CHECKED_FLAGS)
+    build_flags = " ".join(["-O2", "-std=c++17", *extra_flags])
 
     random.seed(seed)
     project_root = data_dir.resolve().parent
@@ -290,12 +471,18 @@ def validate_problem(
             compile_futures = {}
             for parent_key, source in parent_sources.items():
                 future = executor.submit(
-                    _compile_timed, source, parent_executables[parent_key]
+                    _compile_timed,
+                    source,
+                    parent_executables[parent_key],
+                    extra_flags,
                 )
                 compile_futures[future] = ("parent", parent_key)
             for index, source, _parent_key in mutant_sources:
                 future = executor.submit(
-                    _compile_timed, source, mutant_executables[index]
+                    _compile_timed,
+                    source,
+                    mutant_executables[index],
+                    extra_flags,
                 )
                 compile_futures[future] = ("mutant", index)
 
@@ -347,26 +534,29 @@ def validate_problem(
             if reference_errors:
                 raise RuntimeError(sorted(reference_errors)[0])
 
-            validated: list[dict[str, Any]] = []
+            validated_by_index: dict[int, dict[str, Any]] = {}
+            failure_details_by_index: dict[int, list[dict[str, Any]]] = {}
             mutant_futures = {}
             for index, record in enumerate(records):
                 compiled, _message = mutant_compile_results[index]
                 if not compiled:
-                    validated.append(
-                        {
-                            **record,
-                            "outcome": "compile_error",
-                            "trials_run": 0,
-                            "failures": 0,
-                            "failure_rate": 0.0,
-                            "first_fail_trial": None,
-                            "first_fail_input": None,
-                            "seed": seed,
-                            "validated": False,
-                            "stage_a": effective_stage_a,
-                            "n_total": n_total,
-                        }
-                    )
+                    validated_by_index[index] = {
+                        **record,
+                        "outcome": "compile_error",
+                        "trials_run": 0,
+                        "failures": 0,
+                        "failure_rate": 0.0,
+                        "first_fail_trial": None,
+                        "first_fail_input": None,
+                        "fail_indices": [],
+                        "seed": seed,
+                        "validated": False,
+                        "stage_a": effective_stage_a,
+                        "n_total": n_total,
+                        "build_flags": build_flags,
+                        "stable": None,
+                        "unstable_reason": None,
+                    }
                     continue
                 parent_key = mutant_sources[index][2]
                 future = executor.submit(
@@ -380,15 +570,63 @@ def validate_problem(
                     not no_two_stage,
                     timeout,
                     seed,
+                    build_flags,
                 )
                 mutant_futures[future] = index
 
             for future in as_completed(mutant_futures):
-                record, seconds, launches = future.result()
+                record, seconds, launches, failure_details = future.result()
                 _accumulate_timing(
                     timings, "run_seconds", seconds, "program_launches", launches
                 )
-                validated.append(record)
+                index = mutant_futures[future]
+                validated_by_index[index] = record
+                failure_details_by_index[index] = failure_details
+
+            if stability_check:
+                stability_futures = {}
+                for index, record in validated_by_index.items():
+                    if record["outcome"] not in _KILLED_OUTCOMES:
+                        continue
+                    _record_index, mutant_source, parent_key = mutant_sources[index]
+                    future = executor.submit(
+                        _check_stability,
+                        failure_details_by_index[index],
+                        inputs,
+                        reference_outputs[parent_key],
+                        parent_sources[parent_key],
+                        mutant_source,
+                        mutant_executables[index],
+                        executable_dir,
+                        timeout,
+                        extra_flags,
+                    )
+                    stability_futures[future] = index
+
+                for future in as_completed(stability_futures):
+                    index = stability_futures[future]
+                    stable, reason, seconds, compiles, launches = future.result()
+                    record = validated_by_index[index]
+                    record["stable"] = stable
+                    record["unstable_reason"] = reason
+                    _accumulate_timing(
+                        timings,
+                        "stability_seconds",
+                        seconds,
+                        "stability_compiles",
+                        compiles,
+                    )
+                    if timings is not None:
+                        timings["stability_launches"] = (
+                            int(timings.get("stability_launches", 0)) + launches
+                        )
+            else:
+                for record in validated_by_index.values():
+                    if record["outcome"] in _KILLED_OUTCOMES:
+                        record["stable"] = None
+                        record["unstable_reason"] = None
+
+            validated = list(validated_by_index.values())
 
     validated.sort(
         key=lambda record: (
@@ -408,18 +646,33 @@ def validate_problem(
 
 def _print_summary(records: list[dict[str, Any]]) -> None:
     """Print per-mutant validation results and totals by outcome."""
-    print(f"{'File':<44} {'Operator':<22} {'Line':<6} {'Outcome':<22} Failure rate")
+    print(
+        f"{'File':<44} {'Operator':<22} {'Line':<6} "
+        f"{'Outcome':<22} {'Stable':<8} Failure rate"
+    )
     for record in sorted(records, key=lambda item: Path(str(item["file"])).name):
         print(
             f"{str(record.get('file', '')):<44} "
             f"{str(record.get('operator', '')):<22} "
             f"{str(record.get('line', '')):<6} "
-            f"{record['outcome']:<22} {record['failure_rate']:.4f}"
+            f"{record['outcome']:<22} "
+            f"{str(record.get('stable')):<8} {record['failure_rate']:.4f}"
         )
     print("Totals:")
     for outcome in _OUTCOME_ORDER:
         total = sum(record["outcome"] == outcome for record in records)
         print(f"{outcome}: {total}")
+    unstable = sum(
+        record.get("stable") is False
+        and record.get("unstable_reason") != _REFERENCE_UNSTABLE_REASON
+        for record in records
+    )
+    reference_unstable = sum(
+        record.get("unstable_reason") == _REFERENCE_UNSTABLE_REASON
+        for record in records
+    )
+    print(f"unstable: {unstable}")
+    print(f"reference_unstable: {reference_unstable}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -433,7 +686,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     argument_parser.add_argument("--stage-a", type=int, default=100)
     argument_parser.add_argument("--no-two-stage", action="store_true")
+    argument_parser.add_argument("--no-stability-check", action="store_true")
+    argument_parser.add_argument("--plain-build", action="store_true")
     args = argument_parser.parse_args(argv)
+    if not args.plain_build:
+        probe_bounds_checking()
     validate_problem(
         args.problem_name,
         trials=args.trials,
@@ -441,6 +698,8 @@ def main(argv: list[str] | None = None) -> int:
         workers=args.workers,
         stage_a=args.stage_a,
         no_two_stage=args.no_two_stage,
+        stability_check=not args.no_stability_check,
+        plain_build=args.plain_build,
     )
     return 0
 

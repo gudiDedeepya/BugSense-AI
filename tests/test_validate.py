@@ -4,7 +4,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
+import src.validate as validate_module
 from src.validate import validate_problem
+from src.runner import probe_bounds_checking
 
 
 _REFERENCE_SOURCE = """#include <iostream>
@@ -27,6 +30,7 @@ def _create_project(
     mutant_source: str | None = None,
     generator_source: str = _RANDOM_GENERATOR,
     mutants: list[tuple[str, str]] | None = None,
+    reference_source: str = _REFERENCE_SOURCE,
 ) -> Path:
     """Create isolated data files and mutant metadata records."""
     data_dir = root / "data"
@@ -36,7 +40,7 @@ def _create_project(
     generator_dir.mkdir(parents=True)
 
     parent_path = root / "accepted.cpp"
-    parent_path.write_text(_REFERENCE_SOURCE, encoding="utf-8")
+    parent_path.write_text(reference_source, encoding="utf-8")
     (generator_dir / "tiny.py").write_text(generator_source, encoding="utf-8")
 
     if mutants is None:
@@ -72,6 +76,8 @@ def _validate(
     workers: int = 1,
     stage_a: int = 5,
     no_two_stage: bool = False,
+    stability_check: bool = True,
+    plain_build: bool = False,
 ) -> dict[str, Any]:
     """Validate the test project's single mutant with 20 generated inputs."""
     return validate_problem(
@@ -83,6 +89,8 @@ def _validate(
         workers=workers,
         stage_a=stage_a,
         no_two_stage=no_two_stage,
+        stability_check=stability_check,
+        plain_build=plain_build,
     )[0]
 
 
@@ -109,6 +117,83 @@ def test_wrong_output_mutant_is_killed(tmp_path: Path) -> None:
 
     assert result["outcome"] == "killed_wrong_output"
     assert result["failure_rate"] > 0
+    assert result["fail_indices"] == list(range(5))
+    assert result["stable"] is True
+    assert result["unstable_reason"] is None
+
+
+def test_checked_build_catches_vector_out_of_bounds(tmp_path: Path) -> None:
+    """Turn an out-of-range vector access into a stable runtime failure."""
+    if not probe_bounds_checking(tmp_path):
+        pytest.skip("compiler does not implement _GLIBCXX_ASSERTIONS")
+    generator = """def generate() -> str:
+    \"\"\"Return a vector and its values.\"\"\"
+    return "3\\n1 2 3\\n"
+"""
+    reference = """#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n);
+    for (int i = 0; i < n; ++i) cin >> v[i];
+    cout << v[0] << '\\n';
+}
+"""
+    mutant = reference.replace("cout << v[0]", "cout << v[n]")
+    data_dir = _create_project(
+        tmp_path,
+        mutant,
+        generator,
+        reference_source=reference,
+    )
+
+    result = _validate(data_dir)
+
+    assert result["outcome"] == "killed_runtime_error"
+    assert result["stable"] is True
+    assert "-D_GLIBCXX_ASSERTIONS" in result["build_flags"]
+
+
+def test_plain_build_omits_assertion_flag(tmp_path: Path) -> None:
+    """Record the traditional compiler flags when plain mode is selected."""
+    mutant = _REFERENCE_SOURCE.replace("std::cout << value", "std::cout << 9999")
+    data_dir = _create_project(tmp_path, mutant)
+
+    result = _validate(data_dir, plain_build=True)
+
+    assert result["outcome"] == "killed_wrong_output"
+    assert "-D_GLIBCXX_ASSERTIONS" not in result["build_flags"]
+    assert result["build_flags"] == "-O2 -std=c++17"
+
+
+def test_validate_cli_plain_build_flag(
+    monkeypatch: Any,
+) -> None:
+    """Forward plain-build mode and skip its checked-build probe."""
+    captured: dict[str, Any] = {}
+    probe_calls: list[Path | None] = []
+
+    def fake_validate(problem_name: str, **options: Any) -> list[dict[str, Any]]:
+        """Capture validation arguments instead of running a project."""
+        captured.update(options)
+        return []
+
+    def fake_probe(temp_root: Path | None = None) -> bool:
+        """Record checked-build probe invocations."""
+        probe_calls.append(temp_root)
+        return True
+
+    monkeypatch.setattr(validate_module, "validate_problem", fake_validate)
+    monkeypatch.setattr(validate_module, "probe_bounds_checking", fake_probe)
+
+    assert validate_module.main(["tiny", "--plain-build"]) == 0
+    assert captured["plain_build"] is True
+    assert probe_calls == []
+
+    assert validate_module.main(["tiny"]) == 0
+    assert captured["plain_build"] is False
+    assert probe_calls == [None]
 
 
 def test_syntax_error_mutant_is_compile_error(tmp_path: Path) -> None:
@@ -119,10 +204,11 @@ def test_syntax_error_mutant_is_compile_error(tmp_path: Path) -> None:
 
     assert result["outcome"] == "compile_error"
     assert result["validated"] is False
+    assert "-D_GLIBCXX_ASSERTIONS" in result["build_flags"]
 
 
 def test_infinite_loop_mutant_is_killed_by_timeout(tmp_path: Path) -> None:
-    """Detect a mutant that hangs on the first generated input."""
+    """Keep a genuine infinite loop stable after the ten-second re-check."""
     generator = """counter = 0
 
 def generate() -> str:
@@ -146,6 +232,99 @@ int main() {
     assert result["outcome"] == "killed_timeout"
     assert result["trials_run"] == 5
     assert result["failure_rate"] > 0
+    assert result["stable"] is True
+
+
+def test_sleep_timeout_depends_on_load(tmp_path: Path) -> None:
+    """Reject a short sleep that finishes during the longer timeout re-check."""
+    generator = """counter = 0
+
+def generate() -> str:
+    \"\"\"Return one slow input followed by safe inputs.\"\"\"
+    global counter
+    counter += 1
+    return "1\\n" if counter == 1 else "0\\n"
+"""
+    mutant = """#include <chrono>
+#include <iostream>
+int main() {
+    int value;
+    std::cin >> value;
+    if (value == 1) {
+        const auto until = std::chrono::steady_clock::now()
+            + std::chrono::seconds(3);
+        while (std::chrono::steady_clock::now() < until) {}
+    }
+    std::cout << value << '\\n';
+}
+"""
+    data_dir = _create_project(tmp_path, mutant, generator)
+
+    result = _validate(data_dir, timeout=1.0)
+
+    assert result["outcome"] == "killed_timeout"
+    assert result["stable"] is False
+    assert result["unstable_reason"] == "timeout depends on load"
+
+
+def test_time_dependent_output_is_unstable(tmp_path: Path) -> None:
+    """Reject a wrong result that changes across repeated executions."""
+    mutant = """#include <chrono>
+#include <iostream>
+int main() {
+    int value;
+    std::cin >> value;
+    const auto now = std::chrono::steady_clock::now().time_since_epoch().count();
+    std::cout
+        << (now % 1000) << ' ' << now
+        << '\\n';
+}
+"""
+    data_dir = _create_project(tmp_path, mutant)
+
+    result = _validate(data_dir)
+
+    assert result["outcome"] == "killed_wrong_output"
+    assert result["stable"] is False
+    assert result["unstable_reason"] == "output differs between repeated runs"
+
+
+def test_reference_differing_at_o0_is_reference_unstable(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Do not judge a mutant when its reference changes at -O0."""
+    mutant = _REFERENCE_SOURCE.replace(
+        "std::cout << value", "std::cout << 9999"
+    )
+    data_dir = _create_project(tmp_path, mutant)
+    original_run_exe = validate_module.run_exe
+
+    def run_with_unstable_reference(
+        executable: Path, input_text: str, timeout: float = 2.0
+    ) -> tuple[str, str]:
+        """Return a changed output only for the -O0 reference executable."""
+        if executable.name.startswith("O0_reference_"):
+            return "ok", "different reference output\\n"
+        return original_run_exe(executable, input_text, timeout=timeout)
+
+    monkeypatch.setattr(validate_module, "run_exe", run_with_unstable_reference)
+
+    result = _validate(data_dir)
+
+    assert result["stable"] is False
+    assert result["unstable_reason"] == "reference differs at -O0"
+
+
+def test_no_stability_check_leaves_killed_record_unchecked(tmp_path: Path) -> None:
+    """Allow the CLI option to skip stability evaluation."""
+    mutant = _REFERENCE_SOURCE.replace("std::cout << value", "std::cout << 9999")
+    data_dir = _create_project(tmp_path, mutant)
+
+    result = _validate(data_dir, stability_check=False)
+
+    assert result["outcome"] == "killed_wrong_output"
+    assert result["stable"] is None
+    assert result["unstable_reason"] is None
 
 
 def test_crashing_mutant_is_killed(tmp_path: Path) -> None:

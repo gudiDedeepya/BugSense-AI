@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
 import src.pipeline as pipeline
 from src.pipeline import check_reference, main, run_pipeline
+from src.runner import probe_bounds_checking
 from src.stress import load_generator
 
 
@@ -92,6 +94,43 @@ int main() {
 
     assert usable == []
     assert excluded == [tmp_path / "data" / "correct" / "randomized" / "sol_01.cpp"]
+
+
+def test_reference_out_of_bounds_is_rejected_by_checked_self_check(
+    tmp_path: Path, capsys: Any
+) -> None:
+    """Reject a solution whose vector access trips checked-build assertions."""
+    if not probe_bounds_checking(tmp_path):
+        pytest.skip("compiler does not implement _GLIBCXX_ASSERTIONS")
+    out_of_bounds_solution = """#include <bits/stdc++.h>
+using namespace std;
+int main() {
+    int n;
+    cin >> n;
+    vector<int> values(n);
+    for (int i = 0; i < n; ++i) cin >> values[i];
+    cout << values[n] << '\\n';
+}
+"""
+    generator = """def generate() -> str:
+    \"\"\"Return a non-empty vector input.\"\"\"
+    return "3\\n1 2 3\\n"
+"""
+    _create_problem(
+        tmp_path,
+        "bounds",
+        solution=out_of_bounds_solution,
+        generator=generator,
+    )
+
+    result = run_pipeline(
+        tmp_path, problems=["bounds"], trials=1, seed=0, skip_build=True
+    )
+
+    assert result["problems"][0].solutions_used == 0
+    output = capsys.readouterr().out
+    assert "reference aborts under bounds checking" in output
+    assert "Skipping" in output
 
 
 def test_three_solutions_exclude_only_the_minority_solution(
@@ -198,6 +237,7 @@ def test_valid_problem_generates_and_validates_mutants(
     assert "(3 compiles)" in summary
     assert "(104 launches)" in summary
     assert "input gen" in summary
+    assert "stability:" in summary
     assert (mutant_dir / "meta.jsonl").is_file()
     assert (mutant_dir / "validated.jsonl").is_file()
     records = [

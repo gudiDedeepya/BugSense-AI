@@ -14,7 +14,7 @@ from typing import Any, Callable, Sequence
 
 from src.build_dataset import assign_splits, build_frame, write_outputs
 from src.mutators.base import Mutant, write_mutants
-from src.runner import compile_cpp, run_exe
+from src.runner import CHECKED_FLAGS, compile_cpp, probe_bounds_checking, run_exe
 from src.stress import load_generator
 from src.validate import validate_problem
 
@@ -38,6 +38,9 @@ class ProblemResult:
     run_seconds: float = 0.0
     program_launches: int = 0
     input_generation_seconds: float = 0.0
+    stability_seconds: float = 0.0
+    stability_compiles: int = 0
+    stability_launches: int = 0
     launches_saved: int = 0
     error: str | None = None
 
@@ -124,11 +127,15 @@ def check_reference(
         for solution in solutions:
             executable = executable_dir / f"{solution.stem}.exe"
             if timings is None:
-                compiled, message = compile_cpp(solution, executable)
+                compiled, message = compile_cpp(
+                    solution, executable, CHECKED_FLAGS
+                )
             else:
                 started = time.perf_counter()
                 try:
-                    compiled, message = compile_cpp(solution, executable)
+                    compiled, message = compile_cpp(
+                        solution, executable, CHECKED_FLAGS
+                    )
                 finally:
                     _record_timing(
                         timings, "compile_seconds", started, "compile_calls"
@@ -150,10 +157,17 @@ def check_reference(
                     executable, input_text, timeout, timings
                 )
                 if first_status != "ok" or second_status != "ok":
-                    failure = (
-                        f"execution status {first_status}/{second_status} "
-                        f"on self-check trial {trial}"
-                    )
+                    if "runtime_error" in {first_status, second_status}:
+                        failure = (
+                            "reference aborts under bounds checking "
+                            f"(status {first_status}/{second_status}) "
+                            f"on self-check trial {trial}"
+                        )
+                    else:
+                        failure = (
+                            f"execution status {first_status}/{second_status} "
+                            f"on self-check trial {trial}"
+                        )
                     break
                 if first_output.split() != second_output.split():
                     failure = f"non-deterministic output on self-check trial {trial}"
@@ -418,6 +432,7 @@ def run_pipeline(
     no_two_stage: bool = False,
 ) -> dict[str, Any]:
     """Run reference checks, mutant generation, validation, and dataset building."""
+    probe_bounds_checking(base_dir / "tmp")
     random.seed(seed)
     correct_dir = base_dir / "data" / "correct"
     selected_problems = (
@@ -440,6 +455,9 @@ def run_pipeline(
             "program_launches": 0,
             "reference_launches": 0,
             "input_generation_seconds": 0.0,
+            "stability_seconds": 0.0,
+            "stability_compiles": 0,
+            "stability_launches": 0,
         }
         try:
             if Path(problem).name != problem or problem in {".", ".."}:
@@ -508,6 +526,9 @@ def run_pipeline(
             result.input_generation_seconds = float(
                 timings["input_generation_seconds"]
             )
+            result.stability_seconds = float(timings["stability_seconds"])
+            result.stability_compiles = int(timings["stability_compiles"])
+            result.stability_launches = int(timings["stability_launches"])
             print(
                 f"{problem}: elapsed {elapsed:.2f}s | "
                 f"compile {result.compile_seconds:.1f}s "
@@ -515,6 +536,9 @@ def run_pipeline(
                 f"run {result.run_seconds:.1f}s "
                 f"({result.program_launches} launches) | "
                 f"input gen {result.input_generation_seconds:.1f}s | "
+                f"stability: {result.stability_seconds:.1f}s "
+                f"({result.stability_compiles} compiles, "
+                f"{result.stability_launches} launches) | "
                 f"launches saved {result.launches_saved}"
             )
 

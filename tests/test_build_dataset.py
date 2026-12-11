@@ -16,6 +16,7 @@ def _add_record(
     code: str,
     category: str = "integer_overflow",
     validated: bool = True,
+    stable: bool = True,
 ) -> None:
     """Write one mutant source and append its metadata record."""
     problem_dir = base_dir / "data" / "mutants" / problem_id
@@ -32,6 +33,7 @@ def _add_record(
         "failure_rate": 0.25,
         "parent": f"data/correct/{problem_id}/accepted.cpp",
         "validated": validated,
+        "stable": stable,
     }
     metadata_path = problem_dir / "validated.jsonl"
     with metadata_path.open("a", encoding="utf-8") as metadata_file:
@@ -62,6 +64,38 @@ def test_unvalidated_records_are_excluded(tmp_path: Path) -> None:
 
     assert len(frame) == 1
     assert counters["skipped_unvalidated"] == 1
+
+
+def test_unstable_records_are_excluded_and_counted(tmp_path: Path) -> None:
+    """Only stable validated mutants enter the dataset."""
+    _add_record(tmp_path, "one", "stable.cpp", "int main() { return 1; }\n")
+    _add_record(
+        tmp_path,
+        "one",
+        "unstable.cpp",
+        "int main() { return 2; }\n",
+        stable=False,
+    )
+
+    frame, counters = build_frame(tmp_path)
+
+    assert len(frame) == 1
+    assert frame.iloc[0]["problem_id"] == "one"
+    assert counters["skipped_unstable"] == 1
+    split_frame, split_problems = assign_splits(
+        frame, seed=0, val_frac=0.15, test_frac=0.15
+    )
+    write_outputs(split_frame, split_problems, counters, tmp_path, seed=0)
+    stats = (tmp_path / "results" / "dataset_stats.md").read_text(
+        encoding="utf-8"
+    )
+    unstable_count = next(
+        line for line in stats.splitlines() if "skipped_unstable" in line
+    )
+    assert [cell.strip() for cell in unstable_count.strip("|").split("|")] == [
+        "skipped_unstable",
+        "1",
+    ]
 
 
 def test_missing_source_files_are_counted(tmp_path: Path) -> None:
