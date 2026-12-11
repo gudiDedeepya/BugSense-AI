@@ -4,17 +4,17 @@
 
 | Split | Rows |
 | ----- | ---- |
-| train | 44   |
+| train | 73   |
 | val   | 7    |
-| test  | 29   |
+| test  | 7    |
 
 ## Rows per category per split
 
 | Category           | Train | Val | Test | Total |
 | ------------------ | ----- | --- | ---- | ----- |
-| incorrect_operator | 9     | 2   | 7    | 18    |
+| incorrect_operator | 16    | 2   | 2    | 20    |
 | integer_overflow   | 0     | 1   | 0    | 1     |
-| off_by_one         | 35    | 4   | 22   | 61    |
+| off_by_one         | 57    | 4   | 5    | 66    |
 
 ## Rows per operator
 
@@ -22,20 +22,20 @@
 | ------------------------- | ---- |
 | flip_boundary             | 13   |
 | narrow_decl_type          | 1    |
-| shift_index               | 21   |
-| shift_loop_bound          | 18   |
+| shift_index               | 25   |
+| shift_loop_bound          | 19   |
 | shift_loop_start          | 9    |
 | swap_compound_assign      | 1    |
-| swap_equality             | 1    |
+| swap_equality             | 2    |
 | swap_logical              | 1    |
 | swap_min_max              | 1    |
-| swap_relational_direction | 14   |
+| swap_relational_direction | 15   |
 
 ## Problems per split
 
 | Split | Problems |
 | ----- | -------- |
-| train | 3        |
+| train | 4        |
 | val   | 1        |
 | test  | 1        |
 
@@ -43,16 +43,16 @@
 
 | Category           | Mean failure rate |
 | ------------------ | ----------------- |
-| incorrect_operator | 0.853704          |
+| incorrect_operator | 0.815000          |
 | integer_overflow   | 0.600000          |
-| off_by_one         | 0.739891          |
+| off_by_one         | 0.717172          |
 
 ## Skipped and dropped items
 
 | Counter                | Count |
 | ---------------------- | ----- |
-| records_read           | 89    |
-| skipped_unvalidated    | 4     |
+| records_read           | 98    |
+| skipped_unvalidated    | 6     |
 | skipped_unstable       | 5     |
 | skipped_missing_file   | 0     |
 | dropped_label_conflict | 0     |

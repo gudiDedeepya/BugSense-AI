@@ -1,6 +1,7 @@
 {
   "seed": 0,
   "train": [
+    "second_max",
     "first_min_index",
     "count_greater",
     "array_max"
@@ -9,6 +10,6 @@
     "sum_array"
   ],
   "test": [
-    "second_max"
+    "palindrome_check"
   ]
 }

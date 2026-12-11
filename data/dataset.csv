@@ -1119,7 +1119,224 @@ int main() {
 
     return 0;
 }",train
-m000045,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,10,0.9,"#include <bits/stdc++.h>
+m000045,palindrome_check,data/correct/palindrome_check/sol_01.cpp,incorrect_operator,swap_relational_direction,13,0.4666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left > right) {
+        if (s[left] != s[right]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000046,palindrome_check,data/correct/palindrome_check/sol_01.cpp,incorrect_operator,swap_equality,14,0.4666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < right) {
+        if (s[left] == s[right]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000047,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_loop_bound,13,0.1,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < (right - 1)) {
+        if (s[left] != s[right]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000048,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.4666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < right) {
+        if (s[left + 1] != s[right]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000049,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.8333333333333334,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < right) {
+        if (s[left - 1] != s[right]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000050,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < right) {
+        if (s[left] != s[right + 1]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000051,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.43333333333333335,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < right) {
+        if (s[left] != s[right - 1]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",test
+m000052,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,10,0.9,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1153,8 +1370,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000046,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,17,0.9,"#include <bits/stdc++.h>
+}",train
+m000053,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,17,0.9,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1188,8 +1405,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000047,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,18,0.9,"#include <bits/stdc++.h>
+}",train
+m000054,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,18,0.9,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1223,8 +1440,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000048,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_logical,22,0.5666666666666667,"#include <bits/stdc++.h>
+}",train
+m000055,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_logical,22,0.5666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1258,8 +1475,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000049,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.5,"#include <bits/stdc++.h>
+}",train
+m000056,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.5,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1293,8 +1510,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000050,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.6,"#include <bits/stdc++.h>
+}",train
+m000057,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1328,8 +1545,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000051,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_equality,27,1.0,"#include <bits/stdc++.h>
+}",train
+m000058,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_equality,27,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1363,8 +1580,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000052,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
+}",train
+m000059,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1398,8 +1615,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000053,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,0.43333333333333335,"#include <bits/stdc++.h>
+}",train
+m000060,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,0.43333333333333335,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1433,8 +1650,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000054,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
+}",train
+m000061,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1468,8 +1685,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000055,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+}",train
+m000062,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1503,8 +1720,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000056,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+}",train
+m000063,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1538,8 +1755,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000057,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
+}",train
+m000064,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1573,8 +1790,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000058,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
+}",train
+m000065,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1608,8 +1825,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000059,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,20,0.6333333333333333,"#include <bits/stdc++.h>
+}",train
+m000066,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,20,0.6333333333333333,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1643,8 +1860,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000060,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,20,1.0,"#include <bits/stdc++.h>
+}",train
+m000067,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,20,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1678,8 +1895,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000061,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.7,"#include <bits/stdc++.h>
+}",train
+m000068,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.7,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1713,8 +1930,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000062,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.2,"#include <bits/stdc++.h>
+}",train
+m000069,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.2,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1748,8 +1965,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000063,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
+}",train
+m000070,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1783,8 +2000,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000064,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.6,"#include <bits/stdc++.h>
+}",train
+m000071,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1818,8 +2035,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000065,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.5,"#include <bits/stdc++.h>
+}",train
+m000072,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.5,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1853,8 +2070,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000066,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.3,"#include <bits/stdc++.h>
+}",train
+m000073,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.3,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1888,8 +2105,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000067,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.5,"#include <bits/stdc++.h>
+}",train
+m000074,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.5,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1923,8 +2140,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000068,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,18,0.23333333333333334,"#include <bits/stdc++.h>
+}",train
+m000075,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,18,0.23333333333333334,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1958,8 +2175,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000069,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,22,0.23333333333333334,"#include <bits/stdc++.h>
+}",train
+m000076,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,22,0.23333333333333334,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1993,8 +2210,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000070,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,10,0.5,"#include <bits/stdc++.h>
+}",train
+m000077,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,10,0.5,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2028,8 +2245,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000071,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,17,0.3,"#include <bits/stdc++.h>
+}",train
+m000078,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,17,0.3,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2063,8 +2280,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000072,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,0.5,"#include <bits/stdc++.h>
+}",train
+m000079,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,0.5,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2098,8 +2315,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000073,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+}",train
+m000080,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2133,8 +2350,8 @@ int main() {
     }
 
     return 0;
-}",test
-m000074,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_relational_direction,11,1.0,"#include <bits/stdc++.h>
+}",train
+m000081,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_relational_direction,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2152,7 +2369,7 @@ int main() {
     cout << s << '\n';
     return 0;
 }",val
-m000075,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_compound_assign,14,1.0,"#include <bits/stdc++.h>
+m000082,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_compound_assign,14,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2170,7 +2387,7 @@ int main() {
     cout << s << '\n';
     return 0;
 }",val
-m000076,sum_array,data/correct/sum_array/sol_01.cpp,integer_overflow,narrow_decl_type,10,0.6,"#include <bits/stdc++.h>
+m000083,sum_array,data/correct/sum_array/sol_01.cpp,integer_overflow,narrow_decl_type,10,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2188,7 +2405,7 @@ int main() {
     cout << s << '\n';
     return 0;
 }",val
-m000077,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"#include <bits/stdc++.h>
+m000084,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2206,7 +2423,7 @@ int main() {
     cout << s << '\n';
     return 0;
 }",val
-m000078,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_start,11,1.0,"#include <bits/stdc++.h>
+m000085,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_start,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2224,7 +2441,7 @@ int main() {
     cout << s << '\n';
     return 0;
 }",val
-m000079,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+m000086,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2242,7 +2459,7 @@ int main() {
     cout << s << '\n';
     return 0;
 }",val
-m000080,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+m000087,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
