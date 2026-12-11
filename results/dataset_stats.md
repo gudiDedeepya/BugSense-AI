@@ -4,7 +4,7 @@
 
 | Split | Rows |
 | ----- | ---- |
-| train | 5    |
+| train | 9    |
 | val   | 0    |
 | test  | 0    |
 
@@ -13,7 +13,7 @@
 | Category         | Train | Val | Test | Total |
 | ---------------- | ----- | --- | ---- | ----- |
 | integer_overflow | 1     | 0   | 0    | 1     |
-| off_by_one       | 4     | 0   | 0    | 4     |
+| off_by_one       | 8     | 0   | 0    | 8     |
 
 ## Rows per operator
 
@@ -21,14 +21,14 @@
 | ---------------- | ---- |
 | flip_boundary    | 1    |
 | narrow_decl_type | 1    |
-| shift_loop_bound | 2    |
-| shift_loop_start | 1    |
+| shift_loop_bound | 4    |
+| shift_loop_start | 3    |
 
 ## Problems per split
 
 | Split | Problems |
 | ----- | -------- |
-| train | 1        |
+| train | 2        |
 | val   | 0        |
 | test  | 0        |
 
@@ -37,15 +37,15 @@
 | Category         | Mean failure rate |
 | ---------------- | ----------------- |
 | integer_overflow | 0.580000          |
-| off_by_one       | 1.000000          |
+| off_by_one       | 0.720000          |
 
 ## Skipped and dropped items
 
 | Counter                | Count |
 | ---------------------- | ----- |
-| records_read           | 6     |
-| skipped_unvalidated    | 1     |
-| skipped_unstable       | 0     |
+| records_read           | 18    |
+| skipped_unvalidated    | 3     |
+| skipped_unstable       | 6     |
 | skipped_missing_file   | 0     |
 | dropped_label_conflict | 0     |
 | dropped_duplicate      | 0     |

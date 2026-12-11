@@ -1,6 +1,7 @@
 {
   "seed": 0,
   "train": [
+    "array_max",
     "sum_array"
   ],
   "val": [],
