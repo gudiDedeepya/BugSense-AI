@@ -2,6 +2,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+import pytest
 import src.runner as runner
 from src.runner import CHECKED_FLAGS, compile_cpp, run_exe
 
@@ -110,3 +111,45 @@ def test_bounds_probe_warns_when_checked_build_is_inactive(
         "bounds checking is not active on this compiler; "
         "out-of-bounds mutants will remain unstable"
     ) in capsys.readouterr().out
+
+
+def test_retry_io_succeeds_after_two_permission_errors(
+    monkeypatch: Any,
+) -> None:
+    """Retry transient permission errors and grow the delay each time."""
+    calls = 0
+    delays: list[float] = []
+
+    def operation() -> str:
+        nonlocal calls
+        calls += 1
+        if calls < 3:
+            raise PermissionError("temporarily locked")
+        return "done"
+
+    monkeypatch.setattr(runner, "sleep", delays.append)
+
+    assert runner.retry_io(operation) == "done"
+    assert calls == 3
+    assert delays == [0.25, 0.375]
+
+
+def test_retry_io_reraises_after_all_attempts_fail(
+    monkeypatch: Any,
+) -> None:
+    """Re-raise the final I/O error when all retry attempts are exhausted."""
+    calls = 0
+    delays: list[float] = []
+
+    def operation() -> None:
+        nonlocal calls
+        calls += 1
+        raise PermissionError("still locked")
+
+    monkeypatch.setattr(runner, "sleep", delays.append)
+
+    with pytest.raises(PermissionError, match="still locked"):
+        runner.retry_io(operation, attempts=3, delay=0.1)
+
+    assert calls == 3
+    assert delays == pytest.approx([0.1, 0.15])

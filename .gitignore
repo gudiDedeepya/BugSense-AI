@@ -3,4 +3,6 @@ __pycache__/
 tmp/
 *.exe
 data/mutants/
-data/scratch 
+data/scratch
+data/external/cc/
+data/external/bugnet/data/real_test/real_test_v1.csv

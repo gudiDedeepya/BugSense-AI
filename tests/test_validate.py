@@ -327,6 +327,45 @@ def test_no_stability_check_leaves_killed_record_unchecked(tmp_path: Path) -> No
     assert result["unstable_reason"] is None
 
 
+def test_mutant_infrastructure_error_does_not_stop_other_mutants(
+    tmp_path: Path, monkeypatch: Any, capsys: Any
+) -> None:
+    """Keep validating other mutants after one executable cannot launch."""
+    data_dir = _create_project(
+        tmp_path,
+        mutants=[
+            ("faulty.cpp", _REFERENCE_SOURCE),
+            ("survivor.cpp", _REFERENCE_SOURCE),
+        ],
+    )
+    original_run_exe = validate_module.run_exe
+
+    def run_with_locked_mutant(
+        executable: Path, input_text: str, timeout: float = 2.0
+    ) -> tuple[str, str]:
+        """Raise an I/O error only when launching the named mutant."""
+        if executable.name.startswith("faulty_"):
+            raise PermissionError("temporarily locked")
+        return original_run_exe(executable, input_text, timeout=timeout)
+
+    monkeypatch.setattr(validate_module, "run_exe", run_with_locked_mutant)
+
+    records = validate_problem(
+        "tiny",
+        trials=5,
+        data_dir=data_dir,
+        workers=1,
+        stability_check=False,
+    )
+    by_name = {Path(record["file"]).name: record for record in records}
+
+    assert by_name["faulty.cpp"]["outcome"] == "infra_error"
+    assert by_name["faulty.cpp"]["validated"] is False
+    assert "PermissionError: temporarily locked" in by_name["faulty.cpp"]["error"]
+    assert by_name["survivor.cpp"]["outcome"] == "survived"
+    assert "Warning: mutant" in capsys.readouterr().out
+
+
 def test_crashing_mutant_is_killed(tmp_path: Path) -> None:
     """Classify a nonzero process exit as a runtime error."""
     mutant = """#include <iostream>

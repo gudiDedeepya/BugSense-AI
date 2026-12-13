@@ -6,7 +6,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from src.runner import compile_cpp, run_exe
+from src.runner import compile_cpp, retry_io, run_exe
 
 
 def load_generator(path: str | Path) -> Callable[[], str]:
@@ -165,8 +165,8 @@ def stress(
             }
         return {"result": "pass", "trials": result["trials_run"]}
     finally:
-        ref_exe.unlink(missing_ok=True)
-        test_exe.unlink(missing_ok=True)
+        retry_io(lambda: ref_exe.unlink(missing_ok=True))
+        retry_io(lambda: test_exe.unlink(missing_ok=True))
 
 
 if __name__ == "__main__":

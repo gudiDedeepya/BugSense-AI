@@ -66,6 +66,22 @@ def test_unvalidated_records_are_excluded(tmp_path: Path) -> None:
     assert counters["skipped_unvalidated"] == 1
 
 
+def test_infrastructure_errors_are_excluded_and_counted(tmp_path: Path) -> None:
+    """Never include mutants that could not be validated due to I/O errors."""
+    _add_record(tmp_path, "one", "infra.cpp", "int main() {}\n", validated=False)
+    metadata_path = tmp_path / "data" / "mutants" / "one" / "validated.jsonl"
+    record = json.loads(metadata_path.read_text(encoding="utf-8"))
+    record["outcome"] = "infra_error"
+    record["error"] = "PermissionError: temporarily locked"
+    metadata_path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+
+    frame, counters = build_frame(tmp_path)
+
+    assert frame.empty
+    assert counters["skipped_infra_error"] == 1
+    assert counters["skipped_unvalidated"] == 0
+
+
 def test_unstable_records_are_excluded_and_counted(tmp_path: Path) -> None:
     """Only stable validated mutants enter the dataset."""
     _add_record(tmp_path, "one", "stable.cpp", "int main() { return 1; }\n")

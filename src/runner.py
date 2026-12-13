@@ -4,10 +4,14 @@ Debug mode does not cover raw C arrays such as ``int a[10]`` and makes vector
 accesses slower, which is acceptable for validation.
 """
 
+from contextlib import contextmanager
+import shutil
 import subprocess
 import tempfile
 import threading
 from pathlib import Path
+from time import sleep
+from typing import Callable, Iterator, TypeVar
 
 
 CHECKED_FLAGS = ["-D_GLIBCXX_DEBUG"]
@@ -17,6 +21,47 @@ _BOUNDS_PROBE_WARNING = (
 )
 _bounds_checking_result: bool | None = None
 _bounds_checking_lock = threading.Lock()
+_T = TypeVar("_T")
+
+
+def retry_io(
+    fn: Callable[[], _T], attempts: int = 8, delay: float = 0.25
+) -> _T:
+    """Retry an I/O operation after transient operating-system errors."""
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
+    current_delay = delay
+    for attempt in range(attempts):
+        try:
+            return fn()
+        except (PermissionError, OSError):
+            if attempt == attempts - 1:
+                raise
+            sleep(current_delay)
+            current_delay *= 1.5
+    raise AssertionError("unreachable")
+
+
+def _cleanup_temp_dir(directory: Path) -> None:
+    """Remove a temporary directory, never failing the caller during cleanup."""
+    try:
+        retry_io(lambda: shutil.rmtree(directory))
+    except OSError:
+        shutil.rmtree(directory, ignore_errors=True)
+
+
+@contextmanager
+def retry_temporary_directory(
+    prefix: str, directory: Path | None = None
+) -> Iterator[str]:
+    """Create a temporary directory with retrying, best-effort cleanup."""
+    temporary_directory = Path(
+        tempfile.mkdtemp(prefix=prefix, dir=directory)
+    )
+    try:
+        yield str(temporary_directory)
+    finally:
+        _cleanup_temp_dir(temporary_directory)
 
 
 def compile_cpp(
@@ -51,9 +96,9 @@ def _run_bounds_checking_probe(temp_root: Path | None) -> bool:
     """Compile and run the checked-build bounds probe."""
     if temp_root is not None:
         temp_root.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(
+    with retry_temporary_directory(
         prefix="bounds_probe_",
-        dir=temp_root,
+        directory=temp_root,
     ) as temporary_directory:
         directory = Path(temporary_directory)
         source = directory / "probe.cpp"
@@ -84,9 +129,11 @@ def run_exe(exe: Path, input_text: str, timeout: float = 2.0) -> tuple[str, str]
     """Run a compiled program on input.
     Returns (status, stdout); status is 'ok', 'timeout', or 'runtime_error'."""
     try:
-        r = subprocess.run(
-            [str(exe)], input=input_text, capture_output=True,
-            text=True, timeout=timeout,
+        r = retry_io(
+            lambda: subprocess.run(
+                [str(exe)], input=input_text, capture_output=True,
+                text=True, timeout=timeout,
+            )
         )
     except subprocess.TimeoutExpired:
         return "timeout", ""

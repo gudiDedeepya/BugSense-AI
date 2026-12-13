@@ -38,6 +38,7 @@ def load_records(base_dir: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
     records: list[dict[str, Any]] = []
     counters = {
         "records_read": 0,
+        "skipped_infra_error": 0,
         "skipped_unvalidated": 0,
         "skipped_unstable": 0,
         "skipped_missing_file": 0,
@@ -54,7 +55,9 @@ def load_records(base_dir: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
                     continue
                 record = json.loads(line)
                 counters["records_read"] += 1
-                if record.get("validated") is not True:
+                if record.get("outcome") == "infra_error":
+                    counters["skipped_infra_error"] += 1
+                elif record.get("validated") is not True:
                     counters["skipped_unvalidated"] += 1
                 elif record.get("stable") is True:
                     records.append(record)

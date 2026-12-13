@@ -11,7 +11,13 @@ import time
 from pathlib import Path
 from typing import Any
 
-from src.runner import CHECKED_FLAGS, compile_cpp, probe_bounds_checking, run_exe
+from src.runner import (
+    CHECKED_FLAGS,
+    compile_cpp,
+    probe_bounds_checking,
+    retry_temporary_directory,
+    run_exe,
+)
 from src.stress import load_generator
 
 
@@ -26,6 +32,7 @@ _OUTCOME_ORDER = (
     "killed_runtime_error",
     "killed_timeout",
     "survived",
+    "infra_error",
 )
 _REFERENCE_UNSTABLE_REASON = "reference differs at -O0"
 
@@ -457,8 +464,8 @@ def validate_problem(
         mutant_path = _resolve_path(record["file"], project_root)
         mutant_sources.append((index, mutant_path, parent_key))
 
-    with tempfile.TemporaryDirectory(
-        prefix=f"validate_{problem_name}_", dir=temp_root
+    with retry_temporary_directory(
+        prefix=f"validate_{problem_name}_", directory=temp_root
     ) as temporary_directory:
         executable_dir = Path(temporary_directory)
         parent_executables = {
@@ -491,9 +498,18 @@ def validate_problem(
 
             parent_compile_results: dict[str, tuple[bool, str]] = {}
             mutant_compile_results: dict[int, tuple[bool, str]] = {}
+            mutant_compile_errors: dict[int, str] = {}
             for future in as_completed(compile_futures):
                 kind, key = compile_futures[future]
-                compiled, message, seconds = future.result()
+                try:
+                    compiled, message, seconds = future.result()
+                except Exception as error:
+                    if kind == "mutant":
+                        mutant_compile_errors[int(key)] = _error_text(error)
+                        continue
+                    raise RuntimeError(
+                        f"reference compilation failed ({key}): {error}"
+                    ) from error
                 _accumulate_timing(
                     timings, "compile_seconds", seconds, "compile_calls", 1
                 )
@@ -541,6 +557,18 @@ def validate_problem(
             failure_details_by_index: dict[int, list[dict[str, Any]]] = {}
             mutant_futures = {}
             for index, record in enumerate(records):
+                if index in mutant_compile_errors:
+                    infra_record = _infra_error_record(
+                        record,
+                        mutant_compile_errors[index],
+                        seed,
+                        effective_stage_a,
+                        n_total,
+                        build_flags,
+                    )
+                    validated_by_index[index] = infra_record
+                    _warn_infra_error(infra_record)
+                    continue
                 compiled, _message = mutant_compile_results[index]
                 if not compiled:
                     validated_by_index[index] = {
@@ -578,11 +606,24 @@ def validate_problem(
                 mutant_futures[future] = index
 
             for future in as_completed(mutant_futures):
-                record, seconds, launches, failure_details = future.result()
+                index = mutant_futures[future]
+                try:
+                    record, seconds, launches, failure_details = future.result()
+                except Exception as error:
+                    record = _infra_error_record(
+                        records[index],
+                        _error_text(error),
+                        seed,
+                        effective_stage_a,
+                        n_total,
+                        build_flags,
+                    )
+                    validated_by_index[index] = record
+                    _warn_infra_error(record)
+                    continue
                 _accumulate_timing(
                     timings, "run_seconds", seconds, "program_launches", launches
                 )
-                index = mutant_futures[future]
                 validated_by_index[index] = record
                 failure_details_by_index[index] = failure_details
 
@@ -608,8 +649,21 @@ def validate_problem(
 
                 for future in as_completed(stability_futures):
                     index = stability_futures[future]
-                    stable, reason, seconds, compiles, launches = future.result()
                     record = validated_by_index[index]
+                    try:
+                        stable, reason, seconds, compiles, launches = future.result()
+                    except Exception as error:
+                        infra_record = _infra_error_record(
+                            records[index],
+                            _error_text(error),
+                            seed,
+                            effective_stage_a,
+                            n_total,
+                            build_flags,
+                        )
+                        validated_by_index[index] = infra_record
+                        _warn_infra_error(infra_record)
+                        continue
                     record["stable"] = stable
                     record["unstable_reason"] = reason
                     _accumulate_timing(
@@ -645,6 +699,46 @@ def validate_problem(
     )
     _print_summary(validated)
     return validated
+
+
+def _error_text(error: Exception) -> str:
+    """Format an exception as one line suitable for validation metadata."""
+    return f"{type(error).__name__}: {error}".replace("\r", " ").replace("\n", " ")
+
+
+def _infra_error_record(
+    record: dict[str, Any],
+    error_text: str,
+    seed: int,
+    stage_a: int,
+    n_total: int,
+    build_flags: str,
+) -> dict[str, Any]:
+    """Build a non-validated record for a mutant blocked by infrastructure."""
+    return {
+        **record,
+        "outcome": "infra_error",
+        "trials_run": 0,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "first_fail_trial": None,
+        "first_fail_input": None,
+        "fail_indices": [],
+        "seed": seed,
+        "validated": False,
+        "stage_a": stage_a,
+        "n_total": n_total,
+        "build_flags": build_flags,
+        "stable": None,
+        "unstable_reason": None,
+        "error": error_text,
+    }
+
+
+def _warn_infra_error(record: dict[str, Any]) -> None:
+    """Print a one-line warning identifying the affected mutant."""
+    mutant_id = record.get("id") or record.get("file", "unknown")
+    print(f"Warning: mutant {mutant_id} infra_error: {record['error']}")
 
 
 def _print_summary(records: list[dict[str, Any]]) -> None:

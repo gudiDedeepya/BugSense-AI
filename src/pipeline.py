@@ -5,7 +5,6 @@ import importlib
 import os
 import random
 import shutil
-import tempfile
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -15,7 +14,13 @@ from typing import Any, Callable, Sequence
 
 from src.build_dataset import assign_splits, build_frame, write_outputs
 from src.mutators.base import Mutant, write_mutants
-from src.runner import CHECKED_FLAGS, compile_cpp, probe_bounds_checking, run_exe
+from src.runner import (
+    CHECKED_FLAGS,
+    compile_cpp,
+    probe_bounds_checking,
+    retry_temporary_directory,
+    run_exe,
+)
 from src.stress import load_generator
 from src.validate import validate_problem
 
@@ -31,6 +36,7 @@ class ProblemResult:
     validated: int = 0
     survived: int = 0
     compile_errors: int = 0
+    infra_errors: int = 0
     runtime_errors: int = 0
     timeouts: int = 0
     category_counts: Counter[str] = field(default_factory=Counter)
@@ -124,8 +130,8 @@ def check_reference(
     excluded = []
     captured_outputs: dict[Path, list[str]] = {}
 
-    with tempfile.TemporaryDirectory(
-        prefix=f"pipeline_{problem}_", dir=temporary_root
+    with retry_temporary_directory(
+        prefix=f"pipeline_{problem}_", directory=temporary_root
     ) as temporary_directory:
         executable_dir = Path(temporary_directory)
         for solution in solutions:
@@ -417,6 +423,8 @@ def _apply_validation_counts(result: ProblemResult, records: Sequence[dict[str, 
             result.survived += 1
         elif outcome == "compile_error":
             result.compile_errors += 1
+        elif outcome == "infra_error":
+            result.infra_errors += 1
         elif outcome == "killed_runtime_error":
             result.runtime_errors += 1
         elif outcome == "killed_timeout":
@@ -583,6 +591,7 @@ def _print_pipeline_summary(
         "Validated",
         "Survived",
         "Compile errors",
+        "Infra errors",
         "Runtime errors",
         "Timeouts",
         "Launches saved",
@@ -595,7 +604,8 @@ def _print_pipeline_summary(
             f"{', '.join(result.excluded_solutions)} | "
             f"{result.mutants_generated} | {result.validated} | "
             f"{result.survived} | {result.compile_errors} | "
-            f"{result.runtime_errors} | {result.timeouts} | "
+            f"{result.infra_errors} | {result.runtime_errors} | "
+            f"{result.timeouts} | "
             f"{result.launches_saved}"
         )
 
