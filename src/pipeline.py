@@ -362,6 +362,64 @@ def _discover_mutators() -> list[tuple[str, Any, str]]:
     return discovered
 
 
+def _select_mutants_for_solution(
+    problem: str,
+    solution: Path,
+    source: str,
+    mutators: Sequence[tuple[str, Any, str]],
+    max_per_file: int,
+) -> tuple[list[Mutant], list[tuple[str, int, int]]]:
+    """Generate full candidate lists, then select a seeded balanced subset."""
+    if max_per_file < 0:
+        raise ValueError("max_per_file must be non-negative")
+
+    candidate_lists: list[tuple[str, list[Mutant]]] = []
+    for _module_name, module, category in mutators:
+        candidates = list(module.generate_mutants(source))
+        shuffled = candidates.copy()
+        random.Random(
+            f"{problem}:{solution.name}:{category}"
+        ).shuffle(shuffled)
+        candidate_lists.append((category, shuffled))
+
+    selected_by_mutator: list[list[Mutant]] = [
+        [] for _category, _candidates in candidate_lists
+    ]
+    selected_count = 0
+    round_index = 0
+    while selected_count < max_per_file:
+        selected_this_round = False
+        for index, (_category, candidates) in enumerate(candidate_lists):
+            if round_index >= len(candidates) or selected_count >= max_per_file:
+                continue
+            selected_by_mutator[index].append(candidates[round_index])
+            selected_count += 1
+            selected_this_round = True
+        if not selected_this_round:
+            break
+        round_index += 1
+
+    selected: list[Mutant] = []
+    summary: list[tuple[str, int, int]] = []
+    for (category, candidates), chosen in zip(
+        candidate_lists, selected_by_mutator
+    ):
+        chosen.sort(key=lambda mutant: mutant.line)
+        summary.append((category, len(candidates), len(chosen)))
+        selected.extend(
+            Mutant(
+                source=mutant.source,
+                category=category,
+                operator=mutant.operator,
+                line=mutant.line,
+                original_snippet=mutant.original_snippet,
+                mutated_snippet=mutant.mutated_snippet,
+            )
+            for mutant in chosen
+        )
+    return selected, summary
+
+
 def generate_for_problem(
     problem: str,
     solutions: Sequence[Path],
@@ -385,23 +443,18 @@ def generate_for_problem(
     category_counts: Counter[str] = Counter()
     for solution in solutions:
         source = solution.read_text(encoding="utf-8")
-        generated_for_file: list[Mutant] = []
-        for _module_name, module, category in mutators:
-            remaining = max_per_file - len(generated_for_file)
-            if remaining <= 0:
-                break
-            mutants = module.generate_mutants(source)
-            for mutant in mutants[:remaining]:
-                generated_for_file.append(
-                    Mutant(
-                        source=mutant.source,
-                        category=category,
-                        operator=mutant.operator,
-                        line=mutant.line,
-                        original_snippet=mutant.original_snippet,
-                        mutated_snippet=mutant.mutated_snippet,
-                    )
-                )
+        generated_for_file, selection_summary = _select_mutants_for_solution(
+            problem,
+            solution,
+            source,
+            mutators,
+            max_per_file,
+        )
+        for category, candidate_count, selected_count in selection_summary:
+            print(
+                f"{problem}/{solution.name} {category}: "
+                f"{candidate_count} candidates, {selected_count} selected"
+            )
         entries = write_mutants(
             generated_for_file,
             solution,

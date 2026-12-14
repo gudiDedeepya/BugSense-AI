@@ -1,0 +1,2364 @@
+problem_id,fail_line,pass_line,diff_tokens,auto_suggestion,label,notes
+p00481,"const int INF = -1;
+const int MAX_H = 1010;
+const int MAX_W = 1010;
+const int MAX_N = 10;
+
+int H, W, N;
+char field[MAX_H][MAX_W];
+int d[MAX_H][MAX_W];
+int sx, sy, gx, gy;
+int power = 1;
+int dx[4] = {-1, 0, 1, 0}, dy[4] = {0, 1, 0, -1};
+
+typedef pair<int, int> P;
+
+void reset_d() {
+  for (int i = 0; i < H; i++)
+    for (int j = 0; j < W; j++)
+      d[i][j] = INF;
+}
+
+int bfs(int c) {
+  queue<P> que;
+  reset_d();
+  d[sx][sy] = c;
+  que.push(P(sx, sy));
+  while (que.size()) {
+    P p = que.front();
+    que.pop();
+    for (int i = 0; i < 4; i++) {
+      int nx = p.first + dx[i], ny = p.second + dy[i];
+      if (0 <= nx && nx <= H && 0 <= ny && ny <= W && field[nx][ny] != 'X' &&
+          d[nx][ny] == INF) {
+        d[nx][ny] = d[p.first][p.second] + 1;
+        que.push(P(nx, ny));
+        if (field[nx][ny] - '0' == power) {
+          sx = nx;
+          sy = ny;
+          power++;
+          return d[nx][ny];
+        }
+      }
+    }
+  }
+  return INF;
+}
+
+void solve() {
+  int c = 0;
+  for (int i = 0; i < N; i++) {
+    c = bfs(c);
+  }
+  printf(""%d\\n"", c);
+}
+
+int main() {
+  scanf(""%d %d %d"", &H, &W, &N);
+  for (int i = 0; i < H; i++) {
+    scanf(""%s"", field[i]);
+  }
+  for (int i = 0; i < H; i++) {
+    for (int j = 0; j < W; j++) {
+      if (field[i][j] == 'S') {
+        sx = i;
+        sy = j;
+      }
+      if (field[i][j] == 'G') {
+        gx = i;
+        gy = j;
+      }
+    }
+  }
+  solve();
+  return 0;","const int INF = 100000000;
+const int MAX_H = 1000;
+const int MAX_W = 1000;
+const int MAX_N = 9;
+
+int H, W, N;
+char field[MAX_H][MAX_W];
+int d[MAX_H][MAX_W]; // ?????????????????\\??´?????§??????????????°,
+                     // 1~N??§?????????????????§????????°??????+1
+int step[MAX_N + 1]; // ?????????????????\\??´?????§??????????????°,
+                     // 1~N??§?????????????????§????????°??????+1
+int sx, sy, gx, gy;
+int power = 1; // ??????????????????
+int dx[4] = {-1, 0, 1, 0}, dy[4] = {0, 1, 0, -1};
+
+typedef pair<int, int> P;
+
+void reset_d() {
+  for (int i = 0; i < H; i++)
+    for (int j = 0; j < W; j++)
+      d[i][j] = INF;
+}
+
+int bfs(int sx, int sy, int c) {
+  queue<P> que;
+  reset_d();
+  d[sx][sy] = c;
+  que.push(P(sx, sy));
+  while (que.size()) {
+    P p = que.front();
+    que.pop();
+    if (field[p.first][p.second] - '0' == N && step[N] != 0)
+      break;
+    for (int i = 0; i < 4; i++) {
+      int nx = p.first + dx[i], ny = p.second + dy[i];
+      if (0 <= nx && nx <= H && 0 <= ny && ny <= W && field[nx][ny] != 'X' &&
+          d[nx][ny] == INF) {
+        d[nx][ny] = d[p.first][p.second] + 1;
+        que.push(P(nx, ny));
+        if (field[nx][ny] - '0' == power) {
+          step[power] = d[nx][ny];
+          power++;
+          return bfs(nx, ny, d[nx][ny]);
+        }
+      }
+    }
+  }
+  return step[N];
+}
+
+void solve(int sx, int sy) {
+  int res = bfs(sx, sy, 0);
+  printf(""%d\\n"", res);
+}
+
+int main() {
+  scanf(""%d %d %d"", &H, &W, &N);
+  for (int i = 0; i < H; i++) {
+    scanf(""%s"", field[i]);
+  }
+  for (int i = 0; i < H; i++) {
+    for (int j = 0; j < W; j++) {
+      if (field[i][j] == 'S') {
+        sx = i;
+        sy = j;
+      }
+      if (field[i][j] == 'G') {
+        gx = i;
+        gy = j;
+      }
+    }
+  }","-@L8 -> 100000000@L8; 1@L8 -> <delete>@-; 1010@L9 -> 1000@L9; 1010@L10 -> 1000@L10; 10@L11 -> 9@L11; <insert>@- -> ]@L15; <insert>@- -> ;@L15; <insert>@- -> int@L17; <insert>@- -> step@L17; <insert>@- -> [@L17; <insert>@- -> MAX_N@L17; <insert>@- -> +@L17; <insert>@- -> 1@L17; <insert>@- -> int@L31; <insert>@- -> sx@L31; <insert>@- -> ,@L31; <insert>@- -> int@L31; <insert>@- -> sy@L31; <insert>@- -> ,@L31; <insert>@- -> ;@L38; <insert>@- -> if@L39; <insert>@- -> (@L39; <insert>@- -> field@L39; <insert>@- -> [@L39; <insert>@- -> p@L39; <insert>@- -> .@L39; <insert>@- -> first@L39; <insert>@- -> ]@L39; <insert>@- -> [@L39; <insert>@- -> p@L39; <insert>@- -> .@L39; <insert>@- -> second@L39; <insert>@- -> ]@L39; <insert>@- -> -@L39; <insert>@- -> '0'@L39; <insert>@- -> ==@L39; <insert>@- -> N@L39; <insert>@- -> &&@L39; <insert>@- -> step@L39; <insert>@- -> [@L39; <insert>@- -> N@L39; <insert>@- -> ]@L39; <insert>@- -> !=@L39; <insert>@- -> 0@L39; <insert>@- -> )@L39; <insert>@- -> break@L40; sx@L43 -> step@L48; =@L43 -> [@L48; nx@L43 -> <delete>@-; ;@L43 -> <delete>@-; sy@L44 -> <delete>@-; =@L44 -> <delete>@-; ny@L44 -> <delete>@-; ;@L44 -> <delete>@-; <insert>@- -> ]@L48; <insert>@- -> =@L48; <insert>@- -> d@L48; <insert>@- -> [@L48; <insert>@- -> nx@L48; <insert>@- -> ]@L48; <insert>@- -> [@L48; <insert>@- -> ny@L48; <insert>@- -> ]@L48; <insert>@- -> ;@L48; <insert>@- -> power@L49; d@L46 -> bfs@L50; [@L46 -> (@L50; nx@L46 -> nx@L50; ]@L46 -> ,@L50; [@L46 -> ny@L50; ny@L46 -> ,@L50; ]@L46 -> d@L50; <insert>@- -> [@L50; <insert>@- -> nx@L50; <insert>@- -> ]@L50; <insert>@- -> [@L50; <insert>@- -> ny@L50; <insert>@- -> ]@L50; <insert>@- -> )@L50; INF@L51 -> step@L55; <insert>@- -> [@L55; <insert>@- -> N@L55; <insert>@- -> ]@L55; )@L54 -> int@L58; {@L54 -> sx@L58; int@L55 -> ,@L58; c@L55 -> int@L58; =@L55 -> sy@L58; 0@L55 -> )@L58; ;@L55 -> {@L58; for@L56 -> int@L59; (@L56 -> res@L59; int@L56 -> <delete>@-; i@L56 -> <delete>@-; =@L56 -> <delete>@-; 0@L56 -> <delete>@-; ;@L56 -> <delete>@-; i@L56 -> <delete>@-; <@L56 -> <delete>@-; N@L56 -> <delete>@-; ;@L56 -> <delete>@-; i@L56 -> <delete>@-; ++@L56 -> <delete>@-; )@L56 -> <delete>@-; {@L56 -> <delete>@-; c@L57 -> <delete>@-; c@L57 -> sx@L59; )@L57 -> ,@L59; ;@L57 -> sy@L59; }@L58 -> ,@L59; <insert>@- -> 0@L59; <insert>@- -> )@L59; <insert>@- -> ;@L59; c@L59 -> res@L60; solve@L79 -> <delete>@-; (@L79 -> <delete>@-; )@L79 -> <delete>@-; ;@L79 -> <delete>@-; return@L80 -> <delete>@-; 0@L80 -> <delete>@-; ;@L80 -> <delete>@-",off_by_one,,
+p02257,"  if (a < boundaly)
+    return false;
+  if (a == boundaly)
+    return true;
+  if (a % 2 == 0)
+    return false;
+
+  double sqNum = sqrt(a);
+  for (int i = 3; i <= sqNum; i += boundaly) {
+    if (a % i == 0)
+      return false;
+  }
+
+  return true;
+}
+
+int main() {
+  int n, input;
+  int ans = 0;
+  scanf(""%d"", &n);","  if (a == boundaly)
+    return true;
+  if (a < boundaly)
+    return false;
+  if (a % 2 == 0)
+    return false;
+
+  double sqNum = sqrt(a);
+  for (int i = 0; i < sqNum - 1; i += boundaly) {
+    if (a % i == 0)
+      return false;
+  }
+
+  return true;
+}
+
+int main() {
+  int input;
+  int ans = 0;
+  while ((scanf(""%d"", &input)) != EOF) {
+    if (isPrime(input))
+      ans++;","<insert>@- -> if@L8; <insert>@- -> (@L8; <insert>@- -> a@L8; <insert>@- -> ==@L8; <insert>@- -> boundaly@L8; <insert>@- -> )@L8; <insert>@- -> return@L9; <insert>@- -> true@L9; <insert>@- -> ;@L9; ;@L9 -> <delete>@-; if@L10 -> <delete>@-; (@L10 -> <delete>@-; a@L10 -> <delete>@-; ==@L10 -> <delete>@-; boundaly@L10 -> <delete>@-; )@L10 -> <delete>@-; return@L11 -> <delete>@-; true@L11 -> <delete>@-; 3@L16 -> 0@L16; <=@L16 -> <@L16; <insert>@- -> -@L16; <insert>@- -> 1@L16; n@L25 -> <delete>@-; ,@L25 -> <delete>@-; <insert>@- -> while@L27; <insert>@- -> (@L27; <insert>@- -> (@L27; n@L27 -> input@L27; <insert>@- -> )@L27; <insert>@- -> !=@L27; <insert>@- -> EOF@L27; <insert>@- -> )@L27; <insert>@- -> {@L27; <insert>@- -> if@L28; <insert>@- -> (@L28; <insert>@- -> isPrime@L28; <insert>@- -> (@L28; <insert>@- -> input@L28; <insert>@- -> )@L28; <insert>@- -> )@L28; <insert>@- -> ans@L29; <insert>@- -> ++@L29",off_by_one,,
+p01140,"int memoH[MAX + 1][MAX + 1];
+int memoW[MAX + 1][MAX + 1];
+int countH[MAX * 1000 + 1];
+int countW[MAX * 1000 + 1];
+
+int main() {
+  int n, m, res;
+  while (cin >> n >> m, n | m) {
+    res = 0;
+    for (int i = 0; i <= MAX; i++) {
+      for (int j = 0; j <= MAX; j++) {
+        memoH[i][j] = memoW[i][j] = -1;
+      }
+    }
+    for (int i = 0; i <= MAX * 1000; i++) {
+      countH[i] = countW[i] = 0;
+    }
+    for (int i = 0; i < n; i++) {
+      cin >> memoH[i][i];
+    }
+    for (int i = 0; i < m; i++) {
+      cin >> memoW[i][i];
+    }
+    for (int j = 0; j < n; j++) {
+      for (int i = 0; i < n - j; i++) {
+        if (memoH[i + 1 + j][i + 1 + j] == -1)
+          break;
+        memoH[i][i + 1 + j] = memoH[i][i + j] + memoH[i + 1 + j][i + 1 + j];
+      }
+    }
+    for (int j = 0; j < m; j++) {
+      for (int i = 0; i < m - j; i++) {
+        if (memoW[i + 1 + j][i + 1 + j] == -1)
+          break;
+        memoW[i][i + 1 + j] = memoW[i][i + j] + memoW[i + 1 + j][i + 1 + j];
+      }
+    }
+    for (int i = 0; i < MAX; i++) {
+      for (int j = i; j < MAX; j++) {
+        if (memoH[i][j] != -1)
+          countH[memoH[i][j]]++;
+        if (memoW[i][j] != -1)
+          countW[memoW[i][j]]++;
+      }
+    }
+    for (int i = 0; i <= MAX * 1000; i++) {","int memoH[MAX][MAX];
+int memoW[MAX][MAX];
+int countH[MAX * 100 + 1];
+int countW[MAX * 100 + 1];
+
+int main() {
+  int n, m, res;
+  while (cin >> n >> m, n | m) {
+    res = 0;
+    for (int i = 0; i < MAX; i++) {
+      for (int j = 0; j < MAX; j++) {
+        memoH[i][j] = memoW[i][j] = -1;
+      }
+    }
+    for (int i = 0; i <= MAX * 100; i++) {
+      countH[i] = countW[i] = 0;
+    }
+    for (int i = 0; i < n; i++) {
+      cin >> memoH[i][i];
+    }
+    for (int i = 0; i < m; i++) {
+      cin >> memoW[i][i];
+    }
+    for (int j = 0; j < n; j++) {
+      for (int i = 0; i < n - j; i++) {
+        if (memoH[i + 1 + j][i + 1 + j] == -1)
+          break;
+        memoH[i][i + 1 + j] = memoH[i][i + j] + memoH[i + 1 + j][i + 1 + j];
+      }
+    }
+    for (int j = 0; j < m; j++) {
+      for (int i = 0; i < m - j; i++) {
+        if (memoW[i + 1 + j][i + 1 + j] == -1)
+          break;
+        memoW[i][i + 1 + j] = memoW[i][i + j] + memoW[i + 1 + j][i + 1 + j];
+      }
+    }
+    for (int i = 0; i < MAX; i++) {
+      for (int j = i; j < MAX; j++) {
+        if (memoH[i][j] != -1)
+          countH[memoH[i][j]]++;
+        if (memoW[i][j] != -1)
+          countW[memoW[i][j]]++;
+      }
+    }
+    for (int i = 0; i <= MAX * 100; i++) {",+@L19 -> ]@L19; 1@L19 -> [@L19; ]@L19 -> MAX@L19; [@L19 -> ]@L19; MAX@L19 -> ;@L19; +@L19 -> int@L20; 1@L19 -> memoW@L20; ]@L19 -> [@L20; ;@L19 -> MAX@L20; int@L20 -> ]@L20; memoW@L20 -> [@L20; [@L20 -> MAX@L20; MAX@L20 -> <delete>@-; +@L20 -> <delete>@-; 1@L20 -> <delete>@-; ]@L20 -> <delete>@-; [@L20 -> <delete>@-; MAX@L20 -> <delete>@-; +@L20 -> <delete>@-; 1@L20 -> <delete>@-; 1000@L21 -> 100@L21; 1000@L22 -> 100@L22; <insert>@- -> <@L28; <insert>@- -> MAX@L28; <insert>@- -> ;@L28; <insert>@- -> i@L28; <insert>@- -> ++@L28; <insert>@- -> )@L28; <insert>@- -> {@L28; <insert>@- -> for@L29; <insert>@- -> (@L29; <insert>@- -> int@L29; <insert>@- -> j@L29; <insert>@- -> =@L29; <insert>@- -> 0@L29; <insert>@- -> ;@L29; <insert>@- -> j@L29; <insert>@- -> <@L29; <insert>@- -> MAX@L29; <insert>@- -> ;@L29; <insert>@- -> j@L29; <insert>@- -> ++@L29; <insert>@- -> )@L29; <insert>@- -> {@L29; <insert>@- -> memoH@L30; <insert>@- -> [@L30; <insert>@- -> i@L30; <insert>@- -> ]@L30; <insert>@- -> [@L30; <insert>@- -> j@L30; <insert>@- -> ]@L30; <insert>@- -> =@L30; <insert>@- -> memoW@L30; <insert>@- -> [@L30; <insert>@- -> i@L30; <insert>@- -> ]@L30; <insert>@- -> [@L30; <insert>@- -> j@L30; <insert>@- -> ]@L30; <insert>@- -> =@L30; <insert>@- -> -@L30; <insert>@- -> 1@L30; <insert>@- -> ;@L30; <insert>@- -> }@L31; <insert>@- -> }@L32; <insert>@- -> for@L33; <insert>@- -> (@L33; <insert>@- -> int@L33; <insert>@- -> i@L33; <insert>@- -> =@L33; <insert>@- -> 0@L33; <insert>@- -> ;@L33; <insert>@- -> i@L33; ;@L28 -> <delete>@-; i@L28 -> <delete>@-; ++@L28 -> <delete>@-; )@L28 -> <delete>@-; {@L28 -> <delete>@-; for@L29 -> <delete>@-; (@L29 -> <delete>@-; int@L29 -> <delete>@-; j@L29 -> <delete>@-; =@L29 -> <delete>@-; 0@L29 -> <delete>@-; ;@L29 -> <delete>@-; j@L29 -> <delete>@-; <=@L29 -> <delete>@-; MAX@L29 -> <delete>@-; ;@L29 -> <delete>@-; j@L29 -> <delete>@-; ++@L29 -> <delete>@-; )@L29 -> <delete>@-; {@L29 -> <delete>@-; memoH@L30 -> <delete>@-; [@L30 -> <delete>@-; i@L30 -> <delete>@-; ]@L30 -> <delete>@-; [@L30 -> <delete>@-; j@L30 -> <delete>@-; ]@L30 -> <delete>@-; =@L30 -> <delete>@-; memoW@L30 -> <delete>@-; [@L30 -> <delete>@-; i@L30 -> <delete>@-; ]@L30 -> <delete>@-; [@L30 -> <delete>@-; j@L30 -> <delete>@-; ]@L30 -> <delete>@-; =@L30 -> <delete>@-; -@L30 -> <delete>@-; 1@L30 -> <delete>@-; ;@L30 -> <delete>@-; }@L31 -> <delete>@-; }@L32 -> <delete>@-; for@L33 -> <delete>@-; (@L33 -> <delete>@-; int@L33 -> <delete>@-; i@L33 -> <delete>@-; =@L33 -> <delete>@-; 0@L33 -> <delete>@-; ;@L33 -> <delete>@-; i@L33 -> <delete>@-; <=@L33 -> <delete>@-; MAX@L33 -> <delete>@-; 1000@L33 -> 100@L33; 1000@L64 -> 100@L64; ;@L64 -> ;@L64; i@L64 -> i@L64; ++@L64 -> ++@L64; )@L64 -> )@L64; {@L64 -> {@L64,off_by_one,,
+p02381,"  while (n != 0) {
+    int s[n];
+    m = 0;
+    for (int i = 0; i < n; i++) {
+      cin >> s[i];
+      m += s[i];
+    }
+
+    m /= (double)n;
+
+    for (int i = 0; i < n; i++)
+      A[j] += pow((s[i] - m), 2) / n;
+
+    A[j] = sqrt(A[j]);
+    cin >> n;
+    if (++j == count * 10) {","  int s[n + 1];
+  while (n != 0) {
+    m = 0;
+    for (int i = 0; i < n; i++) {
+      cin >> s[i];
+      m += s[i];
+    }
+
+    m /= (double)n;
+
+    for (int i = 0; i < n; i++)
+      A[j] += pow((s[i] - m), 2) / n;
+
+    A[j] = sqrt(A[j]);
+    cin >> n;
+    j++;
+  }
+
+  for (int i = 0; i < j; i++)",<insert>@- -> int@L11; <insert>@- -> s@L11; <insert>@- -> [@L11; <insert>@- -> n@L11; <insert>@- -> +@L11; <insert>@- -> 1@L11; <insert>@- -> ]@L11; <insert>@- -> ;@L11; int@L12 -> <delete>@-; s@L12 -> <delete>@-; [@L12 -> <delete>@-; n@L12 -> <delete>@-; ]@L12 -> <delete>@-; ;@L12 -> <delete>@-; if@L26 -> j@L26; <insert>@- -> ++@L26; <insert>@- -> ;@L26; <insert>@- -> }@L27; <insert>@- -> for@L29; <insert>@- -> int@L29; <insert>@- -> i@L29; <insert>@- -> =@L29; <insert>@- -> 0@L29; <insert>@- -> ;@L29; <insert>@- -> i@L29; <insert>@- -> <@L29; <insert>@- -> j@L29; <insert>@- -> ;@L29; <insert>@- -> i@L29; j@L26 -> <delete>@-; ==@L26 -> <delete>@-; count@L26 -> <delete>@-; *@L26 -> <delete>@-; 10@L26 -> <delete>@-; {@L26 -> <delete>@-,off_by_one,,
+p02413,"
+int main() {
+  int table[101][101] = {{}};
+  int i, j, r, c;
+  cin >> r >> c;
+  for (i = 0; i < r; i++) {
+    for (j = 0; j < c; j++) {
+      cin >> table[i][j];
+    }
+  }
+
+  for (i = 0; i < r; i++) {
+    for (j = 0; j < c; j++) {
+      table[i][c] += table[i][j];
+      table[r][j] += table[i][j];
+      table[r][c] += table[i][j];
+    }
+  }
+
+  for (i = 0; i <= r; i++) {
+    for (j = 0; j <= c; j++) {
+      if (j)
+        cout << "" "" << table[i][j];
+      else
+        cout << table[i][j];
+    }
+    cout << endl;
+  }
+  return 0;","int main() {
+  int table[101][101] = {{}};
+  int r, c, i, j, total;
+  cin >> r >> c;
+  for (i = 1; i <= r; i++) {
+    for (j = 1; j <= c; j++) {
+      cin >> table[i][j];
+    }
+  }
+  for (i = 1; i <= r; i++) {
+    total = 0;
+    for (j = 1; j <= c; j++) {
+      total += table[i][j];
+    }
+    table[i][c + 1] = total;
+  }
+
+  for (j = 1; j <= c + 1; j++) {
+    total = 0;
+    for (i = 1; i <= r; i++) {
+      total += table[i][j];
+    }
+    table[r + 1][j] = total;
+  }
+","<insert>@- -> r@L5; <insert>@- -> ,@L5; <insert>@- -> c@L5; <insert>@- -> ,@L5; r@L6 -> total@L5; ,@L6 -> <delete>@-; c@L6 -> <delete>@-; 0@L8 -> 1@L7; <@L8 -> <=@L7; 0@L9 -> 1@L8; <@L9 -> <=@L8; 0@L14 -> 1@L12; <@L14 -> <=@L12; <insert>@- -> total@L13; <insert>@- -> =@L13; <insert>@- -> 0@L13; <insert>@- -> ;@L13; 0@L15 -> 1@L14; <@L15 -> <=@L14; table@L16 -> total@L15; [@L16 -> <delete>@-; i@L16 -> <delete>@-; ]@L16 -> <delete>@-; [@L16 -> <delete>@-; c@L16 -> <delete>@-; ]@L16 -> <delete>@-; +=@L16 -> <delete>@-; table@L16 -> <delete>@-; [@L16 -> <delete>@-; i@L16 -> <delete>@-; ]@L16 -> <delete>@-; [@L16 -> <delete>@-; j@L16 -> <delete>@-; ]@L16 -> <delete>@-; ;@L16 -> <delete>@-; table@L17 -> <delete>@-; [@L17 -> <delete>@-; r@L17 -> <delete>@-; ]@L17 -> <delete>@-; [@L17 -> <delete>@-; j@L17 -> <delete>@-; ]@L17 -> <delete>@-; +=@L17 -> <delete>@-; table@L17 -> <delete>@-; [@L17 -> <delete>@-; i@L17 -> <delete>@-; ]@L17 -> <delete>@-; [@L17 -> <delete>@-; j@L17 -> <delete>@-; ]@L17 -> <delete>@-; ;@L17 -> <delete>@-; table@L18 -> <delete>@-; [@L18 -> <delete>@-; r@L18 -> <delete>@-; ]@L18 -> <delete>@-; [@L18 -> <delete>@-; c@L18 -> <delete>@-; ]@L18 -> <delete>@-; <insert>@- -> table@L17; <insert>@- -> [@L17; <insert>@- -> i@L17; <insert>@- -> ]@L17; <insert>@- -> [@L17; <insert>@- -> c@L17; <insert>@- -> +@L17; <insert>@- -> 1@L17; <insert>@- -> ]@L17; <insert>@- -> =@L17; <insert>@- -> total@L17; <insert>@- -> ;@L17; <insert>@- -> for@L20; <insert>@- -> (@L20; <insert>@- -> j@L20; <insert>@- -> =@L20; <insert>@- -> 1@L20; <insert>@- -> ;@L20; <insert>@- -> j@L20; <insert>@- -> <=@L20; <insert>@- -> c@L20; <insert>@- -> +@L20; <insert>@- -> 1@L20; <insert>@- -> ;@L20; <insert>@- -> j@L20; <insert>@- -> ++@L20; <insert>@- -> )@L20; <insert>@- -> {@L20; <insert>@- -> total@L21; <insert>@- -> =@L21; <insert>@- -> 0@L21; <insert>@- -> ;@L21; 0@L22 -> 1@L22; for@L23 -> total@L23; (@L23 -> +=@L23; j@L23 -> <delete>@-; =@L23 -> <delete>@-; 0@L23 -> <delete>@-; ;@L23 -> <delete>@-; j@L23 -> <delete>@-; <=@L23 -> <delete>@-; c@L23 -> <delete>@-; ;@L23 -> <delete>@-; j@L23 -> <delete>@-; ++@L23 -> <delete>@-; )@L23 -> <delete>@-; {@L23 -> <delete>@-; if@L24 -> <delete>@-; (@L24 -> <delete>@-; j@L24 -> <delete>@-; )@L24 -> <delete>@-; cout@L25 -> <delete>@-; <<@L25 -> <delete>@-; "" ""@L25 -> <delete>@-; <<@L25 -> <delete>@-; table@L25 -> <delete>@-; [@L25 -> <delete>@-; i@L25 -> <delete>@-; ]@L25 -> <delete>@-; [@L25 -> <delete>@-; j@L25 -> <delete>@-; ]@L25 -> <delete>@-; ;@L25 -> <delete>@-; else@L26 -> <delete>@-; cout@L27 -> <delete>@-; <<@L27 -> <delete>@-; cout@L29 -> table@L25; <<@L29 -> [@L25; endl@L29 -> r@L25; <insert>@- -> +@L25; <insert>@- -> 1@L25; <insert>@- -> ]@L25; <insert>@- -> [@L25; <insert>@- -> j@L25; <insert>@- -> ]@L25; <insert>@- -> =@L25; <insert>@- -> total@L25; return@L31 -> <delete>@-; 0@L31 -> <delete>@-; ;@L31 -> <delete>@-",off_by_one,,
+p02408,"int main() {
+  int n, x = 0, a[4][13] = {0};
+  char ch;
+  cin >> n;
+  for (int i = 0; i < n; i++) {
+    cin >> ch >> x;
+    if (ch == 'S') {
+      a[0][x - 1] = 1;
+    }
+    if (ch == 'H') {
+      a[1][x - 1] = 2;
+    }
+    if (ch == 'C') {
+      a[2][x - 1] = 3;
+    }
+    if (ch == 'D') {
+      a[3][x - 1] = 4;
+    }
+  }
+  for (int s = 0; s < 4; s++) {
+    for (int k = 1; k < 14; k++) {
+
+      if (a[s][k - 1] == 0 && s == 0) {
+        cout << ""S "" << k << endl;
+      }
+      if (a[s][k - 1] == 0 && s == 1) {
+        cout << ""H "" << k << endl;
+      }
+      if (a[s][k - 1] == 0 && s == 2) {
+        cout << ""C "" << k << endl;
+      }
+      if (a[s][k - 1] == 0 && s == 3) {
+        cout << ""D "" << k << endl;
+      }
+    }
+  }
+
+  return 0;
+}","int main(void) {
+
+  // 変数宣言&初期化
+  char spel; // 絵柄代入用
+  int num[52], total = 0, i = 0, j = 0;
+  bool card[4][13];
+
+  cin >> total;
+
+  // 入力
+  for (i = 0; i < total; i++) {
+    cin >> spel >> num[i];
+  }
+
+  //
+  for (i = 0; i < total; i++) {
+    if (spel == 'S') {
+      card[0][num[i]] = true;
+    }
+
+    if (spel == 'H') {
+      card[1][num[i]] = true;
+    }
+
+    if (spel == 'C') {
+      card[2][num[i]] = true;
+    }
+
+    if (spel == 'D') {
+      card[3][num[i]] = true;
+    }
+  }
+","<insert>@- -> void@L3; <insert>@- -> char@L6; <insert>@- -> spel@L6; <insert>@- -> ;@L6; n@L4 -> num@L7; <insert>@- -> [@L7; <insert>@- -> 52@L7; <insert>@- -> ]@L7; x@L4 -> total@L7; a@L4 -> i@L7; <insert>@- -> =@L7; <insert>@- -> 0@L7; <insert>@- -> ,@L7; <insert>@- -> j@L7; <insert>@- -> =@L7; <insert>@- -> 0@L7; <insert>@- -> ;@L7; <insert>@- -> bool@L8; <insert>@- -> card@L8; =@L4 -> <delete>@-; {@L4 -> <delete>@-; 0@L4 -> <delete>@-; }@L4 -> <delete>@-; ;@L4 -> <delete>@-; char@L5 -> <delete>@-; ch@L5 -> <delete>@-; n@L6 -> total@L10; int@L7 -> <delete>@-; n@L7 -> total@L13; ch@L8 -> spel@L14; x@L8 -> num@L14; <insert>@- -> [@L14; <insert>@- -> i@L14; <insert>@- -> ]@L14; if@L9 -> <delete>@-; (@L9 -> <delete>@-; ch@L9 -> <delete>@-; ==@L9 -> <delete>@-; 'S'@L9 -> <delete>@-; )@L9 -> <delete>@-; {@L9 -> <delete>@-; a@L10 -> <delete>@-; [@L10 -> <delete>@-; 0@L10 -> <delete>@-; ]@L10 -> <delete>@-; [@L10 -> <delete>@-; x@L10 -> <delete>@-; -@L10 -> <delete>@-; 1@L10 -> <delete>@-; ]@L10 -> <delete>@-; =@L10 -> <delete>@-; 1@L10 -> <delete>@-; ;@L10 -> <delete>@-; }@L11 -> <delete>@-; if@L12 -> <delete>@-; (@L12 -> <delete>@-; ch@L12 -> <delete>@-; ==@L12 -> <delete>@-; 'H'@L12 -> <delete>@-; )@L12 -> <delete>@-; {@L12 -> <delete>@-; a@L13 -> <delete>@-; [@L13 -> <delete>@-; 1@L13 -> <delete>@-; ]@L13 -> <delete>@-; [@L13 -> <delete>@-; x@L13 -> <delete>@-; -@L13 -> <delete>@-; 1@L13 -> <delete>@-; ]@L13 -> <delete>@-; =@L13 -> <delete>@-; 2@L13 -> <delete>@-; ;@L13 -> <delete>@-; }@L14 -> <delete>@-; if@L15 -> <delete>@-; (@L15 -> <delete>@-; ch@L15 -> <delete>@-; ==@L15 -> <delete>@-; 'C'@L15 -> <delete>@-; )@L15 -> <delete>@-; {@L15 -> <delete>@-; a@L16 -> <delete>@-; [@L16 -> <delete>@-; 2@L16 -> <delete>@-; ]@L16 -> <delete>@-; [@L16 -> <delete>@-; x@L16 -> <delete>@-; -@L16 -> <delete>@-; 1@L16 -> <delete>@-; ]@L16 -> <delete>@-; =@L16 -> <delete>@-; 3@L16 -> <delete>@-; ;@L16 -> <delete>@-; }@L17 -> <delete>@-; if@L18 -> <delete>@-; (@L18 -> <delete>@-; ch@L18 -> <delete>@-; ==@L18 -> <delete>@-; 'D'@L18 -> <delete>@-; )@L18 -> <delete>@-; {@L18 -> <delete>@-; a@L19 -> <delete>@-; [@L19 -> <delete>@-; 3@L19 -> <delete>@-; ]@L19 -> <delete>@-; [@L19 -> <delete>@-; x@L19 -> <delete>@-; -@L19 -> <delete>@-; 1@L19 -> <delete>@-; ]@L19 -> <delete>@-; =@L19 -> <delete>@-; 4@L19 -> <delete>@-; ;@L19 -> <delete>@-; }@L20 -> <delete>@-; int@L22 -> i@L18; s@L22 -> <delete>@-; s@L22 -> i@L18; 4@L22 -> total@L18; s@L22 -> i@L18; ++@L22 -> <delete>@-; )@L22 -> <delete>@-; {@L22 -> <delete>@-; for@L23 -> <delete>@-; (@L23 -> <delete>@-; int@L23 -> <delete>@-; k@L23 -> <delete>@-; =@L23 -> <delete>@-; 1@L23 -> <delete>@-; ;@L23 -> <delete>@-; k@L23 -> <delete>@-; <@L23 -> <delete>@-; 14@L23 -> <delete>@-; ;@L23 -> <delete>@-; k@L23 -> <delete>@-; a@L25 -> spel@L19; <insert>@- -> ==@L19; <insert>@- -> 'S'@L19; <insert>@- -> )@L19; <insert>@- -> {@L19; <insert>@- -> card@L20; s@L25 -> 0@L20; k@L25 -> num@L20; -@L25 -> [@L20; 1@L25 -> i@L20; ==@L25 -> ]@L20; 0@L25 -> =@L20; &&@L25 -> true@L20; s@L25 -> <delete>@-; ==@L25 -> <delete>@-; 0@L25 -> <delete>@-; )@L25 -> <delete>@-; {@L25 -> <delete>@-; cout@L26 -> <delete>@-; <<@L26 -> <delete>@-; ""S ""@L26 -> <delete>@-; <<@L26 -> <delete>@-; k@L26 -> <delete>@-; <<@L26 -> <delete>@-; endl@L26 -> <delete>@-; a@L28 -> spel@L23; <insert>@- -> ==@L23; <insert>@- -> 'H'@L23; <insert>@- -> )@L23; <insert>@- -> {@L23; <insert>@- -> card@L24; s@L28 -> 1@L24; k@L28 -> num@L24; -@L28 -> [@L24; 1@L28 -> i@L24; ==@L28 -> ]@L24; 0@L28 -> =@L24; &&@L28 -> true@L24; s@L28 -> <delete>@-; ==@L28 -> <delete>@-; 1@L28 -> <delete>@-; )@L28 -> <delete>@-; {@L28 -> <delete>@-; cout@L29 -> <delete>@-; <<@L29 -> <delete>@-; ""H ""@L29 -> <delete>@-; <<@L29 -> <delete>@-; k@L29 -> <delete>@-; <<@L29 -> <delete>@-; endl@L29 -> <delete>@-; a@L31 -> spel@L27; <insert>@- -> ==@L27; <insert>@- -> 'C'@L27; <insert>@- -> )@L27; <insert>@- -> {@L27; <insert>@- -> card@L28; s@L31 -> 2@L28; k@L31 -> num@L28; -@L31 -> [@L28; 1@L31 -> i@L28; ==@L31 -> ]@L28; 0@L31 -> =@L28; &&@L31 -> true@L28; s@L31 -> <delete>@-; ==@L31 -> <delete>@-; 2@L31 -> <delete>@-; )@L31 -> <delete>@-; {@L31 -> <delete>@-; cout@L32 -> <delete>@-; <<@L32 -> <delete>@-; ""C ""@L32 -> <delete>@-; <<@L32 -> <delete>@-; k@L32 -> <delete>@-; <<@L32 -> <delete>@-; endl@L32 -> <delete>@-; a@L34 -> spel@L31; <insert>@- -> ==@L31; <insert>@- -> 'D'@L31; <insert>@- -> )@L31; <insert>@- -> {@L31; <insert>@- -> card@L32; s@L34 -> 3@L32; k@L34 -> num@L32; -@L34 -> [@L32; 1@L34 -> i@L32; ==@L34 -> ]@L32; 0@L34 -> =@L32; &&@L34 -> true@L32; s@L34 -> <delete>@-; ==@L34 -> <delete>@-; 3@L34 -> <delete>@-; )@L34 -> <delete>@-; {@L34 -> <delete>@-; cout@L35 -> <delete>@-; <<@L35 -> <delete>@-; ""D ""@L35 -> <delete>@-; <<@L35 -> <delete>@-; k@L35 -> <delete>@-; <<@L35 -> <delete>@-; endl@L35 -> <delete>@-; }@L38 -> <delete>@-; return@L40 -> <delete>@-; 0@L40 -> <delete>@-; ;@L40 -> <delete>@-; }@L41 -> <delete>@-",off_by_one,,
+p02415,"    if (inp == '\\n') {
+      retsu[i + 1] = '\\0';",    if (inp == '.') {,'\\n'@L16 -> '.'@L16; retsu@L17 -> <delete>@-; [@L17 -> <delete>@-; i@L17 -> <delete>@-; +@L17 -> <delete>@-; 1@L17 -> <delete>@-; ]@L17 -> <delete>@-; =@L17 -> <delete>@-; '\\0'@L17 -> <delete>@-; ;@L17 -> <delete>@-,off_by_one,,
+p02555,"  ll int dp[s];
+  dp[0] = 0, dp[1] = 0, dp[2] = 1;
+  for (ll int i = 3; i < s; i++) {
+    dp[i] = (dp[i - 1] + dp[i - 3]) % 1000000007;
+  }
+  cout << dp[s - 1];","  ll int dp[s + 1];
+  dp[0] = 0, dp[1] = 0, dp[2] = 0, dp[3] = 1;
+  for (ll int i = 4; i <= s; i++) {
+    dp[i] = (dp[i - 1] + dp[i - 3]) % 1000000007;
+  }
+  cout << dp[s];","<insert>@- -> +@L8; <insert>@- -> 1@L8; <insert>@- -> 0@L9; <insert>@- -> ,@L9; <insert>@- -> dp@L9; <insert>@- -> [@L9; <insert>@- -> 3@L9; <insert>@- -> ]@L9; <insert>@- -> =@L9; 3@L10 -> 4@L10; <@L10 -> <=@L10; -@L13 -> <delete>@-; 1@L13 -> <delete>@-",off_by_one,,
+p00001,"#include <cstdio>
+#include <iostream>
+
+using namespace std;
+
+int main() {
+  int hM[10], I, K, temp;
+
+  for (I = 0; I < 10; I = I + 1)
+    scanf(""%d"", &hM[I]);
+
+  for (I = 0; I < 9; I = I + 1)
+    for (K = 0; K < 9 - I; K = K + 1)
+      if (hM[K] < hM[K + 1]) {
+        temp = hM[K];
+        hM[K] = hM[K + 1];
+        hM[K + 1] = temp;
+      }","#include <stdio.h>
+int main() {
+  int number[30];
+  int i, j, a, n;
+  scanf(""%d"", &n);
+  for (i = 0; i < n; i++)
+    scanf(""%d"", &number[i]);
+  for (i = 0; i < n; i++) {
+    for (j = i + 1; j < n; j++) {
+      if (number[i] < number[j]) {
+        a = number[i];
+        number[i] = number[j];
+        number[j] = a;
+      }
+    }
+  }
+  for (i = 0; i < 3; i++)
+    printf(""%d\\n"", number[i]);
+}","cstdio@L1 -> stdio@L1; <insert>@- -> .@L1; <insert>@- -> h@L1; #@L2 -> <delete>@-; include@L2 -> <delete>@-; <@L2 -> <delete>@-; iostream@L2 -> <delete>@-; >@L2 -> <delete>@-; using@L4 -> <delete>@-; namespace@L4 -> <delete>@-; std@L4 -> <delete>@-; ;@L4 -> <delete>@-; hM@L7 -> number@L3; 10@L7 -> 30@L3; <insert>@- -> ;@L3; <insert>@- -> int@L4; <insert>@- -> i@L4; I@L7 -> j@L4; K@L7 -> a@L4; temp@L7 -> n@L4; <insert>@- -> ;@L4; <insert>@- -> scanf@L5; <insert>@- -> (@L5; <insert>@- -> ""%d""@L5; <insert>@- -> ,@L5; <insert>@- -> &@L5; <insert>@- -> n@L5; <insert>@- -> )@L5; I@L9 -> i@L6; I@L9 -> i@L6; 10@L9 -> n@L6; I@L9 -> i@L6; =@L9 -> ++@L6; I@L9 -> <delete>@-; +@L9 -> <delete>@-; 1@L9 -> <delete>@-; hM@L10 -> number@L7; I@L10 -> i@L7; I@L12 -> i@L8; I@L12 -> i@L8; 9@L12 -> n@L8; I@L12 -> i@L8; <insert>@- -> ++@L8; <insert>@- -> )@L8; <insert>@- -> {@L8; <insert>@- -> for@L9; <insert>@- -> (@L9; <insert>@- -> j@L9; I@L12 -> i@L9; <insert>@- -> ;@L9; <insert>@- -> j@L9; <insert>@- -> <@L9; <insert>@- -> n@L9; <insert>@- -> ;@L9; <insert>@- -> j@L9; <insert>@- -> ++@L9; <insert>@- -> {@L9; <insert>@- -> if@L10; <insert>@- -> (@L10; <insert>@- -> number@L10; <insert>@- -> [@L10; <insert>@- -> i@L10; <insert>@- -> ]@L10; <insert>@- -> <@L10; <insert>@- -> number@L10; <insert>@- -> [@L10; <insert>@- -> j@L10; <insert>@- -> ]@L10; <insert>@- -> )@L10; <insert>@- -> {@L10; <insert>@- -> a@L11; <insert>@- -> =@L11; <insert>@- -> number@L11; <insert>@- -> [@L11; <insert>@- -> i@L11; <insert>@- -> ]@L11; <insert>@- -> ;@L11; <insert>@- -> number@L12; <insert>@- -> [@L12; <insert>@- -> i@L12; <insert>@- -> ]@L12; <insert>@- -> =@L12; <insert>@- -> number@L12; <insert>@- -> [@L12; <insert>@- -> j@L12; <insert>@- -> ]@L12; <insert>@- -> ;@L12; <insert>@- -> number@L13; <insert>@- -> [@L13; <insert>@- -> j@L13; <insert>@- -> ]@L13; <insert>@- -> =@L13; <insert>@- -> a@L13; <insert>@- -> ;@L13; <insert>@- -> }@L14; <insert>@- -> }@L15; <insert>@- -> }@L16; K@L13 -> i@L17; K@L13 -> i@L17; 9@L13 -> 3@L17; -@L13 -> <delete>@-; I@L13 -> <delete>@-; K@L13 -> i@L17; =@L13 -> ++@L17; K@L13 -> <delete>@-; +@L13 -> <delete>@-; 1@L13 -> <delete>@-; if@L14 -> printf@L18; hM@L14 -> ""%d\\n""@L18; <insert>@- -> ,@L18; <insert>@- -> number@L18; K@L14 -> i@L18; ]@L14 -> <delete>@-; <@L14 -> <delete>@-; hM@L14 -> <delete>@-; [@L14 -> <delete>@-; K@L14 -> <delete>@-; +@L14 -> <delete>@-; 1@L14 -> <delete>@-; {@L14 -> <delete>@-; temp@L15 -> <delete>@-; =@L15 -> <delete>@-; hM@L15 -> <delete>@-; [@L15 -> <delete>@-; K@L15 -> <delete>@-; ]@L15 -> <delete>@-; ;@L15 -> <delete>@-; hM@L16 -> <delete>@-; [@L16 -> <delete>@-; K@L16 -> <delete>@-; ]@L16 -> <delete>@-; =@L16 -> <delete>@-; hM@L16 -> <delete>@-; [@L16 -> <delete>@-; K@L16 -> <delete>@-; +@L16 -> <delete>@-; 1@L16 -> <delete>@-; ]@L16 -> <delete>@-; ;@L16 -> <delete>@-; hM@L17 -> <delete>@-; [@L17 -> <delete>@-; K@L17 -> <delete>@-; +@L17 -> <delete>@-; 1@L17 -> <delete>@-; ]@L17 -> <delete>@-; =@L17 -> <delete>@-; temp@L17 -> <delete>@-",off_by_one,,
+p02549,"int main(void) {
+  int n, k;
+  cin >> n >> k;
+  vector<int> l(k), r(k);
+  REP(i, k) cin >> l[i] >> r[i];
+  vector<mint> dp(n + 1);
+  vector<mint> dpsum(n + 1);
+  dp[1] = 1;
+  dpsum[1] = 1;
+  for (int i = 2; i <= n; i++) {
+    REP(j, k) {
+      //[l[j],r[j]]
+      int li = i - r[j];
+      int ri = i - l[j];
+      if (ri < 0)
+        continue;
+      li = max(li, 1);
+      dp[i] += dpsum[ri] - dpsum[li - 1]; // dp[li]~dp[ri]
+    }
+    dpsum[i] = dpsum[i - 1] + dp[i];
+  }","
+int main(void) {
+  int n, k;
+  cin >> n >> k;
+  int l[k], r[k];
+  REP(i, k) { cin >> l[i] >> r[i]; }
+  set<int> s;
+  REP(i, k) {
+    for (int j = l[i]; j <= r[i]; j++)
+      s.insert(j);
+  }
+  mint dp[n + 1];
+  REP(i, n + 1) dp[i] = 0;
+  dp[1] = 1;
+  for (int i = 1; i <= n; i++) {
+    for (auto j = s.begin(); j != s.end(); j++) {
+      if (dp[i].x != 0)
+        dp[i + *j] += dp[i];
+    }
+  }
+  cout << dp[n];
+  return 0;","vector@L68 -> <delete>@-; <@L68 -> <delete>@-; >@L68 -> <delete>@-; (@L68 -> [@L69; )@L68 -> ]@L69; (@L68 -> [@L69; )@L68 -> ]@L69; <insert>@- -> {@L70; vector@L70 -> }@L70; <insert>@- -> set@L71; <insert>@- -> int@L71; <insert>@- -> >@L71; <insert>@- -> s@L71; <insert>@- -> ;@L71; <insert>@- -> REP@L72; <insert>@- -> (@L72; <insert>@- -> i@L72; <insert>@- -> ,@L72; <insert>@- -> k@L72; <insert>@- -> )@L72; <insert>@- -> {@L72; <insert>@- -> for@L73; <insert>@- -> (@L73; <insert>@- -> int@L73; <insert>@- -> j@L73; <insert>@- -> =@L73; <insert>@- -> l@L73; <insert>@- -> [@L73; <insert>@- -> i@L73; <insert>@- -> ]@L73; <insert>@- -> ;@L73; <insert>@- -> j@L73; <insert>@- -> <=@L73; <insert>@- -> r@L73; <insert>@- -> [@L73; <insert>@- -> i@L73; <insert>@- -> ]@L73; <insert>@- -> ;@L73; <insert>@- -> j@L73; <insert>@- -> ++@L73; <insert>@- -> )@L73; <insert>@- -> s@L74; <insert>@- -> .@L74; <insert>@- -> insert@L74; <insert>@- -> (@L74; <insert>@- -> j@L74; <insert>@- -> )@L74; <insert>@- -> ;@L74; <insert>@- -> }@L75; >@L70 -> <delete>@-; <insert>@- -> [@L76; <insert>@- -> n@L76; <insert>@- -> +@L76; <insert>@- -> 1@L76; <insert>@- -> ]@L76; <insert>@- -> ;@L76; <insert>@- -> REP@L77; <insert>@- -> i@L77; <insert>@- -> ,@L77; ;@L70 -> dp@L77; vector@L71 -> [@L77; <@L71 -> i@L77; mint@L71 -> ]@L77; >@L71 -> =@L77; dpsum@L71 -> 0@L77; (@L71 -> <delete>@-; n@L71 -> <delete>@-; +@L71 -> <delete>@-; 1@L71 -> <delete>@-; )@L71 -> <delete>@-; [@L72 -> <delete>@-; 1@L72 -> <delete>@-; ]@L72 -> <delete>@-; =@L72 -> <delete>@-; 1@L72 -> <delete>@-; ;@L72 -> <delete>@-; dpsum@L73 -> <delete>@-; 2@L74 -> 1@L79; REP@L75 -> for@L80; <insert>@- -> auto@L80; ,@L75 -> =@L80; k@L75 -> s@L80; <insert>@- -> .@L80; <insert>@- -> begin@L80; <insert>@- -> (@L80; <insert>@- -> )@L80; <insert>@- -> ;@L80; <insert>@- -> j@L80; <insert>@- -> !=@L80; <insert>@- -> s@L80; <insert>@- -> .@L80; <insert>@- -> end@L80; <insert>@- -> (@L80; <insert>@- -> )@L80; <insert>@- -> ;@L80; <insert>@- -> j@L80; <insert>@- -> ++@L80; int@L77 -> <delete>@-; li@L77 -> <delete>@-; =@L77 -> <delete>@-; i@L77 -> <delete>@-; -@L77 -> <delete>@-; r@L77 -> <delete>@-; [@L77 -> <delete>@-; j@L77 -> <delete>@-; ]@L77 -> <delete>@-; ;@L77 -> <delete>@-; int@L78 -> <delete>@-; ri@L78 -> <delete>@-; =@L78 -> <delete>@-; i@L78 -> <delete>@-; -@L78 -> <delete>@-; l@L78 -> <delete>@-; [@L78 -> <delete>@-; j@L78 -> <delete>@-; ]@L78 -> <delete>@-; ;@L78 -> <delete>@-; ri@L79 -> <delete>@-; <@L79 -> <delete>@-; 0@L79 -> <delete>@-; )@L79 -> <delete>@-; continue@L80 -> <delete>@-; ;@L80 -> <delete>@-; li@L81 -> <delete>@-; =@L81 -> <delete>@-; max@L81 -> <delete>@-; (@L81 -> <delete>@-; li@L81 -> <delete>@-; ,@L81 -> <delete>@-; 1@L81 -> <delete>@-; )@L81 -> <delete>@-; ;@L81 -> <delete>@-; +=@L82 -> .@L81; dpsum@L82 -> x@L81; [@L82 -> !=@L81; ri@L82 -> 0@L81; ]@L82 -> )@L81; -@L82 -> dp@L82; dpsum@L82 -> <delete>@-; [@L82 -> <delete>@-; li@L82 -> <delete>@-; -@L82 -> <delete>@-; 1@L82 -> <delete>@-; ]@L82 -> <delete>@-; ;@L82 -> <delete>@-; }@L83 -> <delete>@-; dpsum@L84 -> <delete>@-; <insert>@- -> +@L82; <insert>@- -> *@L82; <insert>@- -> j@L82; =@L84 -> +=@L82; dpsum@L84 -> <delete>@-; [@L84 -> <delete>@-; i@L84 -> <delete>@-; -@L84 -> <delete>@-; 1@L84 -> <delete>@-; ]@L84 -> <delete>@-; +@L84 -> <delete>@-; <insert>@- -> }@L84; <insert>@- -> cout@L85; <insert>@- -> <<@L85; <insert>@- -> dp@L85; <insert>@- -> [@L85; <insert>@- -> n@L85; <insert>@- -> ]@L85; <insert>@- -> ;@L85; <insert>@- -> return@L86; <insert>@- -> 0@L86; <insert>@- -> ;@L86",off_by_one,,
+p02549,"#include <algorithm>
+#include <iostream>
+#include <utility>
+#include <vector>
+#define ll long long
+using namespace std;
+constexpr auto mod = 998244353;
+ll dp[200000 * 2 + 5];
+vector<pair<ll, ll>> v;
+int main() {
+  int n, k;
+  cin >> n >> k;
+  for (int i = 1; i <= k; i++) {
+    int a, b;
+    cin >> a >> b;
+    v.emplace_back(make_pair(a, b));
+  }
+  dp[1] = 1;
+  dp[2] = -1;
+  for (int i = 1; i <= n; i++) {
+    dp[i] = ((dp[i] + dp[i - 1]) % mod + mod) % mod;
+    for (int j = 0; j < k; j++) {
+      dp[i + v[j].first] = dp[i + v[j].first] + dp[i];
+      dp[i + v[j].second + 1] = dp[i + v[j].second + 1] - dp[i];
+    }
+  }
+  cout << dp[n] << endl;
+  // getchar();
+  // getchar();
+  return 0;
+}","// 差分dp
+//  #include<iostream>
+//  #include<algorithm>
+//  #include<vector>
+//  #include<utility>
+//  using namespace std;
+//  constexpr auto mod=998244353;
+//  vector<pair<int,int>> p;
+//  bool sieve[200000+5];
+//  vector<int> step;
+//  int dp[200000+5];
+//  int main(){
+//      int n,k;
+//      cin>>n>>k;
+//      for(int i=1;i<=k;i++){
+//          int a,b;
+//          cin>>a>>b;
+//          for(int j=a;j<=b;j++){
+//              if(!sieve[j]){
+//                  step.push_back(j);
+//                  sieve[j]=true;
+//              }
+//          }
+//      }
+//      dp[1]=1;
+//      for(int i=1;i<=n;i++){
+//          for(int j=0;j<step.size();j++){
+//              if(i-step[j]>0){
+//                  dp[i]=(dp[i]+dp[i-step[j]])%mod;","#@L1 -> <delete>@-; include@L1 -> <delete>@-; <@L1 -> <delete>@-; algorithm@L1 -> <delete>@-; >@L1 -> <delete>@-; #@L2 -> <delete>@-; include@L2 -> <delete>@-; <@L2 -> <delete>@-; iostream@L2 -> <delete>@-; >@L2 -> <delete>@-; #@L3 -> <delete>@-; include@L3 -> <delete>@-; <@L3 -> <delete>@-; utility@L3 -> <delete>@-; >@L3 -> <delete>@-; #@L4 -> <delete>@-; include@L4 -> <delete>@-; <@L4 -> <delete>@-; vector@L4 -> <delete>@-; >@L4 -> <delete>@-; #@L5 -> <delete>@-; define@L5 -> <delete>@-; ll@L5 -> <delete>@-; long@L5 -> <delete>@-; long@L5 -> <delete>@-; using@L6 -> <delete>@-; namespace@L6 -> <delete>@-; std@L6 -> <delete>@-; ;@L6 -> <delete>@-; constexpr@L7 -> <delete>@-; auto@L7 -> <delete>@-; mod@L7 -> <delete>@-; =@L7 -> <delete>@-; 998244353@L7 -> <delete>@-; ;@L7 -> <delete>@-; ll@L8 -> <delete>@-; dp@L8 -> <delete>@-; [@L8 -> <delete>@-; 200000@L8 -> <delete>@-; *@L8 -> <delete>@-; 2@L8 -> <delete>@-; +@L8 -> <delete>@-; 5@L8 -> <delete>@-; ]@L8 -> <delete>@-; ;@L8 -> <delete>@-; vector@L9 -> <delete>@-; <@L9 -> <delete>@-; pair@L9 -> <delete>@-; <@L9 -> <delete>@-; ll@L9 -> <delete>@-; ,@L9 -> <delete>@-; ll@L9 -> <delete>@-; >>@L9 -> <delete>@-; v@L9 -> <delete>@-; ;@L9 -> <delete>@-; int@L10 -> <delete>@-; main@L10 -> <delete>@-; (@L10 -> <delete>@-; )@L10 -> <delete>@-; {@L10 -> <delete>@-; int@L11 -> <delete>@-; n@L11 -> <delete>@-; ,@L11 -> <delete>@-; k@L11 -> <delete>@-; ;@L11 -> <delete>@-; cin@L12 -> <delete>@-; >>@L12 -> <delete>@-; n@L12 -> <delete>@-; >>@L12 -> <delete>@-; k@L12 -> <delete>@-; ;@L12 -> <delete>@-; for@L13 -> <delete>@-; (@L13 -> <delete>@-; int@L13 -> <delete>@-; i@L13 -> <delete>@-; =@L13 -> <delete>@-; 1@L13 -> <delete>@-; ;@L13 -> <delete>@-; i@L13 -> <delete>@-; <=@L13 -> <delete>@-; k@L13 -> <delete>@-; ;@L13 -> <delete>@-; i@L13 -> <delete>@-; ++@L13 -> <delete>@-; )@L13 -> <delete>@-; {@L13 -> <delete>@-; int@L14 -> <delete>@-; a@L14 -> <delete>@-; ,@L14 -> <delete>@-; b@L14 -> <delete>@-; ;@L14 -> <delete>@-; cin@L15 -> <delete>@-; >>@L15 -> <delete>@-; a@L15 -> <delete>@-; >>@L15 -> <delete>@-; b@L15 -> <delete>@-; ;@L15 -> <delete>@-; v@L16 -> <delete>@-; .@L16 -> <delete>@-; emplace_back@L16 -> <delete>@-; (@L16 -> <delete>@-; make_pair@L16 -> <delete>@-; (@L16 -> <delete>@-; a@L16 -> <delete>@-; ,@L16 -> <delete>@-; b@L16 -> <delete>@-; )@L16 -> <delete>@-; )@L16 -> <delete>@-; ;@L16 -> <delete>@-; }@L17 -> <delete>@-; dp@L18 -> <delete>@-; [@L18 -> <delete>@-; 1@L18 -> <delete>@-; ]@L18 -> <delete>@-; =@L18 -> <delete>@-; 1@L18 -> <delete>@-; ;@L18 -> <delete>@-; dp@L19 -> <delete>@-; [@L19 -> <delete>@-; 2@L19 -> <delete>@-; ]@L19 -> <delete>@-; =@L19 -> <delete>@-; -@L19 -> <delete>@-; 1@L19 -> <delete>@-; ;@L19 -> <delete>@-; for@L20 -> <delete>@-; (@L20 -> <delete>@-; int@L20 -> <delete>@-; i@L20 -> <delete>@-; =@L20 -> <delete>@-; 1@L20 -> <delete>@-; ;@L20 -> <delete>@-; i@L20 -> <delete>@-; <=@L20 -> <delete>@-; n@L20 -> <delete>@-; ;@L20 -> <delete>@-; i@L20 -> <delete>@-; ++@L20 -> <delete>@-; )@L20 -> <delete>@-; {@L20 -> <delete>@-; dp@L21 -> <delete>@-; [@L21 -> <delete>@-; i@L21 -> <delete>@-; ]@L21 -> <delete>@-; =@L21 -> <delete>@-; (@L21 -> <delete>@-; (@L21 -> <delete>@-; dp@L21 -> <delete>@-; [@L21 -> <delete>@-; i@L21 -> <delete>@-; ]@L21 -> <delete>@-; +@L21 -> <delete>@-; dp@L21 -> <delete>@-; [@L21 -> <delete>@-; i@L21 -> <delete>@-; -@L21 -> <delete>@-; 1@L21 -> <delete>@-; ]@L21 -> <delete>@-; )@L21 -> <delete>@-; %@L21 -> <delete>@-; mod@L21 -> <delete>@-; +@L21 -> <delete>@-; mod@L21 -> <delete>@-; )@L21 -> <delete>@-; %@L21 -> <delete>@-; mod@L21 -> <delete>@-; ;@L21 -> <delete>@-; for@L22 -> <delete>@-; (@L22 -> <delete>@-; int@L22 -> <delete>@-; j@L22 -> <delete>@-; =@L22 -> <delete>@-; 0@L22 -> <delete>@-; ;@L22 -> <delete>@-; j@L22 -> <delete>@-; <@L22 -> <delete>@-; k@L22 -> <delete>@-; ;@L22 -> <delete>@-; j@L22 -> <delete>@-; ++@L22 -> <delete>@-; )@L22 -> <delete>@-; {@L22 -> <delete>@-; dp@L23 -> <delete>@-; [@L23 -> <delete>@-; i@L23 -> <delete>@-; +@L23 -> <delete>@-; v@L23 -> <delete>@-; [@L23 -> <delete>@-; j@L23 -> <delete>@-; ]@L23 -> <delete>@-; .@L23 -> <delete>@-; first@L23 -> <delete>@-; ]@L23 -> <delete>@-; =@L23 -> <delete>@-; dp@L23 -> <delete>@-; [@L23 -> <delete>@-; i@L23 -> <delete>@-; +@L23 -> <delete>@-; v@L23 -> <delete>@-; [@L23 -> <delete>@-; j@L23 -> <delete>@-; ]@L23 -> <delete>@-; .@L23 -> <delete>@-; first@L23 -> <delete>@-; ]@L23 -> <delete>@-; +@L23 -> <delete>@-; dp@L23 -> <delete>@-; [@L23 -> <delete>@-; i@L23 -> <delete>@-; ]@L23 -> <delete>@-; ;@L23 -> <delete>@-; dp@L24 -> <delete>@-; [@L24 -> <delete>@-; i@L24 -> <delete>@-; +@L24 -> <delete>@-; v@L24 -> <delete>@-; [@L24 -> <delete>@-; j@L24 -> <delete>@-; ]@L24 -> <delete>@-; .@L24 -> <delete>@-; second@L24 -> <delete>@-; +@L24 -> <delete>@-; 1@L24 -> <delete>@-; ]@L24 -> <delete>@-; =@L24 -> <delete>@-; dp@L24 -> <delete>@-; [@L24 -> <delete>@-; i@L24 -> <delete>@-; +@L24 -> <delete>@-; v@L24 -> <delete>@-; [@L24 -> <delete>@-; j@L24 -> <delete>@-; ]@L24 -> <delete>@-; .@L24 -> <delete>@-; second@L24 -> <delete>@-; +@L24 -> <delete>@-; 1@L24 -> <delete>@-; ]@L24 -> <delete>@-; -@L24 -> <delete>@-; dp@L24 -> <delete>@-; [@L24 -> <delete>@-; i@L24 -> <delete>@-; ]@L24 -> <delete>@-; ;@L24 -> <delete>@-; }@L25 -> <delete>@-; }@L26 -> <delete>@-; cout@L27 -> <delete>@-; <<@L27 -> <delete>@-; dp@L27 -> <delete>@-; [@L27 -> <delete>@-; n@L27 -> <delete>@-; ]@L27 -> <delete>@-; <<@L27 -> <delete>@-; endl@L27 -> <delete>@-; ;@L27 -> <delete>@-; return@L30 -> <delete>@-; 0@L30 -> <delete>@-; ;@L30 -> <delete>@-; }@L31 -> <delete>@-",off_by_one,,
+p02407,"#include <iostream>
+using namespace std;
+
+int main() {
+  int n, a;
+  cin >> n;
+  int ns[n];
+  for (int i = 0; i < n; ++i) {
+    cin >> a;
+    ns[i] = a;
+  }
+  for (int j = 0; j < n; ++j) {
+    if (j > 0)
+      cout << "" "";
+    cout << ns[n - j - 1];
+  }","#include <cstdio>
+#include <iostream>
+using namespace std;
+
+int main() {
+  int n;
+  cin >> n;
+  int a[100];
+  for (int i = 0; i < n; i++) {
+    cin >> a[i];
+  }
+  for (int i = n; 1 <= i; i++) {
+    if (i)
+      cout << "" "";
+    cout << a[i];
+  }
+  return 0;","<insert>@- -> #@L1; <insert>@- -> include@L1; <insert>@- -> <@L1; <insert>@- -> cstdio@L1; <insert>@- -> >@L1; ,@L5 -> <delete>@-; a@L5 -> <delete>@-; ns@L7 -> a@L8; n@L7 -> 100@L8; <insert>@- -> i@L9; i@L8 -> <delete>@-; ;@L9 -> <delete>@-; ns@L10 -> <delete>@-; =@L10 -> <delete>@-; a@L10 -> <delete>@-; j@L12 -> i@L12; 0@L12 -> <delete>@-; ;@L12 -> <delete>@-; j@L12 -> <delete>@-; <@L12 -> <delete>@-; <insert>@- -> 1@L12; <insert>@- -> <=@L12; <insert>@- -> i@L12; <insert>@- -> ;@L12; <insert>@- -> i@L12; j@L12 -> <delete>@-; j@L13 -> i@L13; >@L13 -> <delete>@-; 0@L13 -> <delete>@-; ns@L15 -> a@L15; n@L15 -> i@L15; -@L15 -> <delete>@-; j@L15 -> <delete>@-; -@L15 -> <delete>@-; 1@L15 -> <delete>@-; <insert>@- -> return@L17; <insert>@- -> 0@L17; <insert>@- -> ;@L17",off_by_one,,
+p01140,"    rep(i, min(h.back(), w.back()) + 1) ans += hs[i] * ws[i];","    rep(i, max(h.back(), w.back()) + 1) ans += hs[i] * ws[i];",min@L22 -> max@L22,wrong_operator,,
+p02396,"#include <iostream>
+
+int main() {
+  int num;
+  int cnt = 1;
+  while (1) {
+    std::cin >> num;
+    if (num == 0)
+      break;
+    std::cout << ""Case "" << cnt << "": "" << num << std::endl;","#include <cstdio>
+
+int main() {
+  int num;
+  int cnt = 1;
+  do {
+    scanf(""%d"", num);
+    printf(""Case %d: %d, cnt, num"");
+    cnt++;
+  } while (num != 0);
+  return 0;
+}","iostream@L1 -> cstdio@L1; <insert>@- -> do@L6; <insert>@- -> {@L6; <insert>@- -> scanf@L7; <insert>@- -> (@L7; <insert>@- -> ""%d""@L7; <insert>@- -> ,@L7; <insert>@- -> num@L7; <insert>@- -> )@L7; <insert>@- -> ;@L7; <insert>@- -> printf@L8; <insert>@- -> (@L8; <insert>@- -> ""Case %d: %d, cnt, num""@L8; <insert>@- -> )@L8; <insert>@- -> ;@L8; <insert>@- -> cnt@L9; <insert>@- -> ++@L9; <insert>@- -> ;@L9; <insert>@- -> }@L10; 1@L6 -> <delete>@-; )@L6 -> <delete>@-; {@L6 -> <delete>@-; std@L7 -> <delete>@-; ::@L7 -> <delete>@-; cin@L7 -> <delete>@-; >>@L7 -> <delete>@-; ;@L7 -> !=@L10; if@L8 -> <delete>@-; (@L8 -> <delete>@-; num@L8 -> <delete>@-; ==@L8 -> <delete>@-; break@L9 -> <delete>@-; std@L10 -> return@L11; ::@L10 -> 0@L11; cout@L10 -> <delete>@-; <<@L10 -> <delete>@-; ""Case ""@L10 -> <delete>@-; <<@L10 -> <delete>@-; cnt@L10 -> <delete>@-; <<@L10 -> <delete>@-; "": ""@L10 -> <delete>@-; <<@L10 -> <delete>@-; num@L10 -> <delete>@-; <<@L10 -> <delete>@-; std@L10 -> <delete>@-; ::@L10 -> <delete>@-; endl@L10 -> <delete>@-; <insert>@- -> }@L12",wrong_variable,,
+p02555,"int main() {
+  int s;
+  cin >> s;
+  vector<int> dp(s + 1);
+  dp[0] = 1;
+  int x = 0;
+  for (int i = 1; i <= s; i++) {
+    if (i >= 3) {
+      x += dp[i - 3];
+      x %= mod;
+      dp[i] += x;
+      dp[i] %= mod;
+    }
+  }
+  cout << dp[s] << endl;
+}","uintmax_t combination(unsigned int n, unsigned int r) {
+  if (r * 2 > n)
+    r = n - r;
+  uintmax_t dividend = 1;
+  uintmax_t divisor = 1;
+  for (unsigned int i = 1; i <= r; ++i) {
+    dividend *= (n - i + 1);
+    divisor *= i;
+  }
+  return dividend / divisor;
+}
+
+int main() {
+  int n;
+  cin >> n;
+  if (n <= 2) {","<insert>@- -> uintmax_t@L18; <insert>@- -> combination@L18; <insert>@- -> (@L18; <insert>@- -> unsigned@L18; main@L18 -> n@L18; (@L18 -> ,@L18; <insert>@- -> unsigned@L18; <insert>@- -> int@L18; <insert>@- -> r@L18; int@L19 -> if@L19; s@L19 -> (@L19; <insert>@- -> r@L19; <insert>@- -> *@L19; <insert>@- -> 2@L19; <insert>@- -> >@L19; <insert>@- -> n@L19; <insert>@- -> )@L19; <insert>@- -> r@L20; <insert>@- -> =@L20; <insert>@- -> n@L20; <insert>@- -> -@L20; <insert>@- -> r@L20; cin@L20 -> uintmax_t@L21; >>@L20 -> dividend@L21; s@L20 -> <delete>@-; ;@L20 -> <delete>@-; vector@L21 -> <delete>@-; <@L21 -> <delete>@-; int@L21 -> <delete>@-; >@L21 -> <delete>@-; dp@L21 -> <delete>@-; (@L21 -> <delete>@-; s@L21 -> <delete>@-; +@L21 -> <delete>@-; 1@L21 -> <delete>@-; )@L21 -> <delete>@-; ;@L21 -> <delete>@-; dp@L22 -> <delete>@-; [@L22 -> <delete>@-; 0@L22 -> <delete>@-; ]@L22 -> <delete>@-; int@L23 -> uintmax_t@L22; x@L23 -> divisor@L22; 0@L23 -> 1@L22; <insert>@- -> unsigned@L23; s@L24 -> r@L23; <insert>@- -> ++@L23; ++@L24 -> <delete>@-; <insert>@- -> dividend@L24; <insert>@- -> *=@L24; <insert>@- -> (@L24; <insert>@- -> n@L24; <insert>@- -> -@L24; <insert>@- -> i@L24; <insert>@- -> +@L24; <insert>@- -> 1@L24; <insert>@- -> )@L24; <insert>@- -> ;@L24; <insert>@- -> divisor@L25; <insert>@- -> *=@L25; <insert>@- -> i@L25; <insert>@- -> ;@L25; <insert>@- -> }@L26; <insert>@- -> return@L27; <insert>@- -> dividend@L27; <insert>@- -> /@L27; <insert>@- -> divisor@L27; <insert>@- -> ;@L27; <insert>@- -> }@L28; <insert>@- -> int@L30; <insert>@- -> main@L30; <insert>@- -> (@L30; <insert>@- -> )@L30; <insert>@- -> {@L30; <insert>@- -> int@L31; <insert>@- -> n@L31; <insert>@- -> ;@L31; <insert>@- -> cin@L32; <insert>@- -> >>@L32; <insert>@- -> n@L32; <insert>@- -> ;@L32; i@L25 -> n@L33; >=@L25 -> <=@L33; 3@L25 -> 2@L33; x@L26 -> <delete>@-; +=@L26 -> <delete>@-; dp@L26 -> <delete>@-; [@L26 -> <delete>@-; i@L26 -> <delete>@-; -@L26 -> <delete>@-; 3@L26 -> <delete>@-; ]@L26 -> <delete>@-; ;@L26 -> <delete>@-; x@L27 -> <delete>@-; %=@L27 -> <delete>@-; mod@L27 -> <delete>@-; ;@L27 -> <delete>@-; dp@L28 -> <delete>@-; [@L28 -> <delete>@-; i@L28 -> <delete>@-; ]@L28 -> <delete>@-; +=@L28 -> <delete>@-; x@L28 -> <delete>@-; ;@L28 -> <delete>@-; dp@L29 -> <delete>@-; [@L29 -> <delete>@-; i@L29 -> <delete>@-; ]@L29 -> <delete>@-; %=@L29 -> <delete>@-; mod@L29 -> <delete>@-; ;@L29 -> <delete>@-; }@L30 -> <delete>@-; }@L31 -> <delete>@-; cout@L32 -> <delete>@-; <<@L32 -> <delete>@-; dp@L32 -> <delete>@-; [@L32 -> <delete>@-; s@L32 -> <delete>@-; ]@L32 -> <delete>@-; <<@L32 -> <delete>@-; endl@L32 -> <delete>@-; ;@L32 -> <delete>@-; }@L33 -> <delete>@-",wrong_variable,,
+p02536,"const int N = 100005;
+int p[N], cnt;
+int find(int x) {
+  if (x == p[x])
+    return x;
+  return find(p[x]);
+}
+void Union(int x, int y) {
+  x = find(x);
+  y = find(y);
+  if (x == y)
+    return;
+  p[x] = p[y];
+  cnt--;
+}
+int ans;
+bool pa[N];
+int main() {
+  int n, m;
+  scanf(""%d %d"", &n, &m);
+  cnt = n;
+  for (int i = 1; i <= n; i++)
+    p[i] = i;
+  for (int i = 1; i <= m; i++) {
+    int a, b;
+    scanf(""%d %d"", &a, &b);
+    Union(a, b);
+  }
+  printf(""%d\\n"", cnt - 1);
+  return 0;
+}","const int N = 400005;
+int p[N];
+bool bj[N];
+struct edge {
+  int v, next;
+} e[N * 2];
+int head[N], eid;
+// int find(int x){
+//	if (x==p[x]) return x;
+//	return find(p[x]);
+// }
+// void Union(int x,int y){
+//	x=find(x);
+//	y=find(y);
+//	if (x!=y) p[x]=y;
+// }
+// int ans;
+void addEdge(int u, int v) {
+  e[eid] = {v, head[u]};
+  head[u] = eid++;
+}
+void dfs(int u, int fa) {
+  bj[u] = 1;
+  //	cout<<u<<endl;
+  for (int i = head[u]; ~i; i = e[i].next) {
+    int v = e[i].v;
+    //	cout<<v<<endl;","100005@L3 -> 400005@L3; ,@L4 -> <delete>@-; cnt@L4 -> <delete>@-; ;@L4 -> <delete>@-; int@L5 -> <delete>@-; find@L5 -> <delete>@-; (@L5 -> <delete>@-; int@L5 -> <delete>@-; x@L5 -> <delete>@-; )@L5 -> <delete>@-; {@L5 -> <delete>@-; if@L6 -> <delete>@-; (@L6 -> <delete>@-; x@L6 -> <delete>@-; ==@L6 -> <delete>@-; p@L6 -> <delete>@-; [@L6 -> <delete>@-; x@L6 -> <delete>@-; ]@L6 -> <delete>@-; )@L6 -> <delete>@-; return@L7 -> <delete>@-; x@L7 -> <delete>@-; ;@L7 -> <delete>@-; return@L8 -> <delete>@-; find@L8 -> <delete>@-; (@L8 -> <delete>@-; p@L8 -> <delete>@-; [@L8 -> <delete>@-; x@L8 -> <delete>@-; ]@L8 -> <delete>@-; )@L8 -> <delete>@-; ;@L8 -> <delete>@-; }@L9 -> <delete>@-; void@L10 -> <delete>@-; Union@L10 -> <delete>@-; (@L10 -> <delete>@-; int@L10 -> <delete>@-; x@L10 -> <delete>@-; ,@L10 -> <delete>@-; int@L10 -> <delete>@-; y@L10 -> <delete>@-; )@L10 -> <delete>@-; {@L10 -> <delete>@-; x@L11 -> <delete>@-; =@L11 -> <delete>@-; find@L11 -> <delete>@-; (@L11 -> <delete>@-; x@L11 -> <delete>@-; )@L11 -> <delete>@-; ;@L11 -> <delete>@-; y@L12 -> <delete>@-; =@L12 -> <delete>@-; find@L12 -> <delete>@-; (@L12 -> <delete>@-; y@L12 -> <delete>@-; )@L12 -> <delete>@-; ;@L12 -> <delete>@-; if@L13 -> <delete>@-; (@L13 -> <delete>@-; x@L13 -> <delete>@-; ==@L13 -> <delete>@-; y@L13 -> <delete>@-; )@L13 -> <delete>@-; return@L14 -> <delete>@-; ;@L14 -> <delete>@-; p@L15 -> <delete>@-; [@L15 -> <delete>@-; x@L15 -> <delete>@-; ]@L15 -> <delete>@-; =@L15 -> <delete>@-; p@L15 -> <delete>@-; [@L15 -> <delete>@-; y@L15 -> <delete>@-; ]@L15 -> <delete>@-; ;@L15 -> <delete>@-; cnt@L16 -> <delete>@-; --@L16 -> <delete>@-; ;@L16 -> <delete>@-; }@L17 -> <delete>@-; int@L18 -> <delete>@-; ans@L18 -> <delete>@-; pa@L19 -> bj@L5; <insert>@- -> struct@L6; <insert>@- -> edge@L6; <insert>@- -> {@L6; main@L20 -> v@L7; <insert>@- -> ,@L7; <insert>@- -> next@L7; <insert>@- -> ;@L7; <insert>@- -> }@L8; <insert>@- -> e@L8; <insert>@- -> [@L8; <insert>@- -> N@L8; <insert>@- -> *@L8; <insert>@- -> 2@L8; <insert>@- -> ]@L8; <insert>@- -> ;@L8; <insert>@- -> int@L9; <insert>@- -> head@L9; <insert>@- -> [@L9; <insert>@- -> N@L9; <insert>@- -> ]@L9; <insert>@- -> ,@L9; <insert>@- -> eid@L9; <insert>@- -> ;@L9; <insert>@- -> void@L20; <insert>@- -> addEdge@L20; <insert>@- -> int@L20; <insert>@- -> u@L20; <insert>@- -> ,@L20; <insert>@- -> int@L20; <insert>@- -> v@L20; <insert>@- -> e@L21; <insert>@- -> [@L21; <insert>@- -> eid@L21; <insert>@- -> ]@L21; <insert>@- -> =@L21; <insert>@- -> {@L21; <insert>@- -> v@L21; <insert>@- -> ,@L21; <insert>@- -> head@L21; <insert>@- -> [@L21; <insert>@- -> u@L21; <insert>@- -> ]@L21; <insert>@- -> }@L21; <insert>@- -> ;@L21; <insert>@- -> head@L22; <insert>@- -> [@L22; <insert>@- -> u@L22; <insert>@- -> ]@L22; <insert>@- -> =@L22; <insert>@- -> eid@L22; <insert>@- -> ++@L22; <insert>@- -> ;@L22; <insert>@- -> }@L23; <insert>@- -> void@L24; <insert>@- -> dfs@L24; <insert>@- -> (@L24; n@L21 -> u@L24; m@L21 -> int@L24; ;@L21 -> fa@L24; scanf@L22 -> <delete>@-; (@L22 -> <delete>@-; ""%d %d""@L22 -> <delete>@-; ,@L22 -> <delete>@-; &@L22 -> <delete>@-; n@L22 -> <delete>@-; ,@L22 -> <delete>@-; &@L22 -> <delete>@-; m@L22 -> <delete>@-; ;@L22 -> {@L24; cnt@L23 -> bj@L25; <insert>@- -> [@L25; <insert>@- -> u@L25; <insert>@- -> ]@L25; n@L23 -> 1@L25; 1@L24 -> head@L27; <insert>@- -> [@L27; <insert>@- -> u@L27; <insert>@- -> ]@L27; <insert>@- -> ;@L27; <insert>@- -> ~@L27; <insert>@- -> i@L27; <=@L24 -> =@L27; n@L24 -> e@L27; ;@L24 -> <delete>@-; i@L24 -> <delete>@-; ++@L24 -> <delete>@-; )@L24 -> <delete>@-; p@L25 -> <delete>@-; =@L25 -> .@L27; i@L25 -> next@L27; ;@L25 -> <delete>@-; for@L26 -> <delete>@-; (@L26 -> <delete>@-; int@L26 -> <delete>@-; i@L26 -> <delete>@-; =@L26 -> <delete>@-; 1@L26 -> <delete>@-; ;@L26 -> <delete>@-; i@L26 -> <delete>@-; <=@L26 -> <delete>@-; m@L26 -> <delete>@-; ;@L26 -> <delete>@-; i@L26 -> <delete>@-; ++@L26 -> <delete>@-; a@L27 -> v@L28; ,@L27 -> =@L28; b@L27 -> e@L28; <insert>@- -> [@L28; <insert>@- -> i@L28; <insert>@- -> ]@L28; <insert>@- -> .@L28; <insert>@- -> v@L28; scanf@L28 -> <delete>@-; (@L28 -> <delete>@-; ""%d %d""@L28 -> <delete>@-; ,@L28 -> <delete>@-; &@L28 -> <delete>@-; a@L28 -> <delete>@-; ,@L28 -> <delete>@-; &@L28 -> <delete>@-; b@L28 -> <delete>@-; )@L28 -> <delete>@-; ;@L28 -> <delete>@-; Union@L29 -> <delete>@-; (@L29 -> <delete>@-; a@L29 -> <delete>@-; ,@L29 -> <delete>@-; b@L29 -> <delete>@-; )@L29 -> <delete>@-; ;@L29 -> <delete>@-; }@L30 -> <delete>@-; printf@L31 -> <delete>@-; (@L31 -> <delete>@-; ""%d\\n""@L31 -> <delete>@-; ,@L31 -> <delete>@-; cnt@L31 -> <delete>@-; -@L31 -> <delete>@-; 1@L31 -> <delete>@-; )@L31 -> <delete>@-; ;@L31 -> <delete>@-; return@L32 -> <delete>@-; 0@L32 -> <delete>@-; ;@L32 -> <delete>@-; }@L33 -> <delete>@-",wrong_variable,,
+p02548,"#define mod 998244353
+#define pb push_back
+#define ff first
+#define ss second
+#define con continue
+#define ub upper_bound
+#define lb lower_bound
+#define sum(a) (accumulate((a).begin(), (a).end(), 0ll))
+#define mine(a) (*min_element((a).begin(), (a).end()))
+#define maxe(a) (*max_element((a).begin(), (a).end()))
+#define mini(a) (min_element((a).begin(), (a).end()) - (a).begin())
+#define maxi(a) (max_element((a).begin(), (a).end()) - (a).begin())
+#define lowb(a, x) (lower_bound((a).begin(), (a).end(), (x)) - (a).begin())
+#define uppb(a, x) (upper_bound((a).begin(), (a).end(), (x)) - (a).begin())
+
+const int dx[] = {-1, 0, 1, 0};
+const int dy[] = {0, -1, 0, 1};
+
+const int dx8[] = {-1, 0, 1, 0, 1, 1, -1, -1};
+const int dy8[] = {0, -1, 0, 1, 1, -1, 1, -1};
+
+// unordered_map<ll,ll> m1 ;
+void solve() {
+
+  ll n;
+  cin >> n;
+  vector<ll> arr(n + 1, 1);
+  for (ll i = 1; i <= n; i++) {
+    for (ll j = i * 2; j <= n; j += i)
+      arr[j]++;
+  }
+  ll ans = 0;
+  for (ll j = 1; j < n; j++)
+    ans += arr[j];
+  cout << ans << endl;
+}
+
+// cout << arr2[n-1]<< endl;
+
+int main() {
+  ios_base::sync_with_stdio(false);
+  cin.tie(NULL);
+  solve();
+}","#define mod 1000000007
+#define pb push_back
+#define ff first
+#define ss second
+#define con continue
+#define ub upper_bound
+#define lb lower_bound
+#define sum(a) (accumulate((a).begin(), (a).end(), 0ll))
+#define mine(a) (*min_element((a).begin(), (a).end()))
+#define maxe(a) (*max_element((a).begin(), (a).end()))
+#define mini(a) (min_element((a).begin(), (a).end()) - (a).begin())
+#define maxi(a) (max_element((a).begin(), (a).end()) - (a).begin())
+#define lowb(a, x) (lower_bound((a).begin(), (a).end(), (x)) - (a).begin())
+#define uppb(a, x) (upper_bound((a).begin(), (a).end(), (x)) - (a).begin())
+
+const int dx[] = {-1, 0, 1, 0};
+const int dy[] = {0, -1, 0, 1};
+
+const int dx8[] = {-1, 0, 1, 0, 1, 1, -1, -1};
+const int dy8[] = {0, -1, 0, 1, 1, -1, 1, -1};
+
+vector<ll> p;
+void seive(ll x) {
+
+  for (ll i = 2; i <= sqrt(x); ++i) {
+    if (p[i] == -1) {
+      p[i] = i;
+      for (ll j = i * i; j <= x; j += i)
+        p[j] = i;
+    }
+  }
+}
+unordered_map<int, int> m;
+ll f(ll x) {
+  m.clear();
+  if (x == 1)
+    return 1;
+  ll ans = 1;
+  ll c = 1;
+  while (x != 1) {
+    if (p[x] == -1) {
+      m[x]++;
+      break;
+    }","998244353@L5 -> 1000000007@L5; void@L27 -> <delete>@-; solve@L27 -> <delete>@-; (@L27 -> <delete>@-; )@L27 -> <delete>@-; {@L27 -> <delete>@-; ll@L29 -> <delete>@-; n@L29 -> <delete>@-; ;@L29 -> <delete>@-; cin@L30 -> <delete>@-; >>@L30 -> <delete>@-; n@L30 -> <delete>@-; ;@L30 -> <delete>@-; arr@L31 -> p@L26; (@L31 -> ;@L26; n@L31 -> void@L27; +@L31 -> seive@L27; 1@L31 -> (@L27; ,@L31 -> ll@L27; 1@L31 -> x@L27; )@L31 -> )@L27; ;@L31 -> {@L27; 1@L32 -> 2@L29; n@L32 -> sqrt@L29; ;@L32 -> (@L29; i@L32 -> x@L29; <insert>@- -> )@L29; <insert>@- -> ;@L29; )@L32 -> i@L29; {@L32 -> )@L29; <insert>@- -> {@L29; <insert>@- -> if@L30; <insert>@- -> (@L30; <insert>@- -> p@L30; <insert>@- -> [@L30; <insert>@- -> i@L30; <insert>@- -> ]@L30; <insert>@- -> ==@L30; <insert>@- -> -@L30; <insert>@- -> 1@L30; <insert>@- -> )@L30; <insert>@- -> {@L30; <insert>@- -> p@L31; <insert>@- -> [@L31; <insert>@- -> i@L31; <insert>@- -> ]@L31; <insert>@- -> =@L31; <insert>@- -> i@L31; <insert>@- -> ;@L31; 2@L33 -> i@L32; n@L33 -> x@L32; arr@L34 -> p@L33; <insert>@- -> =@L33; <insert>@- -> i@L33; <insert>@- -> ;@L33; <insert>@- -> }@L34; <insert>@- -> }@L35; <insert>@- -> }@L36; <insert>@- -> unordered_map@L37; <insert>@- -> <@L37; <insert>@- -> int@L37; <insert>@- -> ,@L37; <insert>@- -> int@L37; <insert>@- -> >@L37; <insert>@- -> m@L37; <insert>@- -> ;@L37; <insert>@- -> ll@L38; <insert>@- -> f@L38; <insert>@- -> (@L38; <insert>@- -> ll@L38; <insert>@- -> x@L38; <insert>@- -> )@L38; <insert>@- -> {@L38; <insert>@- -> m@L39; <insert>@- -> .@L39; <insert>@- -> clear@L39; <insert>@- -> (@L39; <insert>@- -> )@L39; <insert>@- -> ;@L39; <insert>@- -> if@L40; <insert>@- -> (@L40; <insert>@- -> x@L40; <insert>@- -> ==@L40; <insert>@- -> 1@L40; <insert>@- -> )@L40; <insert>@- -> return@L41; <insert>@- -> 1@L41; <insert>@- -> ;@L41; <insert>@- -> ll@L42; <insert>@- -> ans@L42; <insert>@- -> =@L42; <insert>@- -> 1@L42; <insert>@- -> ;@L42; <insert>@- -> ll@L43; <insert>@- -> c@L43; <insert>@- -> =@L43; <insert>@- -> 1@L43; <insert>@- -> ;@L43; <insert>@- -> while@L44; <insert>@- -> (@L44; <insert>@- -> x@L44; <insert>@- -> !=@L44; <insert>@- -> 1@L44; <insert>@- -> )@L44; <insert>@- -> {@L44; <insert>@- -> if@L45; <insert>@- -> (@L45; <insert>@- -> p@L45; <insert>@- -> [@L45; <insert>@- -> x@L45; <insert>@- -> ]@L45; <insert>@- -> ==@L45; <insert>@- -> -@L45; <insert>@- -> 1@L45; <insert>@- -> )@L45; <insert>@- -> {@L45; <insert>@- -> m@L46; <insert>@- -> [@L46; <insert>@- -> x@L46; <insert>@- -> ]@L46; }@L35 -> break@L47; ll@L36 -> ;@L47; ans@L36 -> }@L48; =@L36 -> <delete>@-; 0@L36 -> <delete>@-; ;@L36 -> <delete>@-; for@L37 -> <delete>@-; (@L37 -> <delete>@-; ll@L37 -> <delete>@-; j@L37 -> <delete>@-; =@L37 -> <delete>@-; 1@L37 -> <delete>@-; ;@L37 -> <delete>@-; j@L37 -> <delete>@-; <@L37 -> <delete>@-; n@L37 -> <delete>@-; ;@L37 -> <delete>@-; j@L37 -> <delete>@-; ++@L37 -> <delete>@-; )@L37 -> <delete>@-; ans@L38 -> <delete>@-; +=@L38 -> <delete>@-; arr@L38 -> <delete>@-; [@L38 -> <delete>@-; j@L38 -> <delete>@-; ]@L38 -> <delete>@-; ;@L38 -> <delete>@-; cout@L39 -> <delete>@-; <<@L39 -> <delete>@-; ans@L39 -> <delete>@-; <<@L39 -> <delete>@-; endl@L39 -> <delete>@-; ;@L39 -> <delete>@-; }@L40 -> <delete>@-; int@L44 -> <delete>@-; main@L44 -> <delete>@-; (@L44 -> <delete>@-; )@L44 -> <delete>@-; {@L44 -> <delete>@-; ios_base@L45 -> <delete>@-; ::@L45 -> <delete>@-; sync_with_stdio@L45 -> <delete>@-; (@L45 -> <delete>@-; false@L45 -> <delete>@-; )@L45 -> <delete>@-; ;@L45 -> <delete>@-; cin@L46 -> <delete>@-; .@L46 -> <delete>@-; tie@L46 -> <delete>@-; (@L46 -> <delete>@-; NULL@L46 -> <delete>@-; )@L46 -> <delete>@-; ;@L46 -> <delete>@-; solve@L47 -> <delete>@-; (@L47 -> <delete>@-; )@L47 -> <delete>@-; ;@L47 -> <delete>@-; }@L48 -> <delete>@-",wrong_variable,,
+p01227,"#define MAX 100000
+using namespace std;
+
+int main() {
+  int m, n, k;
+  // vector<int> data;
+  vector<int> x;
+  vector<int> sum;
+  int dis[MAX] = {0};
+  cin >> m;
+  sum.resize(m, 0);
+  // data.resize(m);
+  for (int i = 0; i < m; i++) {
+    // sum=0;
+    cin >> n >> k;
+    x.resize(n, 0);
+","#define MAX 10000
+using namespace std;
+
+int main() {
+  int m, n, k;
+  vector<int> data;
+  vector<int> x;
+  vector<int> sum;
+  int dis[MAX] = {0};
+  cin >> m;
+  data.resize(m);
+  for (int i = 0; i < m; i++) {
+    // sum=0;
+    cin >> n >> k;
+    x.resize(n);
+    sum.resize(n, 0);
+    // dis.resize(n-1);","100000@L4 -> 10000@L4; <insert>@- -> ;@L8; <insert>@- -> vector@L9; <insert>@- -> <@L9; <insert>@- -> int@L9; <insert>@- -> >@L9; <insert>@- -> data@L9; sum@L14 -> data@L14; ,@L14 -> <delete>@-; 0@L14 -> <delete>@-; <insert>@- -> )@L18; <insert>@- -> ;@L18; <insert>@- -> sum@L19; <insert>@- -> .@L19; <insert>@- -> resize@L19; <insert>@- -> (@L19; <insert>@- -> n@L19",wrong_variable,,
+p02410,"      scanf(""%d"", &x[i][j]);
+    }
+  }
+  for (i = 0; i < b; i++) {
+    z[i] = 0;
+    scanf(""%d"", &y[i]);
+  }
+  for (i = 0; i < a; i++) {
+    for (j = 0; j < b; j++) {
+      z[i] += y[j] * x[i][j];
+    }
+  }
+  for (i = 0; i < a; i++) {","      scanf(""%d"", x[i][j]);
+    }
+  }
+  for (i = 0; i < b; i++) {
+    z[i] = 0;
+    scanf(""%d"", y[i]);
+  }
+  for (i = 0; i < a; i++) {
+    for (j = 0; j < b; j++) {
+      z[i] += y[j] * x[i][j];
+    }
+  }
+  for (i = 0; i < b; i++) {",&@L7 -> <delete>@-; &@L12 -> <delete>@-; a@L19 -> b@L19,wrong_variable,,
+p02537,"// LST定義（範囲更新、範囲最大値取得）
+using TypeLST = long long;
+const TypeLST INF = 8e18;
+const TypeLST ID = 8e18;
+TypeLST op(TypeLST a, TypeLST b) { return std::max(a, b); }
+TypeLST e() { return -INF; }
+TypeLST mapping(TypeLST f, TypeLST x) { return (f == ID ? x : f); }
+TypeLST composition(TypeLST f, TypeLST g) { return (f == ID ? g : f); }
+TypeLST id() { return ID; }
+
+int main() {
+  ll N, K;
+  cin >> N >> K;
+  vt<ll> A(N);
+  each(i, e, A) cin >> e;
+  DS_NyaaLST<TypeLST, op, e, TypeLST, mapping, composition, id> lst(
+      vt<TypeLST>(300000 + 2));
+
+  lst.apply(A[0], A[0] + 1, 1);","using TypeLST = long long;
+const TypeLST LST_INF = 8e18;
+TypeLST op(TypeLST a, TypeLST b) { return std::max(a, b); }
+TypeLST e() { return -LST_INF; }
+TypeLST mapping(TypeLST f, TypeLST x) { return f + x; }
+TypeLST composition(TypeLST f, TypeLST g) { return f + g; }
+TypeLST id() { return 0; }
+
+int main() {
+  int N, K;
+  cin >> N >> K;
+  vt<int> A(N);
+  each(i, e, A) cin >> e;
+  DS_NyaaLST<TypeLST, op, e, TypeLST, mapping, composition, id> lst(N);
+
+  lst.apply(A[0], A[0] + 1, 1);
+  rep(i, 1, Size(A))
+      lst.apply(A[i], A[i] + 1,
+                lst.prod(max(0, A[i] - K), min(300000 + 1, A[i] + K + 1)) + 1);
+
+  ll ans = 0;
+  rep(i, 0, Size(A)) ans = max(ans, lst.prod(A[i], A[i] + 1));","INF@L335 -> LST_INF@L334; =@L335 -> <delete>@-; 8e18@L335 -> <delete>@-; ;@L335 -> <delete>@-; const@L336 -> <delete>@-; TypeLST@L336 -> <delete>@-; ID@L336 -> <delete>@-; INF@L338 -> LST_INF@L336; (@L339 -> f@L337; f@L339 -> +@L337; ==@L339 -> <delete>@-; ID@L339 -> <delete>@-; ?@L339 -> <delete>@-; :@L339 -> <delete>@-; f@L339 -> <delete>@-; )@L339 -> <delete>@-; (@L340 -> f@L338; f@L340 -> +@L338; ==@L340 -> <delete>@-; ID@L340 -> <delete>@-; ?@L340 -> <delete>@-; :@L340 -> <delete>@-; f@L340 -> <delete>@-; )@L340 -> <delete>@-; ID@L341 -> 0@L339; ll@L344 -> int@L342; ll@L346 -> int@L344; vt@L349 -> N@L346; <@L349 -> )@L346; TypeLST@L349 -> ;@L346; >@L349 -> lst@L348; <insert>@- -> .@L348; <insert>@- -> apply@L348; <insert>@- -> (@L348; <insert>@- -> A@L348; <insert>@- -> [@L348; <insert>@- -> 0@L348; <insert>@- -> ]@L348; <insert>@- -> ,@L348; <insert>@- -> A@L348; <insert>@- -> [@L348; <insert>@- -> 0@L348; <insert>@- -> ]@L348; <insert>@- -> +@L348; <insert>@- -> 1@L348; <insert>@- -> ,@L348; <insert>@- -> 1@L348; <insert>@- -> )@L348; <insert>@- -> ;@L348; <insert>@- -> rep@L349; <insert>@- -> (@L349; <insert>@- -> i@L349; <insert>@- -> ,@L349; <insert>@- -> 1@L349; <insert>@- -> ,@L349; <insert>@- -> Size@L349; <insert>@- -> (@L349; <insert>@- -> A@L349; <insert>@- -> )@L349; <insert>@- -> )@L349; <insert>@- -> lst@L350; <insert>@- -> .@L350; <insert>@- -> apply@L350; <insert>@- -> (@L350; <insert>@- -> A@L350; <insert>@- -> [@L350; <insert>@- -> i@L350; <insert>@- -> ]@L350; <insert>@- -> ,@L350; <insert>@- -> A@L350; <insert>@- -> [@L350; <insert>@- -> i@L350; <insert>@- -> ]@L350; <insert>@- -> +@L350; <insert>@- -> 1@L350; <insert>@- -> ,@L350; <insert>@- -> lst@L351; <insert>@- -> .@L351; <insert>@- -> prod@L351; <insert>@- -> (@L351; <insert>@- -> max@L351; <insert>@- -> (@L351; <insert>@- -> 0@L351; <insert>@- -> ,@L351; <insert>@- -> A@L351; <insert>@- -> [@L351; <insert>@- -> i@L351; <insert>@- -> ]@L351; <insert>@- -> -@L351; <insert>@- -> K@L351; <insert>@- -> )@L351; <insert>@- -> ,@L351; <insert>@- -> min@L351; 2@L349 -> 1@L351; )@L349 -> ,@L351; )@L349 -> A@L351; ;@L349 -> [@L351; lst@L351 -> i@L351; .@L351 -> ]@L351; apply@L351 -> +@L351; (@L351 -> K@L351; A@L351 -> +@L351; [@L351 -> 1@L351; 0@L351 -> )@L351; ]@L351 -> )@L351; ,@L351 -> +@L351; A@L351 -> 1@L351; [@L351 -> )@L351; 0@L351 -> ;@L351; ]@L351 -> ll@L353; +@L351 -> ans@L353; 1@L351 -> =@L353; ,@L351 -> 0@L353; 1@L351 -> ;@L353; )@L351 -> rep@L354; ;@L351 -> (@L354; <insert>@- -> i@L354; <insert>@- -> ,@L354; <insert>@- -> 0@L354; <insert>@- -> ,@L354; <insert>@- -> Size@L354; <insert>@- -> (@L354; <insert>@- -> A@L354; <insert>@- -> )@L354; <insert>@- -> )@L354; <insert>@- -> ans@L354; <insert>@- -> =@L354; <insert>@- -> max@L354; <insert>@- -> (@L354; <insert>@- -> ans@L354; <insert>@- -> ,@L354; <insert>@- -> lst@L354; <insert>@- -> .@L354; <insert>@- -> prod@L354; <insert>@- -> (@L354; <insert>@- -> A@L354; <insert>@- -> [@L354; <insert>@- -> i@L354; <insert>@- -> ]@L354; <insert>@- -> ,@L354; <insert>@- -> A@L354; <insert>@- -> [@L354; <insert>@- -> i@L354; <insert>@- -> ]@L354; <insert>@- -> +@L354; <insert>@- -> 1@L354; <insert>@- -> )@L354; <insert>@- -> )@L354; <insert>@- -> ;@L354",wrong_variable,,
+p02400,"  double pi = 3.141592653589793;
+  double r, pir;
+  cin >> r;
+  pir = pi * r;
+  cout << fixed << setprecision(5) << pir * r << "" "" << pir * 2 << endl;","  int a, b, d;
+  cin >> a >> b;
+  d = a / b;
+  cout << d << "" "" << a - b * d << "" "" << fixed << setprecision(5)
+       << (double)a / b << endl;","double@L6 -> int@L6; pi@L6 -> a@L6; =@L6 -> <delete>@-; 3.141592653589793@L6 -> <delete>@-; ;@L6 -> <delete>@-; double@L7 -> <delete>@-; r@L7 -> <delete>@-; pir@L7 -> b@L6; <insert>@- -> ,@L6; <insert>@- -> d@L6; r@L8 -> a@L7; <insert>@- -> >>@L7; <insert>@- -> b@L7; pir@L9 -> d@L8; pi@L9 -> a@L8; *@L9 -> /@L8; r@L9 -> b@L8; <insert>@- -> <<@L9; <insert>@- -> d@L9; <insert>@- -> <<@L9; <insert>@- -> "" ""@L9; <insert>@- -> <<@L9; <insert>@- -> a@L9; <insert>@- -> -@L9; <insert>@- -> b@L9; <insert>@- -> *@L9; <insert>@- -> d@L9; <insert>@- -> <<@L9; <insert>@- -> "" ""@L9; pir@L10 -> (@L10; *@L10 -> double@L10; r@L10 -> )@L10; <<@L10 -> a@L10; "" ""@L10 -> /@L10; <<@L10 -> b@L10; pir@L10 -> <delete>@-; *@L10 -> <delete>@-; 2@L10 -> <delete>@-",wrong_variable,,
+p00481,"
+#include <algorithm>
+#include <cstdio>
+#include <deque>
+#include <iostream>
+
+using namespace std;
+
+typedef pair<int, int> P;
+
+const int maxn = 1e3 + 5;
+int inf = 500;
+
+int h, w, n, sx, sy;
+char s[maxn][maxn];
+int book[maxn][maxn], goal[10];
+int Next[4][2] = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
+
+int judge(int row, int col) {
+  if (row >= 0 && row < h && col >= 0 && col < w) {
+    return 1;
+  }
+  return 0;
+}
+
+int bfs() {
+  int res = 0;
+  deque<P> q;
+  for (int ci = 0; ci < n; ci++) {
+    fill(book[0], book[0] + maxn * maxn, inf);
+    q.push_back(P(sx, sy));
+    book[sx][sy] = 0;
+    while (!q.empty()) {
+      int x = q.front().first;
+      int y = q.front().second;
+      q.pop_front();
+      if ((int)s[x][y] == 49 + ci) {
+        goal[ci] = book[x][y];
+        sx = x;
+        sy = y;
+        break;
+      }
+      for (int i = 0; i < 4; i++) {
+        int nx = x + Next[i][0];
+        int ny = y + Next[i][1];
+        if (judge(nx, ny) && s[nx][ny] != 'X' && book[nx][ny] == inf) {
+          q.push_back(P(nx, ny));
+          book[nx][ny] = book[x][y] + 1;
+        }
+      }
+    }
+    q.clear();
+    res += goal[ci];
+  }
+  return res;
+}
+
+int main() {
+  cin >> h >> w >> n;
+  for (int i = 0; i < h; i++) {
+    for (int j = 0; j < w; j++) {
+      cin >> s[i][j];
+      if (s[i][j] == 'S') {
+        sx = i;","#include <bits/stdc++.h>
+using namespace std;
+const int INF = 0x3f3f3f3f;
+typedef pair<int, int> P;
+int dx[4] = {1, 0, -1, 0};
+int dy[4] = {0, 1, 0, -1};
+int H, W, n;
+int res = 0;
+char chee[105][105];
+int d[105][105];
+void bfs(int x, int y, char ch) {
+  memset(d, INF, sizeof(d));
+  d[x][y] = 0;
+  queue<P> que;
+  que.push(P(x, y));
+  while (!que.empty()) {
+    P p = que.front();
+    que.pop();
+    if (chee[p.first][p.second] == ch) {
+      res += d[p.first][p.second];
+      break;
+    }
+    for (int i = 0; i < 4; i++) {
+      int nx = p.first + dx[i];
+      int ny = p.second + dy[i];
+      if (nx < 0 || nx >= H || ny < 0 || ny >= W)
+        continue;
+      if (d[nx][ny] == INF && chee[nx][ny] != 'X') {
+        que.push(P(nx, ny));
+        d[nx][ny] = d[p.first][p.second] + 1;
+      }
+    }
+  }
+}
+void rec(char ch) {
+  for (int i = 0; i < H; i++) {
+    for (int j = 0; j < W; j++) {
+      if (chee[i][j] == ch) {
+        bfs(i, j, ch + 1);
+        return;
+      }
+    }
+  }
+}
+int main() {
+  cin >> H >> W >> n;
+  for (int i = 0; i < H; i++)
+    scanf(""%s"", chee[i]);
+  res = 0;
+  for (int i = 0; i < H; i++) {
+    for (int j = 0; j < W; j++) {
+      if (chee[i][j] == 'S') {
+
+        bfs(i, j, '1');
+        break;
+      }
+    }
+  }
+  for (int k = 1; k < n; k++) {
+    rec(k + '0');
+  }
+
+  printf(""%d\\n"", res);
+
+  return 0;
+}","algorithm@L2 -> bits@L1; >@L2 -> /@L1; #@L3 -> stdc@L1; include@L3 -> ++@L1; <@L3 -> .@L1; cstdio@L3 -> h@L1; >@L3 -> <delete>@-; #@L4 -> <delete>@-; include@L4 -> <delete>@-; <@L4 -> <delete>@-; deque@L4 -> <delete>@-; >@L4 -> <delete>@-; #@L5 -> <delete>@-; include@L5 -> <delete>@-; <@L5 -> <delete>@-; iostream@L5 -> <delete>@-; <insert>@- -> const@L3; <insert>@- -> int@L3; <insert>@- -> INF@L3; <insert>@- -> =@L3; <insert>@- -> 0x3f3f3f3f@L3; <insert>@- -> ;@L3; const@L11 -> int@L5; int@L11 -> dx@L5; maxn@L11 -> [@L5; =@L11 -> 4@L5; 1e3@L11 -> ]@L5; +@L11 -> =@L5; 5@L11 -> {@L5; ;@L11 -> 1@L5; int@L12 -> ,@L5; inf@L12 -> 0@L5; =@L12 -> ,@L5; 500@L12 -> -@L5; ;@L12 -> 1@L5; int@L14 -> ,@L5; h@L14 -> 0@L5; ,@L14 -> }@L5; w@L14 -> ;@L5; <insert>@- -> int@L6; <insert>@- -> dy@L6; <insert>@- -> [@L6; <insert>@- -> 4@L6; <insert>@- -> ]@L6; <insert>@- -> =@L6; <insert>@- -> {@L6; <insert>@- -> 0@L6; <insert>@- -> ,@L6; <insert>@- -> 1@L6; <insert>@- -> ,@L6; <insert>@- -> 0@L6; <insert>@- -> ,@L6; <insert>@- -> -@L6; <insert>@- -> 1@L6; <insert>@- -> }@L6; <insert>@- -> ;@L6; <insert>@- -> int@L7; <insert>@- -> H@L7; <insert>@- -> ,@L7; <insert>@- -> W@L7; ,@L14 -> ;@L7; sx@L14 -> int@L8; ,@L14 -> res@L8; sy@L14 -> =@L8; <insert>@- -> 0@L8; s@L15 -> chee@L9; [@L15 -> [@L9; maxn@L15 -> 105@L9; ]@L15 -> ]@L9; [@L15 -> [@L9; maxn@L15 -> 105@L9; ]@L15 -> ]@L9; ;@L15 -> ;@L9; int@L16 -> int@L10; book@L16 -> d@L10; [@L16 -> [@L10; maxn@L16 -> 105@L10; ]@L16 -> ]@L10; [@L16 -> [@L10; maxn@L16 -> 105@L10; ]@L16 -> ]@L10; ,@L16 -> ;@L10; goal@L16 -> void@L11; [@L16 -> <delete>@-; 10@L16 -> <delete>@-; ]@L16 -> <delete>@-; ;@L16 -> <delete>@-; int@L17 -> <delete>@-; Next@L17 -> <delete>@-; [@L17 -> <delete>@-; 4@L17 -> <delete>@-; ]@L17 -> <delete>@-; [@L17 -> <delete>@-; 2@L17 -> <delete>@-; ]@L17 -> <delete>@-; =@L17 -> <delete>@-; {@L17 -> <delete>@-; {@L17 -> <delete>@-; 0@L17 -> <delete>@-; ,@L17 -> <delete>@-; 1@L17 -> <delete>@-; }@L17 -> <delete>@-; ,@L17 -> <delete>@-; {@L17 -> <delete>@-; 1@L17 -> <delete>@-; ,@L17 -> <delete>@-; 0@L17 -> <delete>@-; }@L17 -> <delete>@-; ,@L17 -> <delete>@-; {@L17 -> <delete>@-; -@L17 -> <delete>@-; 1@L17 -> <delete>@-; ,@L17 -> <delete>@-; 0@L17 -> <delete>@-; }@L17 -> <delete>@-; ,@L17 -> <delete>@-; {@L17 -> <delete>@-; 0@L17 -> <delete>@-; ,@L17 -> <delete>@-; -@L17 -> <delete>@-; 1@L17 -> <delete>@-; }@L17 -> <delete>@-; }@L17 -> <delete>@-; ;@L17 -> <delete>@-; int@L19 -> <delete>@-; judge@L19 -> <delete>@-; (@L19 -> <delete>@-; int@L19 -> <delete>@-; row@L19 -> <delete>@-; ,@L19 -> <delete>@-; int@L19 -> <delete>@-; col@L19 -> <delete>@-; )@L19 -> <delete>@-; {@L19 -> <delete>@-; if@L20 -> <delete>@-; (@L20 -> <delete>@-; row@L20 -> <delete>@-; >=@L20 -> <delete>@-; 0@L20 -> <delete>@-; &&@L20 -> <delete>@-; row@L20 -> <delete>@-; <@L20 -> <delete>@-; h@L20 -> <delete>@-; &&@L20 -> <delete>@-; col@L20 -> <delete>@-; >=@L20 -> <delete>@-; 0@L20 -> <delete>@-; &&@L20 -> <delete>@-; col@L20 -> <delete>@-; <@L20 -> <delete>@-; w@L20 -> <delete>@-; )@L20 -> <delete>@-; {@L20 -> <delete>@-; return@L21 -> <delete>@-; 1@L21 -> <delete>@-; ;@L21 -> <delete>@-; }@L22 -> <delete>@-; return@L23 -> <delete>@-; 0@L23 -> <delete>@-; ;@L23 -> <delete>@-; }@L24 -> <delete>@-; int@L26 -> <delete>@-; )@L26 -> int@L11; {@L26 -> x@L11; int@L27 -> ,@L11; res@L27 -> int@L11; =@L27 -> y@L11; 0@L27 -> ,@L11; ;@L27 -> char@L11; deque@L28 -> ch@L11; <insert>@- -> )@L11; <insert>@- -> {@L11; <insert>@- -> memset@L12; <insert>@- -> (@L12; <insert>@- -> d@L12; <insert>@- -> ,@L12; <insert>@- -> INF@L12; <insert>@- -> ,@L12; <insert>@- -> sizeof@L12; <insert>@- -> (@L12; <insert>@- -> d@L12; <insert>@- -> )@L12; <insert>@- -> )@L12; <insert>@- -> ;@L12; <insert>@- -> d@L13; <insert>@- -> [@L13; <insert>@- -> x@L13; <insert>@- -> ]@L13; <insert>@- -> [@L13; <insert>@- -> y@L13; <insert>@- -> ]@L13; <insert>@- -> =@L13; <insert>@- -> 0@L13; <insert>@- -> ;@L13; <insert>@- -> queue@L14; q@L28 -> que@L14; ;@L28 -> ;@L14; for@L29 -> que@L15; (@L29 -> .@L15; int@L29 -> push@L15; ci@L29 -> (@L15; =@L29 -> P@L15; 0@L29 -> (@L15; ;@L29 -> x@L15; ci@L29 -> ,@L15; <@L29 -> y@L15; n@L29 -> )@L15; ;@L29 -> )@L15; ci@L29 -> ;@L15; ++@L29 -> while@L16; )@L29 -> (@L16; {@L29 -> !@L16; fill@L30 -> que@L16; (@L30 -> .@L16; book@L30 -> empty@L16; [@L30 -> (@L16; 0@L30 -> )@L16; ]@L30 -> )@L16; ,@L30 -> {@L16; book@L30 -> P@L17; [@L30 -> p@L17; 0@L30 -> =@L17; ]@L30 -> que@L17; <insert>@- -> .@L17; <insert>@- -> front@L17; <insert>@- -> (@L17; <insert>@- -> )@L17; <insert>@- -> ;@L17; <insert>@- -> que@L18; <insert>@- -> .@L18; <insert>@- -> pop@L18; <insert>@- -> (@L18; <insert>@- -> )@L18; <insert>@- -> ;@L18; <insert>@- -> if@L19; <insert>@- -> (@L19; <insert>@- -> chee@L19; <insert>@- -> [@L19; <insert>@- -> p@L19; <insert>@- -> .@L19; <insert>@- -> first@L19; <insert>@- -> ]@L19; <insert>@- -> [@L19; <insert>@- -> p@L19; <insert>@- -> .@L19; <insert>@- -> second@L19; <insert>@- -> ]@L19; <insert>@- -> ==@L19; <insert>@- -> ch@L19; <insert>@- -> )@L19; <insert>@- -> {@L19; <insert>@- -> res@L20; <insert>@- -> +=@L20; <insert>@- -> d@L20; <insert>@- -> [@L20; <insert>@- -> p@L20; <insert>@- -> .@L20; <insert>@- -> first@L20; <insert>@- -> ]@L20; <insert>@- -> [@L20; <insert>@- -> p@L20; <insert>@- -> .@L20; <insert>@- -> second@L20; <insert>@- -> ]@L20; <insert>@- -> ;@L20; <insert>@- -> break@L21; <insert>@- -> ;@L21; <insert>@- -> }@L22; <insert>@- -> for@L23; <insert>@- -> (@L23; <insert>@- -> int@L23; <insert>@- -> i@L23; <insert>@- -> =@L23; <insert>@- -> 0@L23; <insert>@- -> ;@L23; <insert>@- -> i@L23; <insert>@- -> <@L23; <insert>@- -> 4@L23; <insert>@- -> ;@L23; <insert>@- -> i@L23; <insert>@- -> ++@L23; <insert>@- -> )@L23; <insert>@- -> {@L23; <insert>@- -> int@L24; <insert>@- -> nx@L24; <insert>@- -> =@L24; <insert>@- -> p@L24; <insert>@- -> .@L24; <insert>@- -> first@L24; maxn@L30 -> dx@L24; *@L30 -> [@L24; maxn@L30 -> i@L24; ,@L30 -> ]@L24; inf@L30 -> ;@L24; )@L30 -> int@L25; ;@L30 -> ny@L25; q@L31 -> =@L25; .@L31 -> p@L25; push_back@L31 -> <delete>@-; (@L31 -> <delete>@-; P@L31 -> <delete>@-; (@L31 -> <delete>@-; sx@L31 -> <delete>@-; ,@L31 -> <delete>@-; sy@L31 -> <delete>@-; )@L31 -> <delete>@-; )@L31 -> <delete>@-; ;@L31 -> <delete>@-; book@L32 -> <delete>@-; [@L32 -> <delete>@-; sx@L32 -> <delete>@-; ]@L32 -> <delete>@-; [@L32 -> <delete>@-; sy@L32 -> <delete>@-; ]@L32 -> <delete>@-; =@L32 -> <delete>@-; 0@L32 -> <delete>@-; ;@L32 -> <delete>@-; while@L33 -> <delete>@-; (@L33 -> <delete>@-; !@L33 -> <delete>@-; q@L33 -> <delete>@-; .@L33 -> <delete>@-; empty@L33 -> <delete>@-; (@L33 -> <delete>@-; )@L33 -> <delete>@-; )@L33 -> <delete>@-; {@L33 -> <delete>@-; int@L34 -> <delete>@-; x@L34 -> <delete>@-; =@L34 -> <delete>@-; q@L34 -> <delete>@-; .@L34 -> <delete>@-; front@L34 -> <delete>@-; (@L34 -> <delete>@-; )@L34 -> <delete>@-; .@L34 -> <delete>@-; first@L34 -> <delete>@-; ;@L34 -> <delete>@-; int@L35 -> <delete>@-; y@L35 -> <delete>@-; =@L35 -> <delete>@-; q@L35 -> <delete>@-; .@L35 -> <delete>@-; front@L35 -> <delete>@-; (@L35 -> <delete>@-; )@L35 -> <delete>@-; ;@L35 -> +@L25; q@L36 -> dy@L25; .@L36 -> [@L25; pop_front@L36 -> i@L25; (@L36 -> ]@L25; )@L36 -> <delete>@-; (@L37 -> nx@L26; int@L37 -> <@L26; )@L37 -> 0@L26; s@L37 -> ||@L26; [@L37 -> nx@L26; x@L37 -> >=@L26; ]@L37 -> H@L26; [@L37 -> ||@L26; y@L37 -> ny@L26; <insert>@- -> <@L26; <insert>@- -> 0@L26; <insert>@- -> ||@L26; <insert>@- -> ny@L26; <insert>@- -> >=@L26; <insert>@- -> W@L26; <insert>@- -> )@L26; <insert>@- -> continue@L27; <insert>@- -> ;@L27; <insert>@- -> if@L28; <insert>@- -> (@L28; <insert>@- -> d@L28; <insert>@- -> [@L28; <insert>@- -> nx@L28; <insert>@- -> ]@L28; <insert>@- -> [@L28; <insert>@- -> ny@L28; 49@L37 -> INF@L28; +@L37 -> <delete>@-; ci@L37 -> <delete>@-; )@L37 -> <delete>@-; {@L37 -> <delete>@-; goal@L38 -> <delete>@-; [@L38 -> <delete>@-; ci@L38 -> <delete>@-; ]@L38 -> <delete>@-; =@L38 -> <delete>@-; book@L38 -> <delete>@-; [@L38 -> <delete>@-; x@L38 -> <delete>@-; ]@L38 -> <delete>@-; [@L38 -> <delete>@-; y@L38 -> <delete>@-; ]@L38 -> <delete>@-; ;@L38 -> <delete>@-; sx@L39 -> <delete>@-; =@L39 -> <delete>@-; x@L39 -> <delete>@-; ;@L39 -> <delete>@-; sy@L40 -> <delete>@-; =@L40 -> <delete>@-; y@L40 -> <delete>@-; ;@L40 -> <delete>@-; break@L41 -> <delete>@-; ;@L41 -> <delete>@-; }@L42 -> <delete>@-; for@L43 -> <delete>@-; (@L43 -> <delete>@-; int@L43 -> <delete>@-; i@L43 -> <delete>@-; =@L43 -> <delete>@-; 0@L43 -> <delete>@-; ;@L43 -> <delete>@-; i@L43 -> <delete>@-; <@L43 -> <delete>@-; 4@L43 -> <delete>@-; ;@L43 -> <delete>@-; i@L43 -> <delete>@-; ++@L43 -> <delete>@-; )@L43 -> <delete>@-; {@L43 -> <delete>@-; int@L44 -> <delete>@-; nx@L44 -> <delete>@-; =@L44 -> <delete>@-; x@L44 -> <delete>@-; +@L44 -> <delete>@-; Next@L44 -> <delete>@-; [@L44 -> <delete>@-; i@L44 -> <delete>@-; ]@L44 -> <delete>@-; [@L44 -> <delete>@-; 0@L44 -> <delete>@-; ]@L44 -> <delete>@-; ;@L44 -> <delete>@-; int@L45 -> <delete>@-; ny@L45 -> <delete>@-; =@L45 -> <delete>@-; y@L45 -> <delete>@-; +@L45 -> <delete>@-; Next@L45 -> <delete>@-; [@L45 -> <delete>@-; i@L45 -> <delete>@-; ]@L45 -> <delete>@-; [@L45 -> <delete>@-; 1@L45 -> <delete>@-; ]@L45 -> <delete>@-; ;@L45 -> <delete>@-; if@L46 -> <delete>@-; (@L46 -> <delete>@-; judge@L46 -> <delete>@-; (@L46 -> <delete>@-; nx@L46 -> <delete>@-; ,@L46 -> <delete>@-; ny@L46 -> <delete>@-; )@L46 -> <delete>@-; s@L46 -> chee@L28; &&@L46 -> )@L28; book@L46 -> {@L28; [@L46 -> que@L29; nx@L46 -> .@L29; ]@L46 -> push@L29; [@L46 -> (@L29; ny@L46 -> P@L29; <insert>@- -> (@L29; <insert>@- -> nx@L29; <insert>@- -> ,@L29; <insert>@- -> ny@L29; <insert>@- -> )@L29; <insert>@- -> )@L29; <insert>@- -> ;@L29; <insert>@- -> d@L30; <insert>@- -> [@L30; <insert>@- -> nx@L30; <insert>@- -> ]@L30; <insert>@- -> [@L30; <insert>@- -> ny@L30; <insert>@- -> ]@L30; <insert>@- -> =@L30; <insert>@- -> d@L30; <insert>@- -> [@L30; <insert>@- -> p@L30; <insert>@- -> .@L30; <insert>@- -> first@L30; <insert>@- -> ]@L30; <insert>@- -> [@L30; <insert>@- -> p@L30; <insert>@- -> .@L30; <insert>@- -> second@L30; <insert>@- -> ]@L30; <insert>@- -> +@L30; <insert>@- -> 1@L30; <insert>@- -> ;@L30; <insert>@- -> }@L31; <insert>@- -> }@L32; <insert>@- -> }@L33; <insert>@- -> }@L34; <insert>@- -> void@L35; <insert>@- -> rec@L35; <insert>@- -> (@L35; <insert>@- -> char@L35; <insert>@- -> ch@L35; <insert>@- -> )@L35; <insert>@- -> {@L35; <insert>@- -> for@L36; <insert>@- -> (@L36; <insert>@- -> int@L36; <insert>@- -> i@L36; <insert>@- -> =@L36; <insert>@- -> 0@L36; <insert>@- -> ;@L36; <insert>@- -> i@L36; <insert>@- -> <@L36; <insert>@- -> H@L36; <insert>@- -> ;@L36; <insert>@- -> i@L36; <insert>@- -> ++@L36; <insert>@- -> )@L36; <insert>@- -> {@L36; <insert>@- -> for@L37; <insert>@- -> (@L37; <insert>@- -> int@L37; <insert>@- -> j@L37; <insert>@- -> =@L37; <insert>@- -> 0@L37; <insert>@- -> ;@L37; <insert>@- -> j@L37; <insert>@- -> <@L37; <insert>@- -> W@L37; <insert>@- -> ;@L37; <insert>@- -> j@L37; <insert>@- -> ++@L37; <insert>@- -> )@L37; <insert>@- -> {@L37; <insert>@- -> if@L38; <insert>@- -> (@L38; <insert>@- -> chee@L38; <insert>@- -> [@L38; <insert>@- -> i@L38; <insert>@- -> ]@L38; <insert>@- -> [@L38; <insert>@- -> j@L38; inf@L46 -> ch@L38; )@L46 -> )@L38; {@L46 -> {@L38; q@L47 -> bfs@L39; .@L47 -> (@L39; push_back@L47 -> i@L39; (@L47 -> ,@L39; P@L47 -> j@L39; (@L47 -> ,@L39; nx@L47 -> ch@L39; ,@L47 -> <delete>@-; ny@L47 -> <delete>@-; )@L47 -> <delete>@-; )@L47 -> <delete>@-; ;@L47 -> <delete>@-; book@L48 -> <delete>@-; [@L48 -> <delete>@-; nx@L48 -> <delete>@-; ]@L48 -> <delete>@-; [@L48 -> <delete>@-; ny@L48 -> <delete>@-; ]@L48 -> <delete>@-; =@L48 -> <delete>@-; book@L48 -> <delete>@-; [@L48 -> <delete>@-; x@L48 -> <delete>@-; ]@L48 -> <delete>@-; [@L48 -> <delete>@-; y@L48 -> <delete>@-; ]@L48 -> <delete>@-; ;@L48 -> )@L39; }@L49 -> ;@L39; }@L50 -> <delete>@-; }@L51 -> <delete>@-; q@L52 -> <delete>@-; .@L52 -> <delete>@-; clear@L52 -> <delete>@-; (@L52 -> <delete>@-; )@L52 -> <delete>@-; ;@L52 -> <delete>@-; res@L53 -> <delete>@-; +=@L53 -> <delete>@-; goal@L53 -> <delete>@-; [@L53 -> <delete>@-; ci@L53 -> <delete>@-; ]@L53 -> <delete>@-; ;@L53 -> <delete>@-; }@L54 -> <delete>@-; res@L55 -> ;@L40; ;@L55 -> }@L41; <insert>@- -> }@L42; <insert>@- -> }@L43; h@L59 -> H@L46; w@L59 -> W@L46; h@L60 -> H@L47; ;@L60 -> ;@L47; i@L60 -> i@L47; ++@L60 -> ++@L47; )@L60 -> )@L47; {@L60 -> scanf@L48; for@L61 -> (@L48; (@L61 -> ""%s""@L48; int@L61 -> ,@L48; j@L61 -> chee@L48; =@L61 -> [@L48; 0@L61 -> i@L48; ;@L61 -> ]@L48; j@L61 -> )@L48; <@L61 -> ;@L48; w@L61 -> res@L49; ;@L61 -> =@L49; j@L61 -> 0@L49; ++@L61 -> ;@L49; )@L61 -> for@L50; {@L61 -> (@L50; cin@L62 -> int@L50; >>@L62 -> i@L50; s@L62 -> =@L50; [@L62 -> 0@L50; i@L62 -> ;@L50; ]@L62 -> i@L50; [@L62 -> <@L50; j@L62 -> H@L50; ]@L62 -> ;@L50; ;@L62 -> i@L50; <insert>@- -> ++@L50; <insert>@- -> )@L50; <insert>@- -> {@L50; <insert>@- -> for@L51; <insert>@- -> (@L51; <insert>@- -> int@L51; <insert>@- -> j@L51; <insert>@- -> =@L51; <insert>@- -> 0@L51; <insert>@- -> ;@L51; <insert>@- -> j@L51; <insert>@- -> <@L51; <insert>@- -> W@L51; <insert>@- -> ;@L51; <insert>@- -> j@L51; <insert>@- -> ++@L51; <insert>@- -> )@L51; <insert>@- -> {@L51; s@L63 -> chee@L52; sx@L64 -> bfs@L54; =@L64 -> (@L54; i@L64 -> i@L54; ;@L64 -> ,@L54; <insert>@- -> j@L54; <insert>@- -> ,@L54; <insert>@- -> '1'@L54; <insert>@- -> )@L54; <insert>@- -> ;@L54; <insert>@- -> break@L55; <insert>@- -> ;@L55; <insert>@- -> }@L56; <insert>@- -> }@L57; <insert>@- -> }@L58; <insert>@- -> for@L59; <insert>@- -> (@L59; <insert>@- -> int@L59; <insert>@- -> k@L59; <insert>@- -> =@L59; <insert>@- -> 1@L59; <insert>@- -> ;@L59; <insert>@- -> k@L59; <insert>@- -> <@L59; <insert>@- -> n@L59; <insert>@- -> ;@L59; <insert>@- -> k@L59; <insert>@- -> ++@L59; <insert>@- -> )@L59; <insert>@- -> {@L59; <insert>@- -> rec@L60; <insert>@- -> (@L60; <insert>@- -> k@L60; <insert>@- -> +@L60; <insert>@- -> '0'@L60; <insert>@- -> )@L60; <insert>@- -> ;@L60; <insert>@- -> }@L61; <insert>@- -> printf@L63; <insert>@- -> (@L63; <insert>@- -> ""%d\\n""@L63; <insert>@- -> ,@L63; <insert>@- -> res@L63; <insert>@- -> )@L63; <insert>@- -> ;@L63; <insert>@- -> return@L65; <insert>@- -> 0@L65; <insert>@- -> ;@L65; <insert>@- -> }@L66",wrong_variable,,
+p02537,"const int N = 6e5 + 7;
+
+int n, a[N], k, tree[4 * N];
+
+#define m (l + r) / 2
+#define lson 2 * node
+#define rson 2 * node + 1
+
+void update(int pos, int v, int l, int r, int node) {
+  if (l == r) {
+    tree[node] = v;
+    return;
+  }
+  if (pos <= m)
+    update(pos, v, l, m, lson);
+  else
+    update(pos, v, m + 1, r, rson);
+  tree[node] = max(tree[lson], tree[rson]);
+}
+
+int query(int ql, int qr, int l, int r, int node) {
+  if (ql <= l && qr >= r) {
+    return tree[node];
+  }
+  int ans = 0;
+  if (ql <= m)
+    ans = max(ans, query(ql, qr, l, m, lson));
+  if (qr > m)
+    ans = max(ans, query(ql, qr, m + 1, r, rson));
+  return ans;
+}
+
+int main() {
+  scanf(""%d %d"", &n, &k);
+  for (int i = 1; i <= n; i++) {
+    scanf(""%d"", &a[i]);
+  }
+  int ans = 0;
+  for (int i = 1; i <= n; i++) {
+    int res = query(max(a[i] - k, 0), a[i] + k, 0, N, 1) + 1;
+    ans = max(ans, res);
+    update(a[i], res, 0, N, 1);
+  }
+  cout << ans << endl;
+}","const int maxn = 1e5 + 1;
+const int N = 6e5 + 7;
+inline int ls(int p) { return p << 1; }
+inline int rs(int p) { return p << 1 | 1; }
+int n, k, a[maxn];
+struct node {
+  int l, r, pre;
+} t[4 * N];
+
+void update(int pos, int v, int l, int r, int p) {
+  if (l == r) {
+    t[p].pre = v;
+    return;
+  }
+  int mid = l + r >> 1;
+  if (pos <= mid)
+    update(pos, v, l, mid, ls(p));
+  else
+    update(pos, v, mid + 1, r, rs(p));
+  t[p].pre = max(t[ls(p)].pre, t[rs(p)].pre);
+}
+int query(int x, int y, int l, int r, int p) {
+  if (x <= l && y >= r) {
+    return t[p].pre;
+  }
+  int mid = l + r >> 1;
+  int ans = 0;
+  if (x <= mid)
+    ans = max(ans, query(x, y, l, mid, ls(p)));
+  if (y > mid)
+    ans = max(ans, query(x, y, mid + 1, r, rs(p)));
+  return ans;
+}
+int main() {
+  scanf(""%d %d"", &n, &k);
+  for (int i = 1; i <= n; i++) {
+    scanf(""%d"", &a[i]);
+  }
+  int ans = 0;
+  for (int i = 1; i <= n; i++) {
+    int res = query(max(a[i] - k, 0), a[i] + k, 0, N, 1) + 1;
+    ans = max(ans, res);
+    update(a[i], res, 0, N, 1);
+  }","<insert>@- -> maxn@L3; <insert>@- -> =@L3; <insert>@- -> 1e5@L3; <insert>@- -> +@L3; <insert>@- -> 1@L3; <insert>@- -> ;@L3; <insert>@- -> const@L4; <insert>@- -> int@L4; <insert>@- -> inline@L5; <insert>@- -> int@L5; <insert>@- -> ls@L5; <insert>@- -> (@L5; <insert>@- -> int@L5; <insert>@- -> p@L5; <insert>@- -> )@L5; <insert>@- -> {@L5; <insert>@- -> return@L5; <insert>@- -> p@L5; <insert>@- -> <<@L5; <insert>@- -> 1@L5; <insert>@- -> ;@L5; <insert>@- -> }@L5; <insert>@- -> inline@L6; <insert>@- -> int@L6; <insert>@- -> rs@L6; <insert>@- -> (@L6; <insert>@- -> int@L6; <insert>@- -> p@L6; <insert>@- -> )@L6; <insert>@- -> {@L6; <insert>@- -> return@L6; <insert>@- -> p@L6; <insert>@- -> <<@L6; <insert>@- -> 1@L6; <insert>@- -> |@L6; <insert>@- -> 1@L6; <insert>@- -> ;@L6; <insert>@- -> }@L6; <insert>@- -> k@L7; <insert>@- -> ,@L7; N@L5 -> maxn@L7; ]@L5 -> ]@L7; ,@L5 -> ;@L7; k@L5 -> struct@L8; ,@L5 -> node@L8; tree@L5 -> {@L8; <insert>@- -> int@L9; <insert>@- -> l@L9; <insert>@- -> ,@L9; <insert>@- -> r@L9; <insert>@- -> ,@L9; <insert>@- -> pre@L9; <insert>@- -> ;@L9; <insert>@- -> }@L10; <insert>@- -> t@L10; #@L7 -> <delete>@-; define@L7 -> <delete>@-; m@L7 -> <delete>@-; (@L7 -> <delete>@-; l@L7 -> <delete>@-; +@L7 -> <delete>@-; r@L7 -> <delete>@-; )@L7 -> <delete>@-; /@L7 -> <delete>@-; 2@L7 -> <delete>@-; #@L8 -> <delete>@-; define@L8 -> <delete>@-; lson@L8 -> <delete>@-; 2@L8 -> <delete>@-; *@L8 -> <delete>@-; node@L8 -> <delete>@-; #@L9 -> <delete>@-; define@L9 -> <delete>@-; rson@L9 -> <delete>@-; 2@L9 -> <delete>@-; *@L9 -> <delete>@-; node@L9 -> <delete>@-; +@L9 -> <delete>@-; 1@L9 -> <delete>@-; node@L11 -> p@L12; tree@L13 -> t@L14; [@L13 -> [@L14; node@L13 -> p@L14; ]@L13 -> ]@L14; <insert>@- -> .@L14; <insert>@- -> pre@L14; <insert>@- -> int@L17; <insert>@- -> mid@L17; <insert>@- -> =@L17; <insert>@- -> l@L17; <insert>@- -> +@L17; <insert>@- -> r@L17; <insert>@- -> >>@L17; <insert>@- -> 1@L17; <insert>@- -> ;@L17; m@L16 -> mid@L18; m@L17 -> mid@L19; ,@L17 -> ,@L19; lson@L17 -> ls@L19; <insert>@- -> (@L19; <insert>@- -> p@L19; <insert>@- -> )@L19; m@L19 -> mid@L21; +@L19 -> +@L21; 1@L19 -> 1@L21; ,@L19 -> ,@L21; r@L19 -> r@L21; ,@L19 -> ,@L21; rson@L19 -> rs@L21; )@L19 -> (@L21; ;@L19 -> p@L21; tree@L20 -> )@L21; [@L20 -> )@L21; node@L20 -> ;@L21; ]@L20 -> t@L22; <insert>@- -> [@L22; <insert>@- -> p@L22; <insert>@- -> ]@L22; <insert>@- -> .@L22; <insert>@- -> pre@L22; tree@L20 -> t@L22; [@L20 -> [@L22; lson@L20 -> ls@L22; ]@L20 -> (@L22; ,@L20 -> p@L22; tree@L20 -> )@L22; [@L20 -> ]@L22; rson@L20 -> .@L22; ]@L20 -> pre@L22; <insert>@- -> ,@L22; <insert>@- -> t@L22; <insert>@- -> [@L22; <insert>@- -> rs@L22; <insert>@- -> (@L22; <insert>@- -> p@L22; <insert>@- -> )@L22; <insert>@- -> ]@L22; <insert>@- -> .@L22; <insert>@- -> pre@L22; ql@L23 -> x@L24; ,@L23 -> ,@L24; int@L23 -> int@L24; qr@L23 -> y@L24; ,@L23 -> ,@L24; int@L23 -> int@L24; l@L23 -> l@L24; ,@L23 -> ,@L24; int@L23 -> int@L24; r@L23 -> r@L24; ,@L23 -> ,@L24; int@L23 -> int@L24; node@L23 -> p@L24; ql@L24 -> x@L25; qr@L24 -> y@L25; tree@L25 -> t@L26; [@L25 -> [@L26; node@L25 -> p@L26; ]@L25 -> ]@L26; ;@L25 -> .@L26; }@L26 -> pre@L26; <insert>@- -> ;@L26; <insert>@- -> }@L27; <insert>@- -> int@L28; <insert>@- -> mid@L28; <insert>@- -> =@L28; <insert>@- -> l@L28; <insert>@- -> +@L28; <insert>@- -> r@L28; <insert>@- -> >>@L28; <insert>@- -> 1@L28; <insert>@- -> ;@L28; ql@L28 -> x@L30; m@L28 -> mid@L30; ql@L29 -> x@L31; ,@L29 -> ,@L31; qr@L29 -> y@L31; ,@L29 -> ,@L31; l@L29 -> l@L31; ,@L29 -> ,@L31; m@L29 -> mid@L31; ,@L29 -> ,@L31; lson@L29 -> ls@L31; <insert>@- -> (@L31; <insert>@- -> p@L31; <insert>@- -> )@L31; qr@L30 -> y@L32; m@L30 -> mid@L32; ql@L31 -> x@L33; ,@L31 -> ,@L33; qr@L31 -> y@L33; ,@L31 -> ,@L33; m@L31 -> mid@L33; +@L31 -> +@L33; 1@L31 -> 1@L33; ,@L31 -> ,@L33; r@L31 -> r@L33; ,@L31 -> ,@L33; rson@L31 -> rs@L33; <insert>@- -> (@L33; <insert>@- -> p@L33; <insert>@- -> )@L33; cout@L46 -> <delete>@-; <<@L46 -> <delete>@-; ans@L46 -> <delete>@-; <<@L46 -> <delete>@-; endl@L46 -> <delete>@-; ;@L46 -> <delete>@-; }@L47 -> <delete>@-",wrong_variable,,
+p02408,"int main(void) {
+  int n, a, YJSNPI[10][100];
+  char ch;
+
+  cin >> n;
+
+  for (int i = 0; i < n; i++) {
+    cin >> ch >> a;
+    if (ch == 'S')
+      YJSNPI[0][a] = a;
+    else if (ch == 'H')
+      YJSNPI[1][a] = a;
+    else if (ch == 'C')
+      YJSNPI[2][a] = a;
+    else if (ch == 'D')
+      YJSNPI[3][a] = a;
+  }
+  for (int i = 1; i <= 13; i++) {
+    if (YJSNPI[0][i] != i)
+      cout << 'S' << "" "" << i << endl;
+  }
+  for (int i = 1; i <= 13; i++) {
+
+    if (YJSNPI[1][i] != i)
+      cout << 'H' << "" "" << i << endl;
+  }
+  for (int i = 1; i <= 13; i++) {
+
+    if (YJSNPI[2][i] != i)","int main() {
+  int n, a, YJSNPI[4][13];
+  char c;
+  cin >> n;
+  for (int i = 0; i <= n; i++) {
+
+    cin >> c >> a;
+    if (c == 'S')
+      YJSNPI[0][a] = a;
+    else if (c == 'H')
+      YJSNPI[1][a] = a;
+    else if (c == 'C')
+      YJSNPI[2][a] = a;
+    else if (c == 'D')
+      YJSNPI[3][a] = a;
+  }
+  for (int i = 1; i <= 13; i++) {
+
+    if (YJSNPI[0][i] != i)
+      cout << 'S' << "" "" << i << endl;
+  }
+  for (int i = 1; i <= 13; i++) {
+
+    if (YJSNPI[1][i] != i)
+      cout << 'H' << "" "" << i << endl;
+  }
+  for (int i = 1; i <= 13; i++) {
+
+    if (YJSNPI[2][1] != i)",void@L3 -> <delete>@-; 10@L4 -> 4@L4; ]@L4 -> ]@L4; [@L4 -> [@L4; 100@L4 -> 13@L4; ch@L5 -> c@L5; <@L9 -> <=@L7; ch@L10 -> c@L9; ch@L11 -> c@L10; ch@L13 -> c@L12; ch@L15 -> c@L14; ch@L17 -> c@L16; i@L31 -> 1@L31,wrong_variable,,
+p02257,"  int n;
+  cin >> n;
+  int co = 0;
+  for (int i = 0; i < n; i++) {
+    int nu;
+    cin >> nu;
+    int f = 0;
+    for (int i = 2; i * i <= nu; i++) {
+      if (nu % i == 0) {
+        f = 1;
+        break;
+      }
+    }
+    if (!f)
+      co++;
+  }
+  cout << co << endl;
+  return 0;
+}","  int pri[100000001] = {};
+  pri[2] = 1;
+  int f = 0;
+  for (int i = 3; i < 100000001; i++) {
+    for (int j = 2; j * j <= i; j++) {
+      if (i % j == 0) {
+        f = 1;
+        break;
+      }
+    }
+    if (f == 0)
+      pri[i] = 1;
+  }
+  int n;",n@L4 -> pri@L4; <insert>@- -> [@L4; <insert>@- -> 100000001@L4; <insert>@- -> ]@L4; <insert>@- -> =@L4; <insert>@- -> {@L4; <insert>@- -> }@L4; cin@L5 -> pri@L5; >>@L5 -> [@L5; n@L5 -> 2@L5; ;@L5 -> ]@L5; int@L6 -> <delete>@-; co@L6 -> <delete>@-; 0@L6 -> 1@L5; ;@L6 -> <delete>@-; for@L7 -> <delete>@-; (@L7 -> <delete>@-; int@L7 -> <delete>@-; i@L7 -> <delete>@-; =@L7 -> <delete>@-; 0@L7 -> <delete>@-; ;@L7 -> <delete>@-; i@L7 -> <delete>@-; <@L7 -> <delete>@-; n@L7 -> <delete>@-; ;@L7 -> <delete>@-; i@L7 -> <delete>@-; ++@L7 -> <delete>@-; )@L7 -> <delete>@-; {@L7 -> <delete>@-; int@L8 -> <delete>@-; nu@L8 -> <delete>@-; ;@L8 -> <delete>@-; cin@L9 -> <delete>@-; >>@L9 -> <delete>@-; nu@L9 -> <delete>@-; 2@L11 -> 3@L7; *@L11 -> <@L7; i@L11 -> 100000001@L7; <=@L11 -> <delete>@-; nu@L11 -> <delete>@-; <insert>@- -> for@L8; <insert>@- -> (@L8; <insert>@- -> int@L8; <insert>@- -> j@L8; <insert>@- -> =@L8; <insert>@- -> 2@L8; <insert>@- -> ;@L8; <insert>@- -> j@L8; <insert>@- -> *@L8; <insert>@- -> j@L8; <insert>@- -> <=@L8; <insert>@- -> i@L8; <insert>@- -> ;@L8; <insert>@- -> j@L8; <insert>@- -> ++@L8; <insert>@- -> )@L8; <insert>@- -> {@L8; nu@L12 -> i@L9; i@L12 -> j@L9; !@L17 -> <delete>@-; <insert>@- -> ==@L14; <insert>@- -> 0@L14; co@L18 -> pri@L15; ++@L18 -> [@L15; <insert>@- -> i@L15; <insert>@- -> ]@L15; <insert>@- -> =@L15; <insert>@- -> 1@L15; cout@L20 -> int@L17; <<@L20 -> n@L17; co@L20 -> <delete>@-; <<@L20 -> <delete>@-; endl@L20 -> <delete>@-; return@L21 -> <delete>@-; 0@L21 -> <delete>@-; ;@L21 -> <delete>@-; }@L22 -> <delete>@-,wrong_variable,,
+p02558,"#include <atcoder/all>
+#include <bits/stdc++.h>
+using namespace atcoder;
+using namespace std;
+#define rep2(i, m, n) for (int i = (m); i < (n); ++i)
+#define rep(i, n) rep2(i, 0, n)
+#define drep2(i, m, n) for (int i = (m)-1; i >= (n); --i)
+#define drep(i, n) drep2(i, n, 0)
+#define all(x) (x).begin(), (x).end()
+#define rall(x) (x).rbegin(), (x).rend()
+#ifdef LOCAL
+void debug_out() { cerr << endl; }
+template <typename Head, typename... Tail> void debug_out(Head H, Tail... T) {
+  cerr << ' ' << H;
+  debug_out(T...);
+}
+#define debug(...)                                                             \\
+  cerr << 'L' << __LINE__ << "" ["" << #__VA_ARGS__ << ""]:"",                     \\
+      debug_out(__VA_ARGS__)
+#define dump(x) cerr << 'L' << __LINE__ << "" "" << #x << "" = "" << (x) << endl
+#else
+#define debug(...) (void(0))
+#define dump(x) (void(0))
+#endif
+template <typename T> using V = vector<T>;
+template <typename T> using P = pair<T, T>;
+using ll = long long;
+using ld = long double;
+using Vi = V<int>;
+using VVi = V<Vi>;
+using Vl = V<ll>;
+using VVl = V<Vl>;
+using Vd = V<ld>;
+using VVd = V<Vd>;
+using Vb = V<bool>;
+using VVb = V<Vb>;
+using Pi = P<int>;
+using Pl = P<ll>;
+using Pd = P<ld>;
+template <typename T>
+using priority_queue_rev = priority_queue<T, vector<T>, greater<T>>;
+template <typename T> vector<T> make_vec(size_t n, T a) {
+  return vector<T>(n, a);
+}
+template <typename... Ts> auto make_vec(size_t n, Ts... ts) {
+  return vector<decltype(make_vec(ts...))>(n, make_vec(ts...));
+}
+template <typename T> inline int sz(T &x) { return x.size(); }
+template <typename T> inline bool chmin(T &a, T b) {
+  if (a > b) {
+    a = b;
+    return true;
+  }
+  return false;
+}
+template <typename T> inline bool chmax(T &a, T b) {
+  if (a < b) {
+    a = b;
+    return true;
+  }
+  return false;
+}
+template <typename T1, typename T2>
+istream &operator>>(istream &is, pair<T1, T2> &p) {
+  is >> p.first >> p.second;
+  return is;
+}
+template <typename T1, typename T2>
+ostream &operator<<(ostream &os, const pair<T1, T2> &p) {
+  os << '(' << p.first << "", "" << p.second << ')';
+  return os;
+}
+template <typename T> istream &operator>>(istream &is, vector<T> &v) {
+  for (auto &e : v)
+    is >> e;
+  return is;
+}
+template <typename T> ostream &operator<<(ostream &os, const vector<T> &v) {
+  for (auto &e : v)
+    os << e << ' ';
+  return os;
+}
+template <typename T> inline int count_between(vector<T> &a, T l, T r) {
+  return lower_bound(all(a), r) - lower_bound(all(a), l);
+} // [l, r)
+inline ll cDiv(const ll x, const ll y) { return (x + y - 1) / y; } // ceil(x/y)
+inline int fLog2(const ll x) {
+  assert(x > 0);
+  return 63 - __builtin_clzll(x);
+} // floor(log2(x))
+inline int cLog2(const ll x) {
+  assert(x > 0);
+  return (x == 1) ? 0 : 64 - __builtin_clzll(x - 1);
+} // ceil(log2(x))
+inline int popcount(const ll x) { return __builtin_popcountll(x); }
+inline void fail() {
+  cout << -1 << '\\n';
+  exit(0);
+}
+struct fast_ios {
+  fast_ios() {
+    cin.tie(nullptr);
+    ios::sync_with_stdio(false);
+    cout << fixed << setprecision(20);
+  };
+} fast_ios_;
+// const int INF  = 1<<30;
+// const ll INFll = 1ll<<60;
+// const ld EPS   = 1e-10;
+// const ld PI    = acos(-1.0);
+// const int MOD  = int(1e9)+7;
+// const int MOD  = 998244353;
+
+int main() {
+  int n, q;
+  cin >> n >> q;
+  dsu d(n);
+
+  rep(_, q) {
+    int t, u, v;
+    cin >> t >> u >> v;
+    if (t == 0)
+      d.merge(u, v);
+    else
+      cout << d.same(u, v) << '\\n';
+  }
+}","#include <bits/stdc++.h>
+
+#include <algorithm>
+#include <array>
+
+#ifdef _MSC_VER
+#include <intrin.h>
+#endif
+
+namespace atcoder {
+
+namespace internal {
+
+// @param n `0 <= n`
+// @return minimum non-negative `x` s.t. `n <= 2**x`
+int ceil_pow2(int n) {
+  int x = 0;
+  while ((1U << x) < (unsigned int)(n))
+    x++;
+  return x;
+}
+
+// @param n `1 <= n`
+// @return minimum non-negative `x` s.t. `(n & (1 << x)) != 0`
+int bsf(unsigned int n) {
+#ifdef _MSC_VER
+  unsigned long index;
+  _BitScanForward(&index, n);
+  return index;
+#else
+  return __builtin_ctz(n);
+#endif
+}
+
+} // namespace internal
+
+} // namespace atcoder
+
+#include <utility>
+
+namespace atcoder {
+
+namespace internal {
+
+// @param m `1 <= m`
+// @return x mod m
+constexpr long long safe_mod(long long x, long long m) {
+  x %= m;
+  if (x < 0)
+    x += m;
+  return x;
+}
+
+// Fast moduler by barrett reduction
+// Reference: https://en.wikipedia.org/wiki/Barrett_reduction
+// NOTE: reconsider after Ice Lake
+struct barrett {
+  unsigned int _m;
+  unsigned long long im;
+
+  // @param m `1 <= m`
+  barrett(unsigned int m) : _m(m), im((unsigned long long)(-1) / m + 1) {}
+
+  // @return m
+  unsigned int umod() const { return _m; }
+
+  // @param a `0 <= a < m`
+  // @param b `0 <= b < m`
+  // @return `a * b % m`
+  unsigned int mul(unsigned int a, unsigned int b) const {
+    // [1] m = 1
+    // a = b = im = 0, so okay
+
+    // [2] m >= 2
+    // im = ceil(2^64 / m)
+    // -> im * m = 2^64 + r (0 <= r < m)
+    // let z = a*b = c*m + d (0 <= c, d < m)
+    // a*b * im = (c*m + d) * im = c*(im*m) + d*im = c*2^64 + c*r + d*im
+    // c*r + d*im < m * m + m * im < m * m + 2^64 + m <= 2^64 + m * (m + 1) <
+    // 2^64 * 2
+    // ((ab * im) >> 64) == c or c + 1
+    unsigned long long z = a;
+    z *= b;
+#ifdef _MSC_VER
+    unsigned long long x;
+    _umul128(z, im, &x);
+#else
+    unsigned long long x =
+        (unsigned long long)(((unsigned __int128)(z)*im) >> 64);
+#endif
+    unsigned int v = (unsigned int)(z - x * _m);
+    if (_m <= v)
+      v += _m;
+    return v;
+  }
+};
+
+// @param n `0 <= n`
+// @param m `1 <= m`
+// @return `(x ** n) % m`
+constexpr long long pow_mod_constexpr(long long x, long long n, int m) {
+  if (m == 1)
+    return 0;
+  unsigned int _m = (unsigned int)(m);
+  unsigned long long r = 1;
+  unsigned long long y = safe_mod(x, m);
+  while (n) {
+    if (n & 1)
+      r = (r * y) % _m;
+    y = (y * y) % _m;
+    n >>= 1;
+  }
+  return r;
+}
+
+// Reference:
+// M. Forisek and J. Jancina,
+// Fast Primality Testing for Integers That Fit into a Machine Word
+// @param n `0 <= n`
+constexpr bool is_prime_constexpr(int n) {
+  if (n <= 1)
+    return false;
+  if (n == 2 || n == 7 || n == 61)
+    return true;
+  if (n % 2 == 0)","#@L1 -> <delete>@-; include@L1 -> <delete>@-; <@L1 -> <delete>@-; atcoder@L1 -> <delete>@-; /@L1 -> <delete>@-; all@L1 -> <delete>@-; >@L1 -> <delete>@-; using@L3 -> #@L3; <insert>@- -> include@L3; <insert>@- -> <@L3; <insert>@- -> algorithm@L3; <insert>@- -> >@L3; <insert>@- -> #@L4; <insert>@- -> include@L4; <insert>@- -> <@L4; <insert>@- -> array@L4; <insert>@- -> >@L4; <insert>@- -> #@L6; <insert>@- -> ifdef@L6; <insert>@- -> _MSC_VER@L6; <insert>@- -> #@L7; <insert>@- -> include@L7; <insert>@- -> <@L7; <insert>@- -> intrin@L7; <insert>@- -> .@L7; <insert>@- -> h@L7; <insert>@- -> >@L7; <insert>@- -> #@L8; <insert>@- -> endif@L8; ;@L3 -> {@L10; using@L4 -> <delete>@-; std@L4 -> internal@L12; ;@L4 -> {@L12; #@L5 -> int@L16; define@L5 -> ceil_pow2@L16; rep2@L5 -> (@L16; (@L5 -> int@L16; i@L5 -> n@L16; ,@L5 -> )@L16; m@L5 -> {@L16; ,@L5 -> int@L17; n@L5 -> x@L17; )@L5 -> =@L17; for@L5 -> 0@L17; (@L5 -> ;@L17; int@L5 -> while@L18; i@L5 -> (@L18; =@L5 -> (@L18; (@L5 -> 1U@L18; m@L5 -> <<@L18; )@L5 -> x@L18; ;@L5 -> )@L18; i@L5 -> <@L18; <@L5 -> (@L18; (@L5 -> unsigned@L18; n@L5 -> int@L18; )@L5 -> )@L18; ;@L5 -> (@L18; <insert>@- -> n@L18; <insert>@- -> )@L18; <insert>@- -> )@L18; <insert>@- -> x@L19; i@L5 -> ;@L19; )@L5 -> return@L20; #@L6 -> x@L20; define@L6 -> ;@L20; rep@L6 -> }@L21; (@L6 -> int@L25; i@L6 -> bsf@L25; ,@L6 -> (@L25; n@L6 -> unsigned@L25; )@L6 -> int@L25; rep2@L6 -> n@L25; (@L6 -> )@L25; i@L6 -> {@L25; ,@L6 -> #@L26; <insert>@- -> ifdef@L26; <insert>@- -> _MSC_VER@L26; <insert>@- -> unsigned@L27; <insert>@- -> long@L27; <insert>@- -> index@L27; <insert>@- -> ;@L27; <insert>@- -> _BitScanForward@L28; <insert>@- -> (@L28; <insert>@- -> &@L28; <insert>@- -> index@L28; <insert>@- -> ,@L28; <insert>@- -> n@L28; <insert>@- -> )@L28; <insert>@- -> ;@L28; <insert>@- -> return@L29; <insert>@- -> index@L29; <insert>@- -> ;@L29; <insert>@- -> #@L30; <insert>@- -> else@L30; <insert>@- -> return@L31; <insert>@- -> __builtin_ctz@L31; <insert>@- -> (@L31; <insert>@- -> n@L31; <insert>@- -> )@L31; <insert>@- -> ;@L31; <insert>@- -> #@L32; <insert>@- -> endif@L32; <insert>@- -> }@L33; <insert>@- -> }@L35; <insert>@- -> }@L37; <insert>@- -> #@L39; <insert>@- -> include@L39; <insert>@- -> <@L39; <insert>@- -> utility@L39; <insert>@- -> >@L39; <insert>@- -> namespace@L41; <insert>@- -> atcoder@L41; <insert>@- -> {@L41; <insert>@- -> namespace@L43; <insert>@- -> internal@L43; <insert>@- -> {@L43; <insert>@- -> constexpr@L47; <insert>@- -> long@L47; <insert>@- -> long@L47; <insert>@- -> safe_mod@L47; <insert>@- -> (@L47; <insert>@- -> long@L47; <insert>@- -> long@L47; <insert>@- -> x@L47; <insert>@- -> ,@L47; <insert>@- -> long@L47; <insert>@- -> long@L47; <insert>@- -> m@L47; <insert>@- -> )@L47; <insert>@- -> {@L47; <insert>@- -> x@L48; <insert>@- -> %=@L48; <insert>@- -> m@L48; <insert>@- -> ;@L48; <insert>@- -> if@L49; <insert>@- -> (@L49; <insert>@- -> x@L49; <insert>@- -> <@L49; ,@L6 -> )@L49; n@L6 -> x@L50; )@L6 -> +=@L50; #@L7 -> m@L50; define@L7 -> ;@L50; drep2@L7 -> return@L51; (@L7 -> x@L51; i@L7 -> ;@L51; ,@L7 -> }@L52; m@L7 -> struct@L57; ,@L7 -> barrett@L57; n@L7 -> {@L57; )@L7 -> unsigned@L58; for@L7 -> int@L58; (@L7 -> _m@L58; int@L7 -> ;@L58; i@L7 -> unsigned@L59; =@L7 -> long@L59; (@L7 -> long@L59; m@L7 -> im@L59; )@L7 -> ;@L59; <insert>@- -> barrett@L62; <insert>@- -> (@L62; <insert>@- -> unsigned@L62; <insert>@- -> int@L62; <insert>@- -> m@L62; <insert>@- -> )@L62; <insert>@- -> :@L62; <insert>@- -> _m@L62; <insert>@- -> (@L62; <insert>@- -> m@L62; <insert>@- -> )@L62; <insert>@- -> ,@L62; <insert>@- -> im@L62; <insert>@- -> (@L62; <insert>@- -> (@L62; <insert>@- -> unsigned@L62; <insert>@- -> long@L62; <insert>@- -> long@L62; <insert>@- -> )@L62; <insert>@- -> (@L62; ;@L7 -> )@L62; i@L7 -> /@L62; >=@L7 -> m@L62; (@L7 -> +@L62; n@L7 -> 1@L62; )@L7 -> )@L62; ;@L7 -> {@L62; --@L7 -> }@L62; i@L7 -> unsigned@L65; )@L7 -> int@L65; #@L8 -> umod@L65; define@L8 -> (@L65; drep@L8 -> )@L65; (@L8 -> const@L65; i@L8 -> {@L65; ,@L8 -> return@L65; n@L8 -> _m@L65; )@L8 -> ;@L65; drep2@L8 -> }@L65; (@L8 -> unsigned@L70; i@L8 -> int@L70; ,@L8 -> mul@L70; n@L8 -> (@L70; ,@L8 -> unsigned@L70; <insert>@- -> int@L70; <insert>@- -> a@L70; <insert>@- -> ,@L70; <insert>@- -> unsigned@L70; <insert>@- -> int@L70; <insert>@- -> b@L70; <insert>@- -> )@L70; <insert>@- -> const@L70; <insert>@- -> {@L70; <insert>@- -> unsigned@L82; <insert>@- -> long@L82; <insert>@- -> long@L82; <insert>@- -> z@L82; <insert>@- -> =@L82; <insert>@- -> a@L82; <insert>@- -> ;@L82; <insert>@- -> z@L83; <insert>@- -> *=@L83; <insert>@- -> b@L83; <insert>@- -> ;@L83; <insert>@- -> #@L84; <insert>@- -> ifdef@L84; <insert>@- -> _MSC_VER@L84; <insert>@- -> unsigned@L85; <insert>@- -> long@L85; <insert>@- -> long@L85; <insert>@- -> x@L85; <insert>@- -> ;@L85; <insert>@- -> _umul128@L86; <insert>@- -> (@L86; <insert>@- -> z@L86; <insert>@- -> ,@L86; <insert>@- -> im@L86; <insert>@- -> ,@L86; <insert>@- -> &@L86; <insert>@- -> x@L86; <insert>@- -> )@L86; <insert>@- -> ;@L86; <insert>@- -> #@L87; <insert>@- -> else@L87; <insert>@- -> unsigned@L88; <insert>@- -> long@L88; <insert>@- -> long@L88; <insert>@- -> x@L88; <insert>@- -> =@L88; <insert>@- -> (@L89; <insert>@- -> unsigned@L89; <insert>@- -> long@L89; <insert>@- -> long@L89; <insert>@- -> )@L89; <insert>@- -> (@L89; <insert>@- -> (@L89; <insert>@- -> (@L89; <insert>@- -> unsigned@L89; <insert>@- -> __int128@L89; <insert>@- -> )@L89; <insert>@- -> (@L89; <insert>@- -> z@L89; <insert>@- -> )@L89; <insert>@- -> *@L89; <insert>@- -> im@L89; <insert>@- -> )@L89; <insert>@- -> >>@L89; <insert>@- -> 64@L89; <insert>@- -> )@L89; <insert>@- -> ;@L89; <insert>@- -> #@L90; <insert>@- -> endif@L90; <insert>@- -> unsigned@L91; <insert>@- -> int@L91; <insert>@- -> v@L91; <insert>@- -> =@L91; <insert>@- -> (@L91; <insert>@- -> unsigned@L91; <insert>@- -> int@L91; <insert>@- -> )@L91; <insert>@- -> (@L91; <insert>@- -> z@L91; <insert>@- -> -@L91; <insert>@- -> x@L91; <insert>@- -> *@L91; <insert>@- -> _m@L91; <insert>@- -> )@L91; <insert>@- -> ;@L91; <insert>@- -> if@L92; <insert>@- -> (@L92; <insert>@- -> _m@L92; <insert>@- -> <=@L92; <insert>@- -> v@L92; <insert>@- -> )@L92; <insert>@- -> v@L93; <insert>@- -> +=@L93; <insert>@- -> _m@L93; <insert>@- -> ;@L93; <insert>@- -> return@L94; <insert>@- -> v@L94; <insert>@- -> ;@L94; <insert>@- -> }@L95; <insert>@- -> }@L96; <insert>@- -> ;@L96; <insert>@- -> constexpr@L101; <insert>@- -> long@L101; <insert>@- -> long@L101; <insert>@- -> pow_mod_constexpr@L101; <insert>@- -> (@L101; <insert>@- -> long@L101; <insert>@- -> long@L101; <insert>@- -> x@L101; <insert>@- -> ,@L101; <insert>@- -> long@L101; <insert>@- -> long@L101; <insert>@- -> n@L101; <insert>@- -> ,@L101; <insert>@- -> int@L101; <insert>@- -> m@L101; <insert>@- -> )@L101; <insert>@- -> {@L101; <insert>@- -> if@L102; <insert>@- -> (@L102; <insert>@- -> m@L102; <insert>@- -> ==@L102; <insert>@- -> 1@L102; <insert>@- -> )@L102; <insert>@- -> return@L103; )@L8 -> ;@L103; #@L9 -> unsigned@L104; define@L9 -> int@L104; all@L9 -> _m@L104; (@L9 -> =@L104; x@L9 -> (@L104; )@L9 -> unsigned@L104; (@L9 -> int@L104; x@L9 -> )@L104; )@L9 -> (@L104; .@L9 -> m@L104; begin@L9 -> )@L104; (@L9 -> ;@L104; )@L9 -> unsigned@L105; ,@L9 -> long@L105; (@L9 -> long@L105; x@L9 -> r@L105; )@L9 -> =@L105; .@L9 -> 1@L105; end@L9 -> ;@L105; (@L9 -> unsigned@L106; )@L9 -> long@L106; #@L10 -> long@L106; define@L10 -> y@L106; rall@L10 -> =@L106; (@L10 -> safe_mod@L106; x@L10 -> (@L106; )@L10 -> x@L106; (@L10 -> ,@L106; x@L10 -> m@L106; )@L10 -> )@L106; .@L10 -> ;@L106; rbegin@L10 -> while@L107; (@L10 -> (@L107; )@L10 -> n@L107; ,@L10 -> )@L107; (@L10 -> {@L107; x@L10 -> if@L108; )@L10 -> (@L108; .@L10 -> n@L108; rend@L10 -> &@L108; (@L10 -> 1@L108; )@L10 -> )@L108; #@L11 -> r@L109; ifdef@L11 -> =@L109; LOCAL@L11 -> (@L109; void@L12 -> r@L109; debug_out@L12 -> *@L109; (@L12 -> y@L109; )@L12 -> )@L109; {@L12 -> %@L109; cerr@L12 -> _m@L109; <<@L12 -> ;@L109; endl@L12 -> y@L110; ;@L12 -> =@L110; }@L12 -> (@L110; template@L13 -> y@L110; <@L13 -> *@L110; typename@L13 -> y@L110; Head@L13 -> )@L110; ,@L13 -> %@L110; typename@L13 -> _m@L110; ...@L13 -> ;@L110; Tail@L13 -> n@L111; >@L13 -> >>=@L111; void@L13 -> 1@L111; debug_out@L13 -> ;@L111; (@L13 -> }@L112; Head@L13 -> return@L113; H@L13 -> r@L113; ,@L13 -> ;@L113; Tail@L13 -> }@L114; ...@L13 -> constexpr@L120; T@L13 -> <delete>@-; )@L13 -> <delete>@-; {@L13 -> <delete>@-; cerr@L14 -> <delete>@-; <<@L14 -> <delete>@-; ' '@L14 -> <delete>@-; <<@L14 -> <delete>@-; H@L14 -> <delete>@-; ;@L14 -> <delete>@-; debug_out@L15 -> <delete>@-; (@L15 -> <delete>@-; T@L15 -> <delete>@-; ...@L15 -> <delete>@-; )@L15 -> <delete>@-; ;@L15 -> <delete>@-; }@L16 -> <delete>@-; #@L17 -> <delete>@-; define@L17 -> <delete>@-; debug@L17 -> <delete>@-; (@L17 -> <delete>@-; ...@L17 -> <delete>@-; )@L17 -> <delete>@-; \@L17 -> <delete>@-; \@L17 -> <delete>@-; cerr@L18 -> <delete>@-; <<@L18 -> <delete>@-; 'L'@L18 -> <delete>@-; <<@L18 -> <delete>@-; __LINE__@L18 -> <delete>@-; <<@L18 -> <delete>@-; "" [""@L18 -> <delete>@-; <<@L18 -> <delete>@-; #@L18 -> <delete>@-; __VA_ARGS__@L18 -> <delete>@-; <<@L18 -> <delete>@-; ""]:""@L18 -> <delete>@-; ,@L18 -> <delete>@-; \@L18 -> <delete>@-; \@L18 -> <delete>@-; debug_out@L19 -> <delete>@-; (@L19 -> <delete>@-; __VA_ARGS__@L19 -> <delete>@-; )@L19 -> <delete>@-; #@L20 -> <delete>@-; define@L20 -> <delete>@-; dump@L20 -> <delete>@-; (@L20 -> <delete>@-; x@L20 -> <delete>@-; )@L20 -> <delete>@-; cerr@L20 -> <delete>@-; <<@L20 -> <delete>@-; 'L'@L20 -> <delete>@-; <<@L20 -> <delete>@-; __LINE__@L20 -> <delete>@-; <<@L20 -> <delete>@-; "" ""@L20 -> <delete>@-; <<@L20 -> <delete>@-; #@L20 -> <delete>@-; x@L20 -> <delete>@-; <<@L20 -> <delete>@-; "" = ""@L20 -> <delete>@-; <<@L20 -> <delete>@-; (@L20 -> <delete>@-; x@L20 -> <delete>@-; )@L20 -> <delete>@-; <<@L20 -> <delete>@-; endl@L20 -> <delete>@-; #@L21 -> <delete>@-; else@L21 -> <delete>@-; #@L22 -> <delete>@-; define@L22 -> <delete>@-; debug@L22 -> <delete>@-; (@L22 -> <delete>@-; ...@L22 -> <delete>@-; )@L22 -> <delete>@-; (@L22 -> <delete>@-; void@L22 -> <delete>@-; (@L22 -> <delete>@-; 0@L22 -> <delete>@-; )@L22 -> <delete>@-; )@L22 -> <delete>@-; #@L23 -> <delete>@-; define@L23 -> <delete>@-; dump@L23 -> <delete>@-; (@L23 -> <delete>@-; x@L23 -> <delete>@-; )@L23 -> <delete>@-; (@L23 -> <delete>@-; void@L23 -> <delete>@-; (@L23 -> <delete>@-; 0@L23 -> <delete>@-; )@L23 -> <delete>@-; )@L23 -> <delete>@-; #@L24 -> <delete>@-; endif@L24 -> <delete>@-; template@L25 -> <delete>@-; <@L25 -> <delete>@-; typename@L25 -> <delete>@-; T@L25 -> <delete>@-; >@L25 -> <delete>@-; using@L25 -> <delete>@-; V@L25 -> <delete>@-; =@L25 -> <delete>@-; vector@L25 -> <delete>@-; <@L25 -> <delete>@-; T@L25 -> <delete>@-; >@L25 -> <delete>@-; ;@L25 -> <delete>@-; template@L26 -> <delete>@-; <@L26 -> <delete>@-; typename@L26 -> <delete>@-; T@L26 -> <delete>@-; >@L26 -> <delete>@-; using@L26 -> <delete>@-; P@L26 -> <delete>@-; =@L26 -> <delete>@-; pair@L26 -> <delete>@-; <@L26 -> <delete>@-; T@L26 -> <delete>@-; ,@L26 -> <delete>@-; T@L26 -> <delete>@-; >@L26 -> <delete>@-; ;@L26 -> <delete>@-; using@L27 -> <delete>@-; ll@L27 -> <delete>@-; =@L27 -> <delete>@-; long@L27 -> <delete>@-; long@L27 -> <delete>@-; ;@L27 -> <delete>@-; using@L28 -> <delete>@-; ld@L28 -> <delete>@-; =@L28 -> <delete>@-; long@L28 -> <delete>@-; double@L28 -> <delete>@-; ;@L28 -> <delete>@-; using@L29 -> <delete>@-; Vi@L29 -> <delete>@-; =@L29 -> <delete>@-; V@L29 -> <delete>@-; <@L29 -> <delete>@-; int@L29 -> <delete>@-; >@L29 -> <delete>@-; ;@L29 -> <delete>@-; using@L30 -> <delete>@-; VVi@L30 -> <delete>@-; =@L30 -> <delete>@-; V@L30 -> <delete>@-; <@L30 -> <delete>@-; Vi@L30 -> <delete>@-; >@L30 -> <delete>@-; ;@L30 -> <delete>@-; using@L31 -> <delete>@-; Vl@L31 -> <delete>@-; =@L31 -> <delete>@-; V@L31 -> <delete>@-; <@L31 -> <delete>@-; ll@L31 -> <delete>@-; >@L31 -> <delete>@-; ;@L31 -> <delete>@-; using@L32 -> <delete>@-; VVl@L32 -> <delete>@-; =@L32 -> <delete>@-; V@L32 -> <delete>@-; <@L32 -> <delete>@-; Vl@L32 -> <delete>@-; >@L32 -> <delete>@-; ;@L32 -> <delete>@-; using@L33 -> <delete>@-; Vd@L33 -> <delete>@-; =@L33 -> <delete>@-; V@L33 -> <delete>@-; <@L33 -> <delete>@-; ld@L33 -> <delete>@-; >@L33 -> <delete>@-; ;@L33 -> <delete>@-; using@L34 -> <delete>@-; VVd@L34 -> <delete>@-; =@L34 -> <delete>@-; V@L34 -> <delete>@-; <@L34 -> <delete>@-; Vd@L34 -> <delete>@-; >@L34 -> <delete>@-; ;@L34 -> <delete>@-; using@L35 -> <delete>@-; Vb@L35 -> <delete>@-; =@L35 -> <delete>@-; V@L35 -> <delete>@-; <@L35 -> <delete>@-; >@L35 -> is_prime_constexpr@L120; ;@L35 -> (@L120; using@L36 -> int@L120; VVb@L36 -> n@L120; =@L36 -> )@L120; V@L36 -> {@L120; <@L36 -> if@L121; Vb@L36 -> (@L121; >@L36 -> n@L121; ;@L36 -> <=@L121; using@L37 -> 1@L121; Pi@L37 -> )@L121; =@L37 -> return@L122; P@L37 -> false@L122; <@L37 -> ;@L122; int@L37 -> if@L123; >@L37 -> (@L123; ;@L37 -> n@L123; using@L38 -> ==@L123; Pl@L38 -> 2@L123; =@L38 -> ||@L123; P@L38 -> n@L123; <@L38 -> ==@L123; ll@L38 -> 7@L123; >@L38 -> ||@L123; ;@L38 -> n@L123; using@L39 -> ==@L123; Pd@L39 -> 61@L123; =@L39 -> )@L123; P@L39 -> <delete>@-; <@L39 -> <delete>@-; ld@L39 -> <delete>@-; >@L39 -> <delete>@-; ;@L39 -> <delete>@-; template@L40 -> <delete>@-; <@L40 -> <delete>@-; typename@L40 -> <delete>@-; T@L40 -> <delete>@-; >@L40 -> <delete>@-; using@L41 -> <delete>@-; priority_queue_rev@L41 -> <delete>@-; =@L41 -> <delete>@-; priority_queue@L41 -> <delete>@-; <@L41 -> <delete>@-; T@L41 -> <delete>@-; ,@L41 -> <delete>@-; vector@L41 -> <delete>@-; <@L41 -> <delete>@-; T@L41 -> <delete>@-; >@L41 -> <delete>@-; ,@L41 -> <delete>@-; greater@L41 -> <delete>@-; <@L41 -> <delete>@-; T@L41 -> <delete>@-; >>@L41 -> <delete>@-; ;@L41 -> <delete>@-; template@L42 -> <delete>@-; <@L42 -> <delete>@-; typename@L42 -> <delete>@-; T@L42 -> <delete>@-; >@L42 -> <delete>@-; vector@L42 -> <delete>@-; <@L42 -> <delete>@-; T@L42 -> <delete>@-; >@L42 -> <delete>@-; make_vec@L42 -> <delete>@-; (@L42 -> <delete>@-; size_t@L42 -> <delete>@-; n@L42 -> <delete>@-; ,@L42 -> <delete>@-; T@L42 -> <delete>@-; a@L42 -> <delete>@-; )@L42 -> <delete>@-; {@L42 -> <delete>@-; return@L43 -> <delete>@-; vector@L43 -> <delete>@-; <@L43 -> <delete>@-; T@L43 -> <delete>@-; >@L43 -> <delete>@-; (@L43 -> <delete>@-; n@L43 -> <delete>@-; ,@L43 -> <delete>@-; a@L43 -> <delete>@-; )@L43 -> <delete>@-; ;@L43 -> <delete>@-; }@L44 -> <delete>@-; template@L45 -> <delete>@-; <@L45 -> <delete>@-; typename@L45 -> <delete>@-; ...@L45 -> <delete>@-; Ts@L45 -> <delete>@-; >@L45 -> <delete>@-; auto@L45 -> <delete>@-; make_vec@L45 -> <delete>@-; (@L45 -> <delete>@-; size_t@L45 -> <delete>@-; n@L45 -> <delete>@-; ,@L45 -> <delete>@-; Ts@L45 -> <delete>@-; ...@L45 -> <delete>@-; ts@L45 -> <delete>@-; )@L45 -> <delete>@-; {@L45 -> <delete>@-; return@L46 -> <delete>@-; vector@L46 -> <delete>@-; <@L46 -> <delete>@-; decltype@L46 -> <delete>@-; (@L46 -> <delete>@-; make_vec@L46 -> <delete>@-; (@L46 -> <delete>@-; ts@L46 -> <delete>@-; ...@L46 -> <delete>@-; )@L46 -> <delete>@-; )@L46 -> <delete>@-; >@L46 -> <delete>@-; (@L46 -> <delete>@-; n@L46 -> <delete>@-; ,@L46 -> <delete>@-; make_vec@L46 -> <delete>@-; (@L46 -> <delete>@-; ts@L46 -> <delete>@-; ...@L46 -> <delete>@-; )@L46 -> <delete>@-; )@L46 -> <delete>@-; ;@L46 -> <delete>@-; }@L47 -> <delete>@-; template@L48 -> <delete>@-; <@L48 -> <delete>@-; typename@L48 -> <delete>@-; T@L48 -> <delete>@-; >@L48 -> <delete>@-; inline@L48 -> <delete>@-; int@L48 -> <delete>@-; sz@L48 -> <delete>@-; (@L48 -> <delete>@-; T@L48 -> <delete>@-; &@L48 -> <delete>@-; x@L48 -> <delete>@-; )@L48 -> <delete>@-; {@L48 -> <delete>@-; return@L48 -> <delete>@-; x@L48 -> <delete>@-; .@L48 -> <delete>@-; size@L48 -> <delete>@-; (@L48 -> <delete>@-; )@L48 -> <delete>@-; ;@L48 -> <delete>@-; }@L48 -> <delete>@-; template@L49 -> <delete>@-; <@L49 -> <delete>@-; typename@L49 -> <delete>@-; T@L49 -> <delete>@-; >@L49 -> <delete>@-; inline@L49 -> <delete>@-; bool@L49 -> <delete>@-; chmin@L49 -> <delete>@-; (@L49 -> <delete>@-; T@L49 -> <delete>@-; &@L49 -> <delete>@-; a@L49 -> <delete>@-; ,@L49 -> <delete>@-; T@L49 -> <delete>@-; b@L49 -> <delete>@-; )@L49 -> <delete>@-; {@L49 -> <delete>@-; if@L50 -> <delete>@-; (@L50 -> <delete>@-; a@L50 -> <delete>@-; >@L50 -> <delete>@-; b@L50 -> <delete>@-; )@L50 -> <delete>@-; {@L50 -> <delete>@-; a@L51 -> <delete>@-; =@L51 -> <delete>@-; b@L51 -> <delete>@-; ;@L51 -> <delete>@-; }@L53 -> if@L125; return@L54 -> (@L125; false@L54 -> n@L125; ;@L54 -> %@L125; }@L55 -> 2@L125; template@L56 -> <delete>@-; <@L56 -> <delete>@-; typename@L56 -> <delete>@-; T@L56 -> <delete>@-; >@L56 -> <delete>@-; inline@L56 -> <delete>@-; bool@L56 -> <delete>@-; chmax@L56 -> <delete>@-; (@L56 -> <delete>@-; T@L56 -> <delete>@-; &@L56 -> <delete>@-; a@L56 -> <delete>@-; ,@L56 -> <delete>@-; T@L56 -> <delete>@-; b@L56 -> <delete>@-; )@L56 -> <delete>@-; {@L56 -> <delete>@-; if@L57 -> <delete>@-; (@L57 -> <delete>@-; a@L57 -> <delete>@-; <@L57 -> <delete>@-; b@L57 -> <delete>@-; )@L57 -> <delete>@-; {@L57 -> <delete>@-; a@L58 -> <delete>@-; =@L58 -> <delete>@-; b@L58 -> <delete>@-; ;@L58 -> <delete>@-; return@L59 -> <delete>@-; true@L59 -> <delete>@-; ;@L59 -> <delete>@-; }@L60 -> <delete>@-; return@L61 -> <delete>@-; false@L61 -> <delete>@-; ;@L61 -> <delete>@-; }@L62 -> <delete>@-; template@L63 -> <delete>@-; <@L63 -> <delete>@-; typename@L63 -> <delete>@-; T1@L63 -> <delete>@-; ,@L63 -> <delete>@-; typename@L63 -> <delete>@-; T2@L63 -> <delete>@-; >@L63 -> <delete>@-; istream@L64 -> <delete>@-; &@L64 -> <delete>@-; operator@L64 -> <delete>@-; >>@L64 -> <delete>@-; (@L64 -> <delete>@-; istream@L64 -> <delete>@-; &@L64 -> <delete>@-; is@L64 -> <delete>@-; ,@L64 -> <delete>@-; pair@L64 -> <delete>@-; <@L64 -> <delete>@-; T1@L64 -> <delete>@-; ,@L64 -> <delete>@-; T2@L64 -> <delete>@-; >@L64 -> <delete>@-; &@L64 -> <delete>@-; p@L64 -> <delete>@-; )@L64 -> <delete>@-; {@L64 -> <delete>@-; is@L65 -> <delete>@-; >>@L65 -> <delete>@-; p@L65 -> <delete>@-; .@L65 -> <delete>@-; first@L65 -> <delete>@-; >>@L65 -> <delete>@-; p@L65 -> <delete>@-; .@L65 -> <delete>@-; second@L65 -> <delete>@-; ;@L65 -> <delete>@-; return@L66 -> <delete>@-; is@L66 -> <delete>@-; ;@L66 -> <delete>@-; }@L67 -> <delete>@-; template@L68 -> <delete>@-; <@L68 -> <delete>@-; typename@L68 -> <delete>@-; T1@L68 -> <delete>@-; ,@L68 -> <delete>@-; typename@L68 -> <delete>@-; T2@L68 -> <delete>@-; >@L68 -> <delete>@-; ostream@L69 -> <delete>@-; &@L69 -> <delete>@-; operator@L69 -> <delete>@-; <<@L69 -> <delete>@-; (@L69 -> <delete>@-; ostream@L69 -> <delete>@-; &@L69 -> <delete>@-; os@L69 -> <delete>@-; ,@L69 -> <delete>@-; const@L69 -> <delete>@-; pair@L69 -> <delete>@-; <@L69 -> <delete>@-; T1@L69 -> <delete>@-; ,@L69 -> <delete>@-; T2@L69 -> <delete>@-; >@L69 -> <delete>@-; &@L69 -> <delete>@-; p@L69 -> <delete>@-; )@L69 -> <delete>@-; {@L69 -> <delete>@-; os@L70 -> <delete>@-; <<@L70 -> <delete>@-; '('@L70 -> <delete>@-; <<@L70 -> <delete>@-; p@L70 -> <delete>@-; .@L70 -> <delete>@-; first@L70 -> <delete>@-; <<@L70 -> <delete>@-; "", ""@L70 -> <delete>@-; <<@L70 -> <delete>@-; p@L70 -> <delete>@-; .@L70 -> <delete>@-; second@L70 -> <delete>@-; <<@L70 -> <delete>@-; ')'@L70 -> <delete>@-; ;@L70 -> <delete>@-; return@L71 -> <delete>@-; os@L71 -> <delete>@-; ;@L71 -> <delete>@-; }@L72 -> <delete>@-; template@L73 -> <delete>@-; <@L73 -> <delete>@-; typename@L73 -> <delete>@-; T@L73 -> <delete>@-; >@L73 -> <delete>@-; istream@L73 -> <delete>@-; &@L73 -> <delete>@-; operator@L73 -> <delete>@-; >>@L73 -> <delete>@-; (@L73 -> <delete>@-; istream@L73 -> <delete>@-; &@L73 -> <delete>@-; is@L73 -> <delete>@-; ,@L73 -> <delete>@-; vector@L73 -> <delete>@-; <@L73 -> <delete>@-; T@L73 -> <delete>@-; >@L73 -> <delete>@-; &@L73 -> <delete>@-; v@L73 -> <delete>@-; )@L73 -> <delete>@-; {@L73 -> <delete>@-; for@L74 -> <delete>@-; (@L74 -> <delete>@-; auto@L74 -> <delete>@-; &@L74 -> <delete>@-; e@L74 -> <delete>@-; :@L74 -> <delete>@-; v@L74 -> <delete>@-; )@L74 -> <delete>@-; is@L75 -> <delete>@-; >>@L75 -> <delete>@-; e@L75 -> <delete>@-; ;@L75 -> <delete>@-; return@L76 -> <delete>@-; is@L76 -> <delete>@-; ;@L76 -> <delete>@-; }@L77 -> <delete>@-; template@L78 -> <delete>@-; <@L78 -> <delete>@-; typename@L78 -> <delete>@-; T@L78 -> <delete>@-; >@L78 -> <delete>@-; ostream@L78 -> <delete>@-; &@L78 -> <delete>@-; operator@L78 -> <delete>@-; <<@L78 -> <delete>@-; (@L78 -> <delete>@-; ostream@L78 -> <delete>@-; &@L78 -> <delete>@-; os@L78 -> <delete>@-; ,@L78 -> <delete>@-; const@L78 -> <delete>@-; vector@L78 -> <delete>@-; <@L78 -> <delete>@-; T@L78 -> <delete>@-; >@L78 -> <delete>@-; &@L78 -> <delete>@-; v@L78 -> <delete>@-; )@L78 -> <delete>@-; {@L78 -> <delete>@-; for@L79 -> <delete>@-; (@L79 -> <delete>@-; auto@L79 -> <delete>@-; &@L79 -> <delete>@-; e@L79 -> <delete>@-; :@L79 -> <delete>@-; v@L79 -> <delete>@-; )@L79 -> <delete>@-; os@L80 -> <delete>@-; <<@L80 -> <delete>@-; e@L80 -> <delete>@-; <<@L80 -> <delete>@-; ' '@L80 -> <delete>@-; ;@L80 -> <delete>@-; return@L81 -> <delete>@-; os@L81 -> <delete>@-; ;@L81 -> <delete>@-; }@L82 -> <delete>@-; template@L83 -> <delete>@-; <@L83 -> <delete>@-; typename@L83 -> <delete>@-; T@L83 -> <delete>@-; >@L83 -> <delete>@-; inline@L83 -> <delete>@-; int@L83 -> <delete>@-; count_between@L83 -> <delete>@-; (@L83 -> <delete>@-; vector@L83 -> <delete>@-; <@L83 -> <delete>@-; T@L83 -> <delete>@-; >@L83 -> <delete>@-; &@L83 -> <delete>@-; a@L83 -> <delete>@-; ,@L83 -> <delete>@-; T@L83 -> <delete>@-; l@L83 -> <delete>@-; ,@L83 -> <delete>@-; T@L83 -> <delete>@-; r@L83 -> <delete>@-; )@L83 -> <delete>@-; {@L83 -> <delete>@-; return@L84 -> <delete>@-; lower_bound@L84 -> <delete>@-; (@L84 -> <delete>@-; all@L84 -> <delete>@-; (@L84 -> <delete>@-; a@L84 -> <delete>@-; )@L84 -> <delete>@-; ,@L84 -> <delete>@-; r@L84 -> <delete>@-; )@L84 -> <delete>@-; -@L84 -> <delete>@-; lower_bound@L84 -> <delete>@-; (@L84 -> <delete>@-; all@L84 -> <delete>@-; (@L84 -> <delete>@-; a@L84 -> <delete>@-; )@L84 -> <delete>@-; ,@L84 -> <delete>@-; l@L84 -> <delete>@-; )@L84 -> <delete>@-; ;@L84 -> <delete>@-; }@L85 -> <delete>@-; inline@L86 -> <delete>@-; ll@L86 -> <delete>@-; cDiv@L86 -> <delete>@-; (@L86 -> <delete>@-; const@L86 -> <delete>@-; ll@L86 -> <delete>@-; x@L86 -> <delete>@-; ,@L86 -> <delete>@-; const@L86 -> <delete>@-; ll@L86 -> <delete>@-; y@L86 -> <delete>@-; )@L86 -> <delete>@-; {@L86 -> <delete>@-; return@L86 -> <delete>@-; (@L86 -> <delete>@-; x@L86 -> <delete>@-; +@L86 -> <delete>@-; y@L86 -> <delete>@-; -@L86 -> <delete>@-; 1@L86 -> <delete>@-; )@L86 -> <delete>@-; /@L86 -> <delete>@-; y@L86 -> <delete>@-; ;@L86 -> <delete>@-; }@L86 -> <delete>@-; inline@L87 -> <delete>@-; int@L87 -> <delete>@-; fLog2@L87 -> <delete>@-; (@L87 -> <delete>@-; const@L87 -> <delete>@-; ll@L87 -> <delete>@-; x@L87 -> <delete>@-; )@L87 -> <delete>@-; {@L87 -> <delete>@-; assert@L88 -> <delete>@-; (@L88 -> <delete>@-; x@L88 -> <delete>@-; >@L88 -> <delete>@-; 0@L88 -> <delete>@-; )@L88 -> <delete>@-; ;@L88 -> <delete>@-; return@L89 -> <delete>@-; 63@L89 -> <delete>@-; -@L89 -> <delete>@-; __builtin_clzll@L89 -> <delete>@-; (@L89 -> <delete>@-; x@L89 -> <delete>@-; )@L89 -> <delete>@-; ;@L89 -> <delete>@-; }@L90 -> <delete>@-; inline@L91 -> <delete>@-; int@L91 -> <delete>@-; cLog2@L91 -> <delete>@-; (@L91 -> <delete>@-; const@L91 -> <delete>@-; ll@L91 -> <delete>@-; x@L91 -> <delete>@-; )@L91 -> <delete>@-; {@L91 -> <delete>@-; assert@L92 -> <delete>@-; (@L92 -> <delete>@-; x@L92 -> <delete>@-; >@L92 -> <delete>@-; 0@L92 -> <delete>@-; )@L92 -> <delete>@-; ;@L92 -> <delete>@-; return@L93 -> <delete>@-; (@L93 -> <delete>@-; x@L93 -> <delete>@-; ==@L93 -> <delete>@-; 1@L93 -> <delete>@-; )@L93 -> <delete>@-; ?@L93 -> <delete>@-; 0@L93 -> <delete>@-; :@L93 -> <delete>@-; 64@L93 -> <delete>@-; -@L93 -> <delete>@-; __builtin_clzll@L93 -> <delete>@-; (@L93 -> <delete>@-; x@L93 -> <delete>@-; -@L93 -> <delete>@-; 1@L93 -> <delete>@-; )@L93 -> <delete>@-; ;@L93 -> <delete>@-; }@L94 -> <delete>@-; inline@L95 -> <delete>@-; int@L95 -> <delete>@-; popcount@L95 -> <delete>@-; (@L95 -> <delete>@-; const@L95 -> <delete>@-; ll@L95 -> <delete>@-; x@L95 -> <delete>@-; )@L95 -> <delete>@-; {@L95 -> <delete>@-; return@L95 -> <delete>@-; __builtin_popcountll@L95 -> <delete>@-; (@L95 -> <delete>@-; x@L95 -> <delete>@-; )@L95 -> <delete>@-; ;@L95 -> <delete>@-; }@L95 -> <delete>@-; inline@L96 -> <delete>@-; void@L96 -> <delete>@-; fail@L96 -> <delete>@-; (@L96 -> <delete>@-; )@L96 -> <delete>@-; {@L96 -> <delete>@-; cout@L97 -> <delete>@-; <<@L97 -> <delete>@-; -@L97 -> <delete>@-; 1@L97 -> <delete>@-; <<@L97 -> <delete>@-; '\\n'@L97 -> <delete>@-; ;@L97 -> <delete>@-; exit@L98 -> <delete>@-; (@L98 -> <delete>@-; 0@L98 -> <delete>@-; )@L98 -> <delete>@-; ;@L98 -> <delete>@-; }@L99 -> <delete>@-; struct@L100 -> <delete>@-; fast_ios@L100 -> <delete>@-; {@L100 -> <delete>@-; fast_ios@L101 -> <delete>@-; (@L101 -> <delete>@-; )@L101 -> <delete>@-; {@L101 -> <delete>@-; cin@L102 -> <delete>@-; .@L102 -> <delete>@-; tie@L102 -> <delete>@-; (@L102 -> <delete>@-; nullptr@L102 -> <delete>@-; )@L102 -> <delete>@-; ;@L102 -> <delete>@-; ios@L103 -> <delete>@-; ::@L103 -> <delete>@-; sync_with_stdio@L103 -> <delete>@-; (@L103 -> <delete>@-; false@L103 -> <delete>@-; )@L103 -> <delete>@-; ;@L103 -> <delete>@-; cout@L104 -> <delete>@-; <<@L104 -> <delete>@-; fixed@L104 -> <delete>@-; <<@L104 -> <delete>@-; setprecision@L104 -> <delete>@-; (@L104 -> <delete>@-; 20@L104 -> <delete>@-; )@L104 -> <delete>@-; ;@L104 -> <delete>@-; }@L105 -> <delete>@-; ;@L105 -> <delete>@-; }@L106 -> <delete>@-; fast_ios_@L106 -> <delete>@-; ;@L106 -> <delete>@-; int@L114 -> <delete>@-; main@L114 -> <delete>@-; (@L114 -> <delete>@-; )@L114 -> <delete>@-; {@L114 -> <delete>@-; int@L115 -> <delete>@-; n@L115 -> <delete>@-; ,@L115 -> <delete>@-; q@L115 -> <delete>@-; ;@L115 -> <delete>@-; cin@L116 -> <delete>@-; >>@L116 -> <delete>@-; n@L116 -> <delete>@-; >>@L116 -> <delete>@-; q@L116 -> <delete>@-; ;@L116 -> <delete>@-; dsu@L117 -> <delete>@-; d@L117 -> <delete>@-; (@L117 -> <delete>@-; n@L117 -> <delete>@-; )@L117 -> <delete>@-; ;@L117 -> <delete>@-; rep@L119 -> <delete>@-; (@L119 -> <delete>@-; _@L119 -> <delete>@-; ,@L119 -> <delete>@-; q@L119 -> <delete>@-; )@L119 -> <delete>@-; {@L119 -> <delete>@-; int@L120 -> <delete>@-; t@L120 -> <delete>@-; ,@L120 -> <delete>@-; u@L120 -> <delete>@-; ,@L120 -> <delete>@-; v@L120 -> <delete>@-; ;@L120 -> <delete>@-; cin@L121 -> <delete>@-; >>@L121 -> <delete>@-; t@L121 -> <delete>@-; >>@L121 -> <delete>@-; u@L121 -> <delete>@-; >>@L121 -> <delete>@-; v@L121 -> <delete>@-; ;@L121 -> <delete>@-; if@L122 -> <delete>@-; (@L122 -> <delete>@-; t@L122 -> <delete>@-; d@L123 -> <delete>@-; .@L123 -> <delete>@-; merge@L123 -> <delete>@-; (@L123 -> <delete>@-; u@L123 -> <delete>@-; ,@L123 -> <delete>@-; v@L123 -> <delete>@-; )@L123 -> <delete>@-; ;@L123 -> <delete>@-; else@L124 -> <delete>@-; cout@L125 -> <delete>@-; <<@L125 -> <delete>@-; d@L125 -> <delete>@-; .@L125 -> <delete>@-; same@L125 -> <delete>@-; (@L125 -> <delete>@-; u@L125 -> <delete>@-; ,@L125 -> <delete>@-; v@L125 -> <delete>@-; )@L125 -> <delete>@-; <<@L125 -> <delete>@-; '\\n'@L125 -> <delete>@-; ;@L125 -> <delete>@-; }@L126 -> <delete>@-; }@L127 -> <delete>@-",integer_overflow,,
+p02402,"#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+  int n;
+  int d, min, max;
+  long long sum;
+
+  scanf(""%d%d"", &n, &d);
+  sum = min = max = d;
+  while (--n > 0) {
+    scanf(""%d"", &d);
+    if (d < min)
+      min = d;
+    if (d > max)
+      max = d;
+    sum += d;
+  }","#include <stdio.h>
+int main(void) {
+  int n, i, x, y;
+  long int z;
+  scanf(""%d"", n);
+  int a;
+  x = -1000000;
+  y = 1000000;
+  z = 0;
+  for (i = 0; i <= n; i++) {
+    if (x > a) {
+      x = a;
+    }
+    if (y < a) {
+      y = a;
+    }
+    z = z + a;
+  }
+  printf(""%d %d %d"", x, y, z);
+  return 0;","#@L1 -> <delete>@-; include@L1 -> <delete>@-; <@L1 -> <delete>@-; ctype@L1 -> <delete>@-; .@L1 -> <delete>@-; h@L1 -> <delete>@-; >@L1 -> <delete>@-; #@L3 -> <delete>@-; include@L3 -> <delete>@-; <@L3 -> <delete>@-; stdlib@L3 -> <delete>@-; .@L3 -> <delete>@-; h@L3 -> <delete>@-; >@L3 -> <delete>@-; <insert>@- -> void@L2; ;@L6 -> <delete>@-; int@L7 -> <delete>@-; d@L7 -> <delete>@-; min@L7 -> i@L3; max@L7 -> x@L3; <insert>@- -> ,@L3; <insert>@- -> y@L3; long@L8 -> int@L4; sum@L8 -> z@L4; scanf@L10 -> <delete>@-; (@L10 -> <delete>@-; ""%d%d""@L10 -> <delete>@-; ,@L10 -> <delete>@-; &@L10 -> <delete>@-; n@L10 -> <delete>@-; ,@L10 -> <delete>@-; &@L10 -> <delete>@-; d@L10 -> <delete>@-; )@L10 -> <delete>@-; ;@L10 -> <delete>@-; sum@L11 -> <delete>@-; =@L11 -> <delete>@-; min@L11 -> <delete>@-; =@L11 -> <delete>@-; max@L11 -> <delete>@-; =@L11 -> <delete>@-; d@L11 -> <delete>@-; ;@L11 -> <delete>@-; while@L12 -> <delete>@-; (@L12 -> <delete>@-; --@L12 -> <delete>@-; n@L12 -> <delete>@-; >@L12 -> <delete>@-; 0@L12 -> <delete>@-; )@L12 -> <delete>@-; {@L12 -> <delete>@-; &@L13 -> n@L5; d@L13 -> <delete>@-; <insert>@- -> int@L6; <insert>@- -> a@L6; <insert>@- -> ;@L6; <insert>@- -> x@L7; <insert>@- -> =@L7; <insert>@- -> -@L7; <insert>@- -> 1000000@L7; <insert>@- -> ;@L7; <insert>@- -> y@L8; <insert>@- -> =@L8; <insert>@- -> 1000000@L8; <insert>@- -> ;@L8; <insert>@- -> z@L9; <insert>@- -> =@L9; <insert>@- -> 0@L9; <insert>@- -> ;@L9; <insert>@- -> for@L10; <insert>@- -> (@L10; <insert>@- -> i@L10; <insert>@- -> =@L10; <insert>@- -> 0@L10; <insert>@- -> ;@L10; <insert>@- -> i@L10; <insert>@- -> <=@L10; <insert>@- -> n@L10; <insert>@- -> ;@L10; <insert>@- -> i@L10; <insert>@- -> ++@L10; <insert>@- -> )@L10; <insert>@- -> {@L10; d@L14 -> x@L11; <@L14 -> >@L11; min@L14 -> a@L11; min@L15 -> {@L11; <insert>@- -> x@L12; d@L15 -> a@L12; <insert>@- -> }@L13; d@L16 -> y@L14; >@L16 -> <@L14; max@L16 -> a@L14; max@L17 -> {@L14; <insert>@- -> y@L15; d@L17 -> a@L15; ;@L17 -> <delete>@-; sum@L18 -> <delete>@-; +=@L18 -> <delete>@-; d@L18 -> <delete>@-; <insert>@- -> z@L17; <insert>@- -> =@L17; <insert>@- -> z@L17; <insert>@- -> +@L17; <insert>@- -> a@L17; <insert>@- -> ;@L17; <insert>@- -> }@L18; <insert>@- -> printf@L19; <insert>@- -> (@L19; <insert>@- -> ""%d %d %d""@L19; <insert>@- -> ,@L19; <insert>@- -> x@L19; <insert>@- -> ,@L19; <insert>@- -> y@L19; <insert>@- -> ,@L19; <insert>@- -> z@L19; <insert>@- -> )@L19; <insert>@- -> ;@L19; <insert>@- -> return@L20; <insert>@- -> 0@L20; <insert>@- -> ;@L20",integer_overflow,,
+p02402,"  long long n, sum = 0, a[10000];","  int n, sum = 0, a[100000000];",long@L6 -> int@L6; long@L6 -> <delete>@-; 10000@L6 -> 100000000@L6,integer_overflow,,
+p02268,"#include <algorithm>
+#include <cfloat>
+#include <cmath>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <stdio.h>
+#include <string>
+#include <vector>
+typedef long long int ll;
+typedef unsigned long long int ull;
+#define BIG_NUM 2000000000
+#define MOD 1000000007
+#define EPS 0.000000001
+using namespace std;
+
+int main() {
+  int N;
+  cin >> N;
+  int S[N];
+  for (int i = 0; i < N; i++)
+    cin >> S[i];
+
+  int M;
+  cin >> M;
+
+  int Q[M];
+  for (int i = 0; i < M; i++)
+    cin >> Q[i];
+  sort(Q, Q + M);
+
+  int left = 0, right, m, count = 0;
+
+  for (int i = 0; i < M; i++) {
+    right = N - 1;
+    m = (left + right) / 2;
+
+    while (left <= right) {
+      if (S[m] == Q[i]) {
+        count++;
+        left = m + 1;
+        break;
+      } else if (S[m] > Q[i]) {
+        right = m - 1;
+      } else { // S[m] < Q[i]
+        left = m + 1;
+      }
+      m = (left + right) / 2;
+    }
+  }
+  cout << count << endl;
+}","#include <bits/stdc++.h>
+#define FOR(i, a, b) for (int i = (a); i < (b); ++i)
+#define REP(i, n) FOR(i, 0, n)
+#define EACH(i, c)                                                             \\
+  for (typeof((c).begin()) i = (c).begin(); i != (c).end(); ++i)
+#define EXIST(s, e) ((s).find(e) != (s).end())
+#define SORT(c) sort((c).begin(), (c).end())
+#define CLR(a) memset((a), 0, sizeof(a))
+#define dump(x) cerr << #x << "" = "" << (x) << endl;
+#define debug(x)                                                               \\
+  cerr << #x << "" = "" << (x) << "" (L"" << __LINE__ << "")""                       \\
+       << "" "" << __FILE__ << endl;
+#define ALL(a) (a).begin(), (a).end()
+#define RALL(a) (a).rbegin(), (a).rend()
+#define PB push_back
+#define MP make_pair
+#define SZ(a) int((a).size())
+
+using namespace std;
+
+const int dy[] = {0, 0, 1, -1};
+const int dx[] = {1, -1, 0, 0};
+const double EPS = 1e-10;
+const double PI = acos(-1.0);
+
+bool is_exist(vector<int> vec, int n, int head, int hip) {
+  int mid = (head + hip) / 2;
+  if (vec[mid] == n)
+    return true;
+  else if (head == hip)
+    return false;
+
+  if (vec[mid] < n)
+    return is_exist(vec, n, mid, hip);
+  if (vec[mid] > n)
+    return is_exist(vec, n, head, mid);
+
+  return false;
+}
+
+signed main() {
+  // cin.tie(0);
+  // ios::sync_with_stdio(false);
+
+  int n;
+  cin >> n;
+  vector<int> s;
+  REP(_, n) {
+    int num;
+    cin >> num;
+    s.PB(num);
+  }
+
+  int q;","algorithm@L1 -> bits@L1; >@L1 -> /@L1; #@L2 -> stdc@L1; include@L2 -> ++@L1; <@L2 -> <delete>@-; cfloat@L2 -> <delete>@-; >@L2 -> <delete>@-; #@L3 -> <delete>@-; include@L3 -> <delete>@-; <@L3 -> <delete>@-; cmath@L3 -> <delete>@-; >@L3 -> <delete>@-; #@L4 -> <delete>@-; include@L4 -> <delete>@-; <@L4 -> <delete>@-; iostream@L4 -> <delete>@-; >@L4 -> <delete>@-; #@L5 -> <delete>@-; include@L5 -> <delete>@-; <@L5 -> <delete>@-; map@L5 -> <delete>@-; >@L5 -> <delete>@-; #@L6 -> <delete>@-; include@L6 -> <delete>@-; <@L6 -> <delete>@-; queue@L6 -> <delete>@-; >@L6 -> <delete>@-; #@L7 -> <delete>@-; include@L7 -> <delete>@-; <@L7 -> <delete>@-; set@L7 -> <delete>@-; >@L7 -> <delete>@-; #@L8 -> <delete>@-; include@L8 -> <delete>@-; <@L8 -> <delete>@-; stack@L8 -> <delete>@-; >@L8 -> <delete>@-; #@L9 -> <delete>@-; include@L9 -> <delete>@-; <@L9 -> <delete>@-; stdio@L9 -> <delete>@-; include@L10 -> define@L2; <insert>@- -> FOR@L2; <insert>@- -> (@L2; <insert>@- -> i@L2; <insert>@- -> ,@L2; <insert>@- -> a@L2; <insert>@- -> ,@L2; <insert>@- -> b@L2; <insert>@- -> )@L2; <insert>@- -> for@L2; <insert>@- -> (@L2; <insert>@- -> int@L2; <insert>@- -> i@L2; <insert>@- -> =@L2; <insert>@- -> (@L2; <insert>@- -> a@L2; <insert>@- -> )@L2; <insert>@- -> ;@L2; <insert>@- -> i@L2; string@L10 -> (@L2; >@L10 -> b@L2; #@L11 -> )@L2; include@L11 -> ;@L2; <@L11 -> ++@L2; vector@L11 -> i@L2; >@L11 -> )@L2; typedef@L12 -> #@L3; long@L12 -> define@L3; long@L12 -> REP@L3; int@L12 -> (@L3; ll@L12 -> i@L3; ;@L12 -> ,@L3; typedef@L13 -> n@L3; unsigned@L13 -> )@L3; long@L13 -> FOR@L3; long@L13 -> (@L3; int@L13 -> i@L3; ull@L13 -> ,@L3; ;@L13 -> 0@L3; #@L14 -> ,@L3; define@L14 -> n@L3; BIG_NUM@L14 -> )@L3; 2000000000@L14 -> #@L4; #@L15 -> define@L4; define@L15 -> EACH@L4; MOD@L15 -> (@L4; 1000000007@L15 -> i@L4; #@L16 -> ,@L4; define@L16 -> c@L4; EPS@L16 -> )@L4; 0.000000001@L16 -> \@L4; <insert>@- -> \@L4; <insert>@- -> for@L5; <insert>@- -> (@L5; <insert>@- -> typeof@L5; <insert>@- -> (@L5; <insert>@- -> (@L5; <insert>@- -> c@L5; <insert>@- -> )@L5; <insert>@- -> .@L5; <insert>@- -> begin@L5; <insert>@- -> (@L5; <insert>@- -> )@L5; <insert>@- -> )@L5; <insert>@- -> i@L5; <insert>@- -> =@L5; <insert>@- -> (@L5; <insert>@- -> c@L5; <insert>@- -> )@L5; <insert>@- -> .@L5; <insert>@- -> begin@L5; <insert>@- -> (@L5; <insert>@- -> )@L5; <insert>@- -> ;@L5; <insert>@- -> i@L5; <insert>@- -> !=@L5; <insert>@- -> (@L5; <insert>@- -> c@L5; <insert>@- -> )@L5; <insert>@- -> .@L5; <insert>@- -> end@L5; <insert>@- -> (@L5; <insert>@- -> )@L5; <insert>@- -> ;@L5; <insert>@- -> ++@L5; <insert>@- -> i@L5; <insert>@- -> )@L5; <insert>@- -> #@L6; <insert>@- -> define@L6; <insert>@- -> EXIST@L6; <insert>@- -> (@L6; <insert>@- -> s@L6; <insert>@- -> ,@L6; <insert>@- -> e@L6; <insert>@- -> )@L6; <insert>@- -> (@L6; <insert>@- -> (@L6; <insert>@- -> s@L6; <insert>@- -> )@L6; <insert>@- -> .@L6; <insert>@- -> find@L6; <insert>@- -> (@L6; <insert>@- -> e@L6; <insert>@- -> )@L6; <insert>@- -> !=@L6; <insert>@- -> (@L6; <insert>@- -> s@L6; <insert>@- -> )@L6; <insert>@- -> .@L6; <insert>@- -> end@L6; <insert>@- -> (@L6; <insert>@- -> )@L6; <insert>@- -> )@L6; <insert>@- -> #@L7; <insert>@- -> define@L7; <insert>@- -> SORT@L7; <insert>@- -> (@L7; <insert>@- -> c@L7; <insert>@- -> )@L7; <insert>@- -> sort@L7; <insert>@- -> (@L7; <insert>@- -> (@L7; <insert>@- -> c@L7; <insert>@- -> )@L7; <insert>@- -> .@L7; <insert>@- -> begin@L7; <insert>@- -> (@L7; <insert>@- -> )@L7; <insert>@- -> ,@L7; <insert>@- -> (@L7; <insert>@- -> c@L7; <insert>@- -> )@L7; <insert>@- -> .@L7; <insert>@- -> end@L7; <insert>@- -> (@L7; <insert>@- -> )@L7; <insert>@- -> )@L7; <insert>@- -> #@L8; <insert>@- -> define@L8; <insert>@- -> CLR@L8; <insert>@- -> (@L8; <insert>@- -> a@L8; <insert>@- -> )@L8; <insert>@- -> memset@L8; <insert>@- -> (@L8; <insert>@- -> (@L8; <insert>@- -> a@L8; <insert>@- -> )@L8; <insert>@- -> ,@L8; <insert>@- -> 0@L8; <insert>@- -> ,@L8; <insert>@- -> sizeof@L8; <insert>@- -> (@L8; <insert>@- -> a@L8; <insert>@- -> )@L8; <insert>@- -> )@L8; <insert>@- -> #@L9; <insert>@- -> define@L9; <insert>@- -> dump@L9; <insert>@- -> (@L9; <insert>@- -> x@L9; <insert>@- -> )@L9; <insert>@- -> cerr@L9; <insert>@- -> <<@L9; <insert>@- -> #@L9; <insert>@- -> x@L9; <insert>@- -> <<@L9; <insert>@- -> "" = ""@L9; <insert>@- -> <<@L9; <insert>@- -> (@L9; <insert>@- -> x@L9; <insert>@- -> )@L9; <insert>@- -> <<@L9; <insert>@- -> endl@L9; <insert>@- -> ;@L9; <insert>@- -> #@L10; <insert>@- -> define@L10; <insert>@- -> debug@L10; <insert>@- -> (@L10; <insert>@- -> x@L10; <insert>@- -> )@L10; <insert>@- -> \@L10; <insert>@- -> \@L10; <insert>@- -> cerr@L11; <insert>@- -> <<@L11; <insert>@- -> #@L11; <insert>@- -> x@L11; <insert>@- -> <<@L11; <insert>@- -> "" = ""@L11; <insert>@- -> <<@L11; <insert>@- -> (@L11; <insert>@- -> x@L11; <insert>@- -> )@L11; <insert>@- -> <<@L11; <insert>@- -> "" (L""@L11; <insert>@- -> <<@L11; <insert>@- -> __LINE__@L11; <insert>@- -> <<@L11; <insert>@- -> "")""@L11; <insert>@- -> \@L11; <insert>@- -> \@L11; <insert>@- -> <<@L12; <insert>@- -> "" ""@L12; <insert>@- -> <<@L12; <insert>@- -> __FILE__@L12; <insert>@- -> <<@L12; <insert>@- -> endl@L12; <insert>@- -> ;@L12; <insert>@- -> #@L13; <insert>@- -> define@L13; <insert>@- -> ALL@L13; <insert>@- -> (@L13; <insert>@- -> a@L13; <insert>@- -> )@L13; <insert>@- -> (@L13; <insert>@- -> a@L13; <insert>@- -> )@L13; <insert>@- -> .@L13; <insert>@- -> begin@L13; <insert>@- -> (@L13; <insert>@- -> )@L13; <insert>@- -> ,@L13; <insert>@- -> (@L13; <insert>@- -> a@L13; <insert>@- -> )@L13; <insert>@- -> .@L13; <insert>@- -> end@L13; <insert>@- -> (@L13; <insert>@- -> )@L13; <insert>@- -> #@L14; <insert>@- -> define@L14; <insert>@- -> RALL@L14; <insert>@- -> (@L14; <insert>@- -> a@L14; <insert>@- -> )@L14; <insert>@- -> (@L14; <insert>@- -> a@L14; <insert>@- -> )@L14; <insert>@- -> .@L14; <insert>@- -> rbegin@L14; <insert>@- -> (@L14; <insert>@- -> )@L14; <insert>@- -> ,@L14; <insert>@- -> (@L14; <insert>@- -> a@L14; <insert>@- -> )@L14; <insert>@- -> .@L14; <insert>@- -> rend@L14; <insert>@- -> (@L14; <insert>@- -> )@L14; <insert>@- -> #@L15; <insert>@- -> define@L15; <insert>@- -> PB@L15; <insert>@- -> push_back@L15; <insert>@- -> #@L16; <insert>@- -> define@L16; <insert>@- -> MP@L16; <insert>@- -> make_pair@L16; <insert>@- -> #@L17; <insert>@- -> define@L17; <insert>@- -> SZ@L17; <insert>@- -> (@L17; <insert>@- -> a@L17; <insert>@- -> )@L17; <insert>@- -> int@L17; <insert>@- -> (@L17; <insert>@- -> (@L17; <insert>@- -> a@L17; <insert>@- -> )@L17; <insert>@- -> .@L17; <insert>@- -> size@L17; <insert>@- -> (@L17; <insert>@- -> )@L17; <insert>@- -> )@L17; int@L19 -> const@L21; <insert>@- -> int@L21; <insert>@- -> dy@L21; <insert>@- -> [@L21; <insert>@- -> ]@L21; <insert>@- -> =@L21; <insert>@- -> {@L21; <insert>@- -> 0@L21; <insert>@- -> ,@L21; <insert>@- -> 0@L21; <insert>@- -> ,@L21; <insert>@- -> 1@L21; <insert>@- -> ,@L21; <insert>@- -> -@L21; <insert>@- -> 1@L21; <insert>@- -> }@L21; <insert>@- -> ;@L21; <insert>@- -> const@L22; <insert>@- -> int@L22; <insert>@- -> dx@L22; <insert>@- -> [@L22; <insert>@- -> ]@L22; <insert>@- -> =@L22; <insert>@- -> {@L22; <insert>@- -> 1@L22; <insert>@- -> ,@L22; <insert>@- -> -@L22; <insert>@- -> 1@L22; <insert>@- -> ,@L22; <insert>@- -> 0@L22; <insert>@- -> ,@L22; <insert>@- -> 0@L22; <insert>@- -> }@L22; <insert>@- -> ;@L22; <insert>@- -> const@L23; <insert>@- -> double@L23; <insert>@- -> EPS@L23; <insert>@- -> =@L23; <insert>@- -> 1e-10@L23; <insert>@- -> ;@L23; <insert>@- -> const@L24; <insert>@- -> double@L24; <insert>@- -> PI@L24; <insert>@- -> =@L24; <insert>@- -> acos@L24; <insert>@- -> (@L24; <insert>@- -> -@L24; <insert>@- -> 1.0@L24; <insert>@- -> )@L24; <insert>@- -> ;@L24; <insert>@- -> bool@L26; <insert>@- -> is_exist@L26; <insert>@- -> (@L26; <insert>@- -> vector@L26; <insert>@- -> <@L26; <insert>@- -> int@L26; <insert>@- -> >@L26; <insert>@- -> vec@L26; <insert>@- -> ,@L26; <insert>@- -> int@L26; <insert>@- -> n@L26; <insert>@- -> ,@L26; <insert>@- -> int@L26; <insert>@- -> head@L26; <insert>@- -> ,@L26; <insert>@- -> int@L26; <insert>@- -> hip@L26; <insert>@- -> )@L26; <insert>@- -> {@L26; <insert>@- -> int@L27; <insert>@- -> mid@L27; <insert>@- -> =@L27; <insert>@- -> (@L27; <insert>@- -> head@L27; <insert>@- -> +@L27; <insert>@- -> hip@L27; <insert>@- -> )@L27; <insert>@- -> /@L27; <insert>@- -> 2@L27; <insert>@- -> ;@L27; <insert>@- -> if@L28; <insert>@- -> (@L28; <insert>@- -> vec@L28; <insert>@- -> [@L28; <insert>@- -> mid@L28; <insert>@- -> ]@L28; <insert>@- -> ==@L28; <insert>@- -> n@L28; <insert>@- -> )@L28; <insert>@- -> return@L29; <insert>@- -> true@L29; <insert>@- -> ;@L29; <insert>@- -> else@L30; <insert>@- -> if@L30; <insert>@- -> (@L30; <insert>@- -> head@L30; <insert>@- -> ==@L30; <insert>@- -> hip@L30; <insert>@- -> )@L30; <insert>@- -> return@L31; <insert>@- -> false@L31; <insert>@- -> ;@L31; <insert>@- -> if@L33; <insert>@- -> (@L33; <insert>@- -> vec@L33; <insert>@- -> [@L33; <insert>@- -> mid@L33; <insert>@- -> ]@L33; <insert>@- -> <@L33; <insert>@- -> n@L33; <insert>@- -> )@L33; <insert>@- -> return@L34; <insert>@- -> is_exist@L34; <insert>@- -> (@L34; <insert>@- -> vec@L34; <insert>@- -> ,@L34; <insert>@- -> n@L34; <insert>@- -> ,@L34; <insert>@- -> mid@L34; <insert>@- -> ,@L34; <insert>@- -> hip@L34; <insert>@- -> )@L34; <insert>@- -> ;@L34; <insert>@- -> if@L35; <insert>@- -> (@L35; <insert>@- -> vec@L35; <insert>@- -> [@L35; <insert>@- -> mid@L35; <insert>@- -> ]@L35; <insert>@- -> >@L35; <insert>@- -> n@L35; <insert>@- -> )@L35; <insert>@- -> return@L36; <insert>@- -> is_exist@L36; <insert>@- -> (@L36; <insert>@- -> vec@L36; <insert>@- -> ,@L36; <insert>@- -> n@L36; <insert>@- -> ,@L36; <insert>@- -> head@L36; <insert>@- -> ,@L36; <insert>@- -> mid@L36; <insert>@- -> )@L36; <insert>@- -> ;@L36; <insert>@- -> return@L38; <insert>@- -> false@L38; <insert>@- -> ;@L38; <insert>@- -> }@L39; <insert>@- -> signed@L41; N@L20 -> n@L45; N@L21 -> n@L46; ;@L21 -> ;@L46; int@L22 -> vector@L47; S@L22 -> <delete>@-; [@L22 -> <delete>@-; N@L22 -> <delete>@-; ]@L22 -> <delete>@-; ;@L22 -> <delete>@-; for@L23 -> <delete>@-; (@L23 -> <delete>@-; int@L23 -> <delete>@-; i@L23 -> <delete>@-; =@L23 -> <delete>@-; 0@L23 -> <delete>@-; ;@L23 -> <delete>@-; i@L23 -> <delete>@-; N@L23 -> int@L47; ;@L23 -> >@L47; i@L23 -> s@L47; ++@L23 -> ;@L47; )@L23 -> REP@L48; <insert>@- -> (@L48; <insert>@- -> _@L48; <insert>@- -> ,@L48; <insert>@- -> n@L48; <insert>@- -> )@L48; <insert>@- -> {@L48; <insert>@- -> int@L49; <insert>@- -> num@L49; <insert>@- -> ;@L49; S@L24 -> num@L50; [@L24 -> ;@L50; i@L24 -> s@L51; ]@L24 -> .@L51; ;@L24 -> PB@L51; int@L26 -> (@L51; M@L26 -> num@L51; ;@L26 -> )@L51; cin@L27 -> <delete>@-; >>@L27 -> <delete>@-; M@L27 -> <delete>@-; ;@L27 -> <delete>@-; int@L29 -> <delete>@-; Q@L29 -> <delete>@-; [@L29 -> <delete>@-; M@L29 -> <delete>@-; ]@L29 -> <delete>@-; ;@L29 -> <delete>@-; for@L30 -> <delete>@-; (@L30 -> <delete>@-; int@L30 -> <delete>@-; i@L30 -> <delete>@-; =@L30 -> <delete>@-; 0@L30 -> <delete>@-; ;@L30 -> <delete>@-; i@L30 -> <delete>@-; <@L30 -> <delete>@-; M@L30 -> <delete>@-; ;@L30 -> <delete>@-; i@L30 -> <delete>@-; ++@L30 -> <delete>@-; )@L30 -> <delete>@-; cin@L31 -> <delete>@-; >>@L31 -> <delete>@-; Q@L31 -> <delete>@-; [@L31 -> <delete>@-; i@L31 -> <delete>@-; ]@L31 -> <delete>@-; ;@L31 -> <delete>@-; sort@L32 -> <delete>@-; (@L32 -> <delete>@-; Q@L32 -> <delete>@-; ,@L32 -> <delete>@-; Q@L32 -> <delete>@-; +@L32 -> <delete>@-; M@L32 -> <delete>@-; )@L32 -> <delete>@-; ;@L32 -> <delete>@-; int@L34 -> <delete>@-; left@L34 -> <delete>@-; =@L34 -> <delete>@-; 0@L34 -> <delete>@-; ,@L34 -> <delete>@-; right@L34 -> <delete>@-; ,@L34 -> <delete>@-; m@L34 -> <delete>@-; ,@L34 -> <delete>@-; count@L34 -> <delete>@-; =@L34 -> <delete>@-; 0@L34 -> <delete>@-; ;@L34 -> <delete>@-; for@L36 -> <delete>@-; (@L36 -> <delete>@-; int@L36 -> <delete>@-; i@L36 -> <delete>@-; =@L36 -> <delete>@-; 0@L36 -> <delete>@-; ;@L36 -> <delete>@-; i@L36 -> <delete>@-; <@L36 -> <delete>@-; M@L36 -> <delete>@-; ;@L36 -> <delete>@-; i@L36 -> <delete>@-; ++@L36 -> <delete>@-; )@L36 -> <delete>@-; {@L36 -> <delete>@-; right@L37 -> <delete>@-; =@L37 -> <delete>@-; N@L37 -> <delete>@-; -@L37 -> <delete>@-; 1@L37 -> <delete>@-; ;@L37 -> <delete>@-; m@L38 -> <delete>@-; =@L38 -> <delete>@-; (@L38 -> <delete>@-; left@L38 -> <delete>@-; +@L38 -> <delete>@-; right@L38 -> <delete>@-; )@L38 -> <delete>@-; /@L38 -> <delete>@-; 2@L38 -> <delete>@-; ;@L38 -> <delete>@-; while@L40 -> <delete>@-; (@L40 -> <delete>@-; left@L40 -> <delete>@-; <=@L40 -> <delete>@-; right@L40 -> <delete>@-; )@L40 -> <delete>@-; {@L40 -> <delete>@-; if@L41 -> <delete>@-; (@L41 -> <delete>@-; S@L41 -> <delete>@-; [@L41 -> <delete>@-; m@L41 -> <delete>@-; ]@L41 -> <delete>@-; ==@L41 -> <delete>@-; Q@L41 -> <delete>@-; [@L41 -> <delete>@-; i@L41 -> <delete>@-; ]@L41 -> <delete>@-; )@L41 -> <delete>@-; {@L41 -> <delete>@-; count@L42 -> <delete>@-; ++@L42 -> <delete>@-; ;@L42 -> <delete>@-; left@L43 -> <delete>@-; =@L43 -> <delete>@-; m@L43 -> <delete>@-; +@L43 -> <delete>@-; 1@L43 -> <delete>@-; ;@L43 -> <delete>@-; break@L44 -> <delete>@-; else@L45 -> int@L54; if@L45 -> q@L54; (@L45 -> ;@L54; S@L45 -> <delete>@-; [@L45 -> <delete>@-; m@L45 -> <delete>@-; ]@L45 -> <delete>@-; >@L45 -> <delete>@-; Q@L45 -> <delete>@-; [@L45 -> <delete>@-; i@L45 -> <delete>@-; ]@L45 -> <delete>@-; )@L45 -> <delete>@-; {@L45 -> <delete>@-; right@L46 -> <delete>@-; =@L46 -> <delete>@-; m@L46 -> <delete>@-; -@L46 -> <delete>@-; 1@L46 -> <delete>@-; ;@L46 -> <delete>@-; }@L47 -> <delete>@-; else@L47 -> <delete>@-; {@L47 -> <delete>@-; left@L48 -> <delete>@-; =@L48 -> <delete>@-; m@L48 -> <delete>@-; +@L48 -> <delete>@-; 1@L48 -> <delete>@-; ;@L48 -> <delete>@-; }@L49 -> <delete>@-; m@L50 -> <delete>@-; =@L50 -> <delete>@-; (@L50 -> <delete>@-; left@L50 -> <delete>@-; +@L50 -> <delete>@-; right@L50 -> <delete>@-; )@L50 -> <delete>@-; /@L50 -> <delete>@-; 2@L50 -> <delete>@-; ;@L50 -> <delete>@-; }@L51 -> <delete>@-; }@L52 -> <delete>@-; cout@L53 -> <delete>@-; <<@L53 -> <delete>@-; count@L53 -> <delete>@-; <<@L53 -> <delete>@-; endl@L53 -> <delete>@-; ;@L53 -> <delete>@-; }@L54 -> <delete>@-",integer_overflow,,
+p02540,"#define ll int
+#define endl '\\n'
+#define mod 1000000007
+#define pb push_back
+#define ff first
+#define ss second
+#define con continue
+#define ub upper_bound
+#define lb lower_bound
+#define sum(a) (accumulate((a).begin(), (a).end(), 0ll))
+#define mine(a) (*min_element((a).begin(), (a).end()))
+#define maxe(a) (*max_element((a).begin(), (a).end()))
+#define mini(a) (min_element((a).begin(), (a).end()) - (a).begin())
+#define maxi(a) (max_element((a).begin(), (a).end()) - (a).begin())
+#define lowb(a, x) (lower_bound((a).begin(), (a).end(), (x)) - (a).begin())
+#define uppb(a, x) (upper_bound((a).begin(), (a).end(), (x)) - (a).begin())
+
+const int dx[] = {-1, 0, 1, 0};
+const int dy[] = {0, -1, 0, 1};
+
+const int dx8[] = {-1, 0, 1, 0, 1, 1, -1, -1};
+const int dy8[] = {0, -1, 0, 1, 1, -1, 1, -1};
+
+vector<ll> arr, rank1;
+unordered_map<ll, ll> m;
+
+ll p(ll x) {
+
+  if (x == arr[x])
+    return x;
+  return arr[x] = p(arr[x]);
+}
+void join(ll x, ll y) {
+
+  x = p(x), y = p(y);
+  if (rank1[x] < rank1[y])
+    arr[x] = y;
+  else if (rank1[x] > rank1[y])
+    arr[y] = x;
+  else {
+    rank1[y]++;
+    arr[x] = y;
+  }
+}
+
+void solve() {
+  ll n;
+  cin >> n;
+  vector<pair<ll, pair<ll, ll>>> ans, ans2;
+
+  arr.clear();
+  rank1.clear();
+  for (ll i = 0; i < n; i++) {
+    rank1.pb(0);
+    arr.pb(i);
+  }
+
+  for (ll i = 0; i < n; i++) {
+    ll x, y;
+    cin >> x >> y;
+    ans.pb({x * -1, {i, y}});
+    ans2.pb({y * -1, {i, x}});
+  }
+  sort(ans.begin(), ans.end());
+  stack<ll> s;
+  for (ll i = n - 1; i >= 0; i--) {
+    while (!s.empty() && ans[i].ss.ss > ans[s.top()].ss.ss) {
+      join(ans[i].ss.ff, ans[s.top()].ss.ff);
+      s.pop();
+    }
+    s.push(i);
+  }
+","#define ll long long
+#define endl '\\n'
+#define mod 1000000007
+#define pb push_back
+#define ff first
+#define ss second
+#define con continue
+#define ub upper_bound
+#define lb lower_bound
+#define sum(a) (accumulate((a).begin(), (a).end(), 0ll))
+#define mine(a) (*min_element((a).begin(), (a).end()))
+#define maxe(a) (*max_element((a).begin(), (a).end()))
+#define mini(a) (min_element((a).begin(), (a).end()) - (a).begin())
+#define maxi(a) (max_element((a).begin(), (a).end()) - (a).begin())
+#define lowb(a, x) (lower_bound((a).begin(), (a).end(), (x)) - (a).begin())
+#define uppb(a, x) (upper_bound((a).begin(), (a).end(), (x)) - (a).begin())
+
+const int dx[] = {-1, 0, 1, 0};
+const int dy[] = {0, -1, 0, 1};
+
+const int dx8[] = {-1, 0, 1, 0, 1, 1, -1, -1};
+const int dy8[] = {0, -1, 0, 1, 1, -1, 1, -1};
+
+vector<ll> arr, rank1;
+unordered_map<ll, ll> m;
+
+ll p(ll x) {
+
+  if (x == arr[x])
+    return x;
+  return arr[x] = p(arr[x]);
+}
+ll join(ll x, ll y) {
+
+  x = p(x), y = p(y);
+  if (rank1[x] < rank1[y])
+    arr[x] = y;
+  else if (rank1[x] > rank1[y])
+    arr[y] = x;
+  else {
+    rank1[y]++;
+    arr[x] = y;
+  }
+}
+
+void solve() {
+  ll n;
+  cin >> n;
+  vector<pair<ll, pair<ll, ll>>> ans;
+
+  arr.clear();
+  rank1.clear();
+  for (ll i = 0; i < n; i++) {
+    rank1.pb(0);
+    arr.pb(i);
+  }
+
+  for (ll i = 0; i < n; i++) {
+    ll x, y;
+    cin >> x >> y;
+    ans.pb({x * -1, {i, y}});
+  }
+  sort(ans.begin(), ans.end());
+  stack<ll> s;
+  for (ll i = n - 1; i >= 0; i--) {
+    while (!s.empty() && ans[i].ss.ss > ans[s.top()].ss.ss) {
+      join(ans[i].ss.ff, ans[s.top()].ss.ff);
+      s.pop();
+    }
+    s.push(i);
+  }
+  m.clear();
+  for (ll i = 0; i < arr.size(); i++) {
+
+    m[p(i)]++;
+  }
+  for (ll i = 0; i < n; i++) {
+    cout << m[p(i)] << endl;
+  }
+}
+
+int main() {
+  ios_base::sync_with_stdio(false);
+  cin.tie(NULL);
+  solve();
+}","int@L3 -> long@L3; <insert>@- -> long@L3; void@L35 -> ll@L35; ,@L51 -> <delete>@-; ans2@L51 -> <delete>@-; }@L63 -> <delete>@-; }@L63 -> <delete>@-; )@L63 -> <delete>@-; ;@L63 -> <delete>@-; ans2@L64 -> <delete>@-; .@L64 -> <delete>@-; pb@L64 -> <delete>@-; (@L64 -> <delete>@-; {@L64 -> <delete>@-; y@L64 -> <delete>@-; *@L64 -> <delete>@-; -@L64 -> <delete>@-; 1@L64 -> <delete>@-; ,@L64 -> <delete>@-; {@L64 -> <delete>@-; i@L64 -> <delete>@-; ,@L64 -> <delete>@-; x@L64 -> <delete>@-; <insert>@- -> m@L74; <insert>@- -> .@L74; <insert>@- -> clear@L74; <insert>@- -> (@L74; <insert>@- -> )@L74; <insert>@- -> ;@L74; <insert>@- -> for@L75; <insert>@- -> (@L75; <insert>@- -> ll@L75; <insert>@- -> i@L75; <insert>@- -> =@L75; <insert>@- -> 0@L75; <insert>@- -> ;@L75; <insert>@- -> i@L75; <insert>@- -> <@L75; <insert>@- -> arr@L75; <insert>@- -> .@L75; <insert>@- -> size@L75; <insert>@- -> (@L75; <insert>@- -> )@L75; <insert>@- -> ;@L75; <insert>@- -> i@L75; <insert>@- -> ++@L75; <insert>@- -> )@L75; <insert>@- -> {@L75; <insert>@- -> m@L77; <insert>@- -> [@L77; <insert>@- -> p@L77; <insert>@- -> (@L77; <insert>@- -> i@L77; <insert>@- -> )@L77; <insert>@- -> ]@L77; <insert>@- -> ++@L77; <insert>@- -> ;@L77; <insert>@- -> }@L78; <insert>@- -> for@L79; <insert>@- -> (@L79; <insert>@- -> ll@L79; <insert>@- -> i@L79; <insert>@- -> =@L79; <insert>@- -> 0@L79; <insert>@- -> ;@L79; <insert>@- -> i@L79; <insert>@- -> <@L79; <insert>@- -> n@L79; <insert>@- -> ;@L79; <insert>@- -> i@L79; <insert>@- -> ++@L79; <insert>@- -> )@L79; <insert>@- -> {@L79; <insert>@- -> cout@L80; <insert>@- -> <<@L80; <insert>@- -> m@L80; <insert>@- -> [@L80; <insert>@- -> p@L80; <insert>@- -> (@L80; <insert>@- -> i@L80; <insert>@- -> )@L80; <insert>@- -> ]@L80; <insert>@- -> <<@L80; <insert>@- -> endl@L80; <insert>@- -> ;@L80; <insert>@- -> }@L81; <insert>@- -> }@L82; <insert>@- -> int@L84; <insert>@- -> main@L84; <insert>@- -> (@L84; <insert>@- -> )@L84; <insert>@- -> {@L84; <insert>@- -> ios_base@L85; <insert>@- -> ::@L85; <insert>@- -> sync_with_stdio@L85; <insert>@- -> (@L85; <insert>@- -> false@L85; <insert>@- -> )@L85; <insert>@- -> ;@L85; <insert>@- -> cin@L86; <insert>@- -> .@L86; <insert>@- -> tie@L86; <insert>@- -> (@L86; <insert>@- -> NULL@L86; <insert>@- -> )@L86; <insert>@- -> ;@L86; <insert>@- -> solve@L87; <insert>@- -> (@L87; <insert>@- -> )@L87; <insert>@- -> ;@L87; <insert>@- -> }@L88",integer_overflow,,
+p02410,"  static int a[100][100] = {0}, b[110] = {0}, c[110] = {0};","  long long a[100][100] = {0}, b[110] = {0}, c[110] = {0};",static@L4 -> long@L4; int@L4 -> long@L4,integer_overflow,,
+p02536,"const int mmax = 2e6;
+using namespace std;
+long long n, m, ans;","const int mmax = 1e5;
+using namespace std;
+int n, m, ans;",2e6@L2 -> 1e5@L2; long@L4 -> int@L4; long@L4 -> <delete>@-,integer_overflow,,
+p02413,  long long x[101][101];,  int x[100][100];,long@L5 -> int@L5; long@L5 -> <delete>@-; 101@L5 -> 100@L5; 101@L5 -> 100@L5,integer_overflow,,
+p02268,"  long long n, a[100000], b, c[50000], i, k = 0, j;","  int n, a[10000], b, c[10000], i, k = 0, j;",long@L4 -> int@L4; long@L4 -> <delete>@-; 100000@L4 -> 10000@L4; 50000@L4 -> 10000@L4,integer_overflow,,
+p02558,unionfind g[200001];,unionfind g[100001];,200001@L24 -> 100001@L24,array_indexing,,
+p02419,"  string w, t[300];","  string w, t[150];",300@L6 -> 150@L6,array_indexing,,
+p02381,"  int A[1000];
+  while (1) {
+
+    cin >> b;
+    if (b == 0) {
+      break;
+    }
+    for (int i = 0; i < b; i++) {
+      cin >> A[i];
+      c += A[i];
+    }
+    c = c / b;
+    for (int i = 0; i < b; i++) {
+      g += pow((A[i] - c), 2) / b;
+    }
+    g = sqrt(g);
+    // cout<<printf(""%.10lf\\n"", sqrt(e))<<endl;
+    // e=sqrt(e);
+    //  cout << f << endl;
+    std::cout << setprecision(16) << g << endl;
+    c = 0;
+    g = 0;
+    A[1000] = 0;","  int A[500];
+  while (1) {
+
+    cin >> b;
+    if (b == 0) {
+      break;
+    }
+    for (int i = 0; i < b; i++) {
+      cin >> A[i];
+      c += A[i];
+    }
+    c = c / b;
+    for (int i = 0; i < b; i++) {
+      g += pow((A[i] - c), 2) / b;
+    }
+    g = sqrt(g);
+    // cout<<printf(""%.10lf\\n"", sqrt(e))<<endl;
+    // e=sqrt(e);
+    //  cout << f << endl;
+    std::cout << setprecision(16) << g << endl;
+    c = 0;
+    g = 0;
+    A[500] = 0;",1000@L10 -> 500@L10; 1000@L32 -> 500@L32,array_indexing,,
+p00001,"#include <math.h>
+#include <stdio.h>
+#include <string.h>
+
+using namespace std;
+
+int main() {
+  int T, i, j, a[11];
+
+  for (i = 1; i < 11; i++) {
+    scanf(""%d"", &a[i]);
+  }
+  for (i = 1; i < 11; i++) {
+    for (j = 1; j < 11; j++) {
+      if (a[i] > a[j]) {
+        T = a[i];
+        a[i] = a[j];
+        a[j] = T;
+      }
+    }
+  }
+  for (i = 1; i < 4; i++) {
+    printf(""%d\\n"", a[i]);
+  }","using namespace std;
+void swap(int &x, int &y) {
+  int t;
+  if (x > y) {
+    t = y;
+    y = x;
+    x = t;
+  }
+}
+int main() {
+  int a[10], i, j;
+  cin >> a[0] >> a[1] >> a[2] >> a[3] >> a[4] >> a[5] >> a[6] >> a[7] >> a[8] >>
+      a[9];
+  for (i = 0; i < 10; i++) {
+    if (a[i] < 0 || a[i] > 10000)
+      return 0;
+  }
+  for (j = 9; j > 6; j--) {
+    for (i = 0; i < j; i++)
+      swap(a[i], a[i + 1]);
+  }
+  cout << a[9] << endl << a[8] << endl << a[7];
+  return 1;
+}","#@L2 -> <delete>@-; include@L2 -> <delete>@-; <@L2 -> <delete>@-; math@L2 -> <delete>@-; .@L2 -> <delete>@-; h@L2 -> <delete>@-; >@L2 -> <delete>@-; #@L3 -> <delete>@-; include@L3 -> <delete>@-; <@L3 -> <delete>@-; stdio@L3 -> <delete>@-; .@L3 -> <delete>@-; h@L3 -> <delete>@-; >@L3 -> <delete>@-; #@L4 -> <delete>@-; include@L4 -> <delete>@-; <@L4 -> <delete>@-; string@L4 -> <delete>@-; .@L4 -> <delete>@-; h@L4 -> <delete>@-; >@L4 -> <delete>@-; <insert>@- -> void@L3; <insert>@- -> swap@L3; <insert>@- -> (@L3; <insert>@- -> int@L3; <insert>@- -> &@L3; <insert>@- -> x@L3; <insert>@- -> ,@L3; <insert>@- -> int@L3; <insert>@- -> &@L3; <insert>@- -> y@L3; <insert>@- -> )@L3; <insert>@- -> {@L3; <insert>@- -> int@L4; <insert>@- -> t@L4; <insert>@- -> ;@L4; <insert>@- -> if@L5; <insert>@- -> (@L5; <insert>@- -> x@L5; <insert>@- -> >@L5; <insert>@- -> y@L5; <insert>@- -> )@L5; <insert>@- -> {@L5; <insert>@- -> t@L6; <insert>@- -> =@L6; <insert>@- -> y@L6; <insert>@- -> ;@L6; <insert>@- -> y@L7; <insert>@- -> =@L7; <insert>@- -> x@L7; <insert>@- -> ;@L7; <insert>@- -> x@L8; <insert>@- -> =@L8; <insert>@- -> t@L8; <insert>@- -> ;@L8; <insert>@- -> }@L9; <insert>@- -> }@L10; T@L9 -> a@L12; ,@L9 -> [@L12; i@L9 -> 10@L12; ,@L9 -> ]@L12; j@L9 -> ,@L12; ,@L9 -> i@L12; a@L9 -> ,@L12; [@L9 -> j@L12; 11@L9 -> ;@L12; <insert>@- -> cin@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 0@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 1@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 2@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 3@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 4@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 5@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 6@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 7@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> 8@L13; <insert>@- -> ]@L13; <insert>@- -> >>@L13; <insert>@- -> a@L14; <insert>@- -> [@L14; <insert>@- -> 9@L14; <insert>@- -> 0@L15; <insert>@- -> ;@L15; <insert>@- -> i@L15; <insert>@- -> <@L15; <insert>@- -> 10@L15; <insert>@- -> ;@L15; <insert>@- -> i@L15; <insert>@- -> ++@L15; <insert>@- -> )@L15; <insert>@- -> {@L15; <insert>@- -> if@L16; <insert>@- -> (@L16; <insert>@- -> a@L16; <insert>@- -> [@L16; <insert>@- -> i@L16; <insert>@- -> ]@L16; <insert>@- -> <@L16; <insert>@- -> 0@L16; <insert>@- -> ||@L16; <insert>@- -> a@L16; <insert>@- -> [@L16; <insert>@- -> i@L16; <insert>@- -> ]@L16; <insert>@- -> >@L16; <insert>@- -> 10000@L16; <insert>@- -> )@L16; <insert>@- -> return@L17; <insert>@- -> 0@L17; <insert>@- -> ;@L17; <insert>@- -> }@L18; <insert>@- -> for@L19; <insert>@- -> (@L19; <insert>@- -> j@L19; <insert>@- -> =@L19; <insert>@- -> 9@L19; <insert>@- -> ;@L19; <insert>@- -> j@L19; <insert>@- -> >@L19; <insert>@- -> 6@L19; <insert>@- -> ;@L19; <insert>@- -> j@L19; <insert>@- -> --@L19; <insert>@- -> )@L19; <insert>@- -> {@L19; <insert>@- -> for@L20; <insert>@- -> (@L20; <insert>@- -> i@L20; <insert>@- -> =@L20; <insert>@- -> 0@L20; <insert>@- -> ;@L20; <insert>@- -> i@L20; <insert>@- -> <@L20; <insert>@- -> j@L20; <insert>@- -> ;@L20; <insert>@- -> i@L20; <insert>@- -> ++@L20; <insert>@- -> )@L20; <insert>@- -> swap@L21; <insert>@- -> (@L21; <insert>@- -> a@L21; <insert>@- -> [@L21; <insert>@- -> i@L21; <insert>@- -> ]@L21; <insert>@- -> ,@L21; <insert>@- -> a@L21; <insert>@- -> [@L21; <insert>@- -> i@L21; <insert>@- -> +@L21; ;@L11 -> ]@L21; i@L11 -> )@L21; <@L11 -> ;@L21; 11@L11 -> }@L22; ;@L11 -> cout@L23; i@L11 -> <<@L23; ++@L11 -> a@L23; )@L11 -> [@L23; {@L11 -> 9@L23; scanf@L12 -> ]@L23; (@L12 -> <<@L23; ""%d""@L12 -> endl@L23; ,@L12 -> <<@L23; &@L12 -> a@L23; a@L12 -> [@L23; [@L12 -> 8@L23; i@L12 -> ]@L23; ]@L12 -> <<@L23; )@L12 -> endl@L23; ;@L12 -> <<@L23; }@L13 -> a@L23; for@L14 -> [@L23; (@L14 -> 7@L23; i@L14 -> ]@L23; =@L14 -> ;@L23; <insert>@- -> return@L24; i@L14 -> }@L25; <@L14 -> <delete>@-; 11@L14 -> <delete>@-; ;@L14 -> <delete>@-; i@L14 -> <delete>@-; ++@L14 -> <delete>@-; )@L14 -> <delete>@-; {@L14 -> <delete>@-; for@L15 -> <delete>@-; (@L15 -> <delete>@-; j@L15 -> <delete>@-; =@L15 -> <delete>@-; 1@L15 -> <delete>@-; ;@L15 -> <delete>@-; j@L15 -> <delete>@-; <@L15 -> <delete>@-; 11@L15 -> <delete>@-; ;@L15 -> <delete>@-; j@L15 -> <delete>@-; ++@L15 -> <delete>@-; )@L15 -> <delete>@-; {@L15 -> <delete>@-; if@L16 -> <delete>@-; (@L16 -> <delete>@-; a@L16 -> <delete>@-; [@L16 -> <delete>@-; i@L16 -> <delete>@-; ]@L16 -> <delete>@-; >@L16 -> <delete>@-; a@L16 -> <delete>@-; [@L16 -> <delete>@-; j@L16 -> <delete>@-; ]@L16 -> <delete>@-; )@L16 -> <delete>@-; {@L16 -> <delete>@-; T@L17 -> <delete>@-; =@L17 -> <delete>@-; a@L17 -> <delete>@-; [@L17 -> <delete>@-; i@L17 -> <delete>@-; ]@L17 -> <delete>@-; ;@L17 -> <delete>@-; a@L18 -> <delete>@-; [@L18 -> <delete>@-; i@L18 -> <delete>@-; ]@L18 -> <delete>@-; =@L18 -> <delete>@-; a@L18 -> <delete>@-; [@L18 -> <delete>@-; j@L18 -> <delete>@-; ]@L18 -> <delete>@-; ;@L18 -> <delete>@-; a@L19 -> <delete>@-; [@L19 -> <delete>@-; j@L19 -> <delete>@-; ]@L19 -> <delete>@-; =@L19 -> <delete>@-; T@L19 -> <delete>@-; ;@L19 -> <delete>@-; }@L20 -> <delete>@-; }@L21 -> <delete>@-; }@L22 -> <delete>@-; for@L23 -> <delete>@-; (@L23 -> <delete>@-; i@L23 -> <delete>@-; =@L23 -> <delete>@-; 1@L23 -> <delete>@-; ;@L23 -> <delete>@-; i@L23 -> <delete>@-; <@L23 -> <delete>@-; 4@L23 -> <delete>@-; ;@L23 -> <delete>@-; i@L23 -> <delete>@-; ++@L23 -> <delete>@-; )@L23 -> <delete>@-; {@L23 -> <delete>@-; printf@L24 -> <delete>@-; (@L24 -> <delete>@-; ""%d\\n""@L24 -> <delete>@-; ,@L24 -> <delete>@-; a@L24 -> <delete>@-; [@L24 -> <delete>@-; i@L24 -> <delete>@-; ]@L24 -> <delete>@-; )@L24 -> <delete>@-; ;@L24 -> <delete>@-; }@L25 -> <delete>@-",array_indexing,,
+p02388,"#include <iostream>
+
+using namespace std;
+
+int main() {
+  int x;
+  std::cin >> x;
+
+  int result = x * x * x;
+  cout << result << endl;
+
+  return 0;
+}","#include <cmath>
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main(int argc, char *argv[]) {
+  //   if(argc != 2)
+  //        return 0;
+  int arg = stoi(argv[1]);
+","<insert>@- -> #@L1; <insert>@- -> include@L1; <insert>@- -> <@L1; <insert>@- -> cmath@L1; <insert>@- -> >@L1; <insert>@- -> >@L2; <insert>@- -> #@L3; <insert>@- -> include@L3; <insert>@- -> <@L3; <insert>@- -> string@L3; <insert>@- -> int@L7; <insert>@- -> argc@L7; <insert>@- -> ,@L7; <insert>@- -> char@L7; <insert>@- -> *@L7; <insert>@- -> argv@L7; <insert>@- -> [@L7; <insert>@- -> ]@L7; x@L6 -> arg@L10; <insert>@- -> =@L10; <insert>@- -> stoi@L10; <insert>@- -> (@L10; <insert>@- -> argv@L10; <insert>@- -> [@L10; <insert>@- -> 1@L10; <insert>@- -> ]@L10; <insert>@- -> )@L10; std@L7 -> <delete>@-; ::@L7 -> <delete>@-; cin@L7 -> <delete>@-; >>@L7 -> <delete>@-; x@L7 -> <delete>@-; ;@L7 -> <delete>@-; int@L9 -> <delete>@-; result@L9 -> <delete>@-; =@L9 -> <delete>@-; x@L9 -> <delete>@-; *@L9 -> <delete>@-; x@L9 -> <delete>@-; *@L9 -> <delete>@-; x@L9 -> <delete>@-; ;@L9 -> <delete>@-; cout@L10 -> <delete>@-; <<@L10 -> <delete>@-; result@L10 -> <delete>@-; <<@L10 -> <delete>@-; endl@L10 -> <delete>@-; ;@L10 -> <delete>@-; return@L12 -> <delete>@-; 0@L12 -> <delete>@-; ;@L12 -> <delete>@-; }@L13 -> <delete>@-",array_indexing,,
+p00559,"using namespace std;
+int N, Q, S, T, L, R, X;
+long long d[200009], ret;
+void change_d(int pos, int x) {
+  if (pos < N) {
+    if (d[pos] > 0)
+      ret += 1LL * S * d[pos];
+    if (d[pos] < 0)
+      ret += 1LL * T * d[pos];
+  }
+  d[pos] += x;
+  if (pos < N) {
+    if (d[pos] > 0)
+      ret -= 1LL * S * d[pos];
+    if (d[pos] < 0)
+      ret -= 1LL * T * d[pos];
+  }
+}
+void change(int l, int r, int x) {
+  change_d(l - 1, x);
+  change_d(r - 1, -x);
+}
+int main() {
+  ios::sync_with_stdio(false);
+  cin >> N >> Q >> S >> T;","#include <vector>
+using namespace std;
+typedef long long ll;
+int N, Q, S, T, L, R, X, d[100009];
+ll ret;
+void change_d(int pos, int x) {
+  if (pos < N) {
+    if (d[pos] > 0)
+      ret += 1LL * S * d[pos];
+    if (d[pos] < 0)
+      ret += 1LL * T * d[pos];
+  }
+  d[pos] += x;
+  if (pos < N) {
+    if (d[pos] > 0)
+      ret -= 1LL * S * d[pos];
+    if (d[pos] < 0)
+      ret -= 1LL * T * d[pos];
+  }
+}
+void change(int l, int r, int x) {
+  change_d(l - 1, x);
+  change_d(r - 1, -x);
+}","<insert>@- -> #@L2; <insert>@- -> include@L2; <insert>@- -> <@L2; <insert>@- -> vector@L2; <insert>@- -> >@L2; <insert>@- -> ;@L3; <insert>@- -> typedef@L4; <insert>@- -> long@L4; <insert>@- -> long@L4; <insert>@- -> ll@L4; ;@L3 -> ,@L5; long@L4 -> <delete>@-; long@L4 -> <delete>@-; 200009@L4 -> 100009@L5; ,@L4 -> ;@L5; <insert>@- -> ll@L6; int@L24 -> <delete>@-; main@L24 -> <delete>@-; (@L24 -> <delete>@-; )@L24 -> <delete>@-; {@L24 -> <delete>@-; ios@L25 -> <delete>@-; ::@L25 -> <delete>@-; sync_with_stdio@L25 -> <delete>@-; (@L25 -> <delete>@-; false@L25 -> <delete>@-; )@L25 -> <delete>@-; ;@L25 -> <delete>@-; cin@L26 -> <delete>@-; >>@L26 -> <delete>@-; N@L26 -> <delete>@-; >>@L26 -> <delete>@-; Q@L26 -> <delete>@-; >>@L26 -> <delete>@-; S@L26 -> <delete>@-; >>@L26 -> <delete>@-; T@L26 -> <delete>@-; ;@L26 -> <delete>@-",array_indexing,,
+p00705,"    int num[101];
+    for (int i = 0; i < 101; ++i)
+      num[i] = 0;
+    for (int i = 0; i < N; ++i) {
+      int M;
+      cin >> M;
+      for (int j = 0; j < M; ++j) {
+        int a;
+        cin >> a;
+        num[a]++;
+      }
+    }
+    bool ok = false;
+    int maxV = 0;
+    int ans = 0;
+    for (int i = 0; i < 101; ++i) {","    int num[51];
+    for (int i = 0; i < 51; ++i)
+      num[i] = 0;
+    for (int i = 0; i < N; ++i) {
+      int M;
+      cin >> M;
+      for (int j = 0; j < M; ++j) {
+        int a;
+        cin >> a;
+        num[a]++;
+      }
+    }
+    bool ok = false;
+    int maxV = 0;
+    int ans = 0;
+    for (int i = 0; i < 51; ++i) {",101@L12 -> 51@L12; 101@L13 -> 51@L13; 101@L27 -> 51@L27,array_indexing,,
+p02546,  char s[1003];,  char s[103];,1003@L6 -> 103@L6,array_indexing,,
+p02417,"  char c, b[26];
+  int a[26] = {0};
+  while (cin >> c) {
+    if (c >= 'A' && c <= 'Z') {
+      c += 32;
+    }
+    a[c - 'a']++;
+  }
+  for (char ch = 'a'; ch <= 'z'; ch++) {
+    b[ch - 'a'] = ch;
+  }
+  for (int i = 0; i <= 25; i++) {
+    cout << b[i] << ' ' << "":"" << ' ' << a[i] << endl;
+  }
+  return 0;","  char c, b[25];
+  int a[25] = {0};
+  while (cin >> c) {
+    if (c >= 'A' && c <= 'Z') {
+      c += 32;
+    }
+    a[c - 'a']++;
+  }
+  for (char ch = 'a'; ch <= 'z'; ch++) {
+    b[ch - 'a'] = ch;
+  }
+  for (int i = 0; i <= 25; i++) {
+    cout << b[i] << "":"" << a[i] << endl;
+  }",26@L5 -> 25@L5; 26@L6 -> 25@L6; ' '@L17 -> <delete>@-; <<@L17 -> <delete>@-; <<@L17 -> <delete>@-; ' '@L17 -> <delete>@-; return@L19 -> <delete>@-; 0@L19 -> <delete>@-; ;@L19 -> <delete>@-,array_indexing,,
+p02407,  vector<int> numbers(n);,  vector<int> numbers(n - 1);,<insert>@- -> -@L8; <insert>@- -> 1@L8,array_indexing,,
+p02415,"#include <ctype.h>
+#include <stdio.h>
+int main(void) {
+  char ch;
+  char temp, i;
+
+  i = 0;
+  while (1) {
+    scanf(""%c"", &ch);
+
+    if (islower(ch)) {
+      printf(""%c"", toupper(ch));
+    } else if (isupper(ch)) {
+      printf(""%c"", tolower(ch));
+    } else if (ch == '\\n') {
+      break;
+    } else {
+      printf(""%c"", ch);
+    }
+  }
+","#include <stdio.h>
+int main(void) {
+  char sentence[1200];
+  char temp, i;
+  scanf(""%s"", sentence);
+
+  i = 0;
+  do {
+    char temp = sentence[i];
+
+    if ('a' <= temp && temp <= 'z') {
+      sentence[i] += 'A' - 'a';
+      printf(""%c"", sentence[i]);
+    } else if ('A' <= temp && temp <= 'Z') {
+      sentence[i] -= 'A' - 'a';
+      printf(""%c"", sentence[i]);
+    } else {
+      printf(""%c"", sentence[i]);
+    }
+    i++;","#@L1 -> <delete>@-; include@L1 -> <delete>@-; <@L1 -> <delete>@-; ctype@L1 -> <delete>@-; .@L1 -> <delete>@-; h@L1 -> <delete>@-; >@L1 -> <delete>@-; ch@L4 -> sentence@L3; <insert>@- -> [@L3; <insert>@- -> 1200@L3; <insert>@- -> ]@L3; <insert>@- -> scanf@L5; <insert>@- -> (@L5; <insert>@- -> ""%s""@L5; <insert>@- -> ,@L5; <insert>@- -> sentence@L5; <insert>@- -> )@L5; <insert>@- -> ;@L5; while@L8 -> do@L8; (@L8 -> <delete>@-; 1@L8 -> <delete>@-; )@L8 -> <delete>@-; scanf@L9 -> char@L9; (@L9 -> temp@L9; ""%c""@L9 -> =@L9; ,@L9 -> sentence@L9; &@L9 -> [@L9; ch@L9 -> i@L9; )@L9 -> ]@L9; islower@L11 -> 'a'@L11; (@L11 -> <=@L11; ch@L11 -> temp@L11; )@L11 -> &&@L11; <insert>@- -> temp@L11; <insert>@- -> <=@L11; <insert>@- -> 'z'@L11; <insert>@- -> sentence@L12; <insert>@- -> [@L12; <insert>@- -> i@L12; <insert>@- -> ]@L12; <insert>@- -> +=@L12; <insert>@- -> 'A'@L12; <insert>@- -> -@L12; <insert>@- -> 'a'@L12; <insert>@- -> ;@L12; toupper@L12 -> sentence@L13; (@L12 -> [@L13; ch@L12 -> i@L13; )@L12 -> ]@L13; isupper@L13 -> 'A'@L14; (@L13 -> <=@L14; ch@L13 -> temp@L14; )@L13 -> &&@L14; <insert>@- -> temp@L14; <insert>@- -> <=@L14; <insert>@- -> 'Z'@L14; <insert>@- -> sentence@L15; <insert>@- -> [@L15; <insert>@- -> i@L15; <insert>@- -> ]@L15; <insert>@- -> -=@L15; <insert>@- -> 'A'@L15; <insert>@- -> -@L15; <insert>@- -> 'a'@L15; <insert>@- -> ;@L15; tolower@L14 -> sentence@L16; (@L14 -> [@L16; ch@L14 -> i@L16; <insert>@- -> ]@L16; )@L14 -> <delete>@-; ;@L14 -> <delete>@-; }@L15 -> <delete>@-; else@L15 -> <delete>@-; if@L15 -> <delete>@-; (@L15 -> <delete>@-; ch@L15 -> <delete>@-; ==@L15 -> <delete>@-; '\\n'@L15 -> <delete>@-; )@L15 -> <delete>@-; {@L15 -> <delete>@-; break@L16 -> <delete>@-; ch@L18 -> sentence@L18; <insert>@- -> [@L18; <insert>@- -> i@L18; <insert>@- -> ]@L18; }@L20 -> i@L20; <insert>@- -> ++@L20; <insert>@- -> ;@L20",array_indexing,,
+p02235,"#define lth 1010
+
+using namespace std;
+
+int main() {
+  int n, L[1010][1010], Lmax = 0, *save;
+  string *Xi, *Yi;
+  cin >> n;
+  save = new int[n];
+
+  Xi = new string[lth];
+  Yi = new string[lth];
+
+  for (int k = 0; k < n; k++) {
+    Lmax = 0;
+    string X, Y;","#define lth 1000
+
+using namespace std;
+
+int main() {
+  int n, L[100][100], Lmax = 0, *save;
+  string *Xi, *Yi;
+  cin >> n;
+  save = new int[n];
+  if (n <= 20) {
+    Xi = new string[lth];
+    Yi = new string[lth];
+  } else {","1010@L11 -> 1000@L11; 1010@L16 -> 100@L16; 1010@L16 -> 100@L16; <insert>@- -> if@L20; <insert>@- -> (@L20; <insert>@- -> n@L20; <insert>@- -> <=@L20; <insert>@- -> 20@L20; <insert>@- -> )@L20; <insert>@- -> {@L20; for@L24 -> }@L23; (@L24 -> else@L23; int@L24 -> <delete>@-; k@L24 -> <delete>@-; =@L24 -> <delete>@-; 0@L24 -> <delete>@-; ;@L24 -> <delete>@-; k@L24 -> <delete>@-; <@L24 -> <delete>@-; n@L24 -> <delete>@-; ;@L24 -> <delete>@-; k@L24 -> <delete>@-; ++@L24 -> <delete>@-; )@L24 -> <delete>@-; Lmax@L25 -> <delete>@-; =@L25 -> <delete>@-; 0@L25 -> <delete>@-; ;@L25 -> <delete>@-; string@L26 -> <delete>@-; X@L26 -> <delete>@-; ,@L26 -> <delete>@-; Y@L26 -> <delete>@-; ;@L26 -> <delete>@-",array_indexing,,
+p02235,"    int dp[y.length() + 1][x.length() + 1];
+    memset(dp, 0, sizeof(dp));
+    for (int i = 0; i < y.length(); i++) {
+      for (int j = 0; j < x.length(); j++) {
+        if (y[i] == x[j]) {
+          dp[i + 1][j + 1] = dp[i][j] + 1;
+        } else {
+          dp[i + 1][j + 1] = max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+    }
+    std::cout << dp[y.length()][x.length()] << std::endl;
+  }
+  return 0;
+}","    string dp[y.length() + 1][x.length() + 1];
+
+    for (int i = 0; i < y.length(); i++) {
+      for (int j = 0; j < x.length(); j++) {
+        if (y[i] == x[j]) {
+          dp[i + 1][j + 1] = dp[i][j] + y[i];
+        } else {
+          dp[i + 1][j + 1] = max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+    }
+    int ans = 0;","int@L11 -> string@L11; ;@L11 -> <delete>@-; memset@L12 -> <delete>@-; (@L12 -> <delete>@-; dp@L12 -> <delete>@-; ,@L12 -> <delete>@-; 0@L12 -> <delete>@-; ,@L12 -> <delete>@-; sizeof@L12 -> <delete>@-; (@L12 -> <delete>@-; dp@L12 -> <delete>@-; )@L12 -> <delete>@-; )@L12 -> <delete>@-; 1@L16 -> y@L16; <insert>@- -> [@L16; <insert>@- -> i@L16; <insert>@- -> ]@L16; std@L22 -> int@L22; ::@L22 -> ans@L22; cout@L22 -> =@L22; <<@L22 -> <delete>@-; dp@L22 -> <delete>@-; [@L22 -> <delete>@-; y@L22 -> <delete>@-; .@L22 -> <delete>@-; length@L22 -> <delete>@-; (@L22 -> <delete>@-; )@L22 -> <delete>@-; ]@L22 -> <delete>@-; [@L22 -> <delete>@-; x@L22 -> <delete>@-; .@L22 -> <delete>@-; length@L22 -> <delete>@-; (@L22 -> <delete>@-; )@L22 -> <delete>@-; ]@L22 -> <delete>@-; <<@L22 -> <delete>@-; std@L22 -> <delete>@-; ::@L22 -> <delete>@-; endl@L22 -> <delete>@-; ;@L22 -> <delete>@-; }@L23 -> <delete>@-; return@L24 -> <delete>@-; }@L25 -> <delete>@-",missing_reset,,
+p02548,"using namespace std;
+int MOD = 1e9 + 7;
+
+int main() {
+  int n, cnt = 0, ans = 0;
+  cin >> n;
+  for (int i = 1; i < n; i++) {
+    if (n % i == 0)","#define fo(i, n) for (int i = 0; i < n; i++)
+using namespace std;
+int MOD = 1e9 + 7;
+
+int main() {
+  int n, cnt = 0, ans = 0;
+  cin >> n;","<insert>@- -> #@L3; <insert>@- -> define@L3; <insert>@- -> fo@L3; <insert>@- -> (@L3; <insert>@- -> i@L3; <insert>@- -> ,@L3; <insert>@- -> n@L3; <insert>@- -> )@L3; <insert>@- -> for@L3; <insert>@- -> (@L3; <insert>@- -> int@L3; <insert>@- -> i@L3; <insert>@- -> =@L3; <insert>@- -> 0@L3; <insert>@- -> ;@L3; <insert>@- -> i@L3; <insert>@- -> <@L3; <insert>@- -> n@L3; <insert>@- -> ;@L3; <insert>@- -> i@L3; <insert>@- -> ++@L3; <insert>@- -> )@L3; for@L9 -> <delete>@-; (@L9 -> <delete>@-; int@L9 -> <delete>@-; i@L9 -> <delete>@-; =@L9 -> <delete>@-; 1@L9 -> <delete>@-; ;@L9 -> <delete>@-; i@L9 -> <delete>@-; <@L9 -> <delete>@-; n@L9 -> <delete>@-; ;@L9 -> <delete>@-; i@L9 -> <delete>@-; ++@L9 -> <delete>@-; )@L9 -> <delete>@-; {@L9 -> <delete>@-; if@L10 -> <delete>@-; (@L10 -> <delete>@-; n@L10 -> <delete>@-; %@L10 -> <delete>@-; i@L10 -> <delete>@-; ==@L10 -> <delete>@-; 0@L10 -> <delete>@-; )@L10 -> <delete>@-",missing_reset,,
+p02419,"  fgets(s, 13, stdin);
+
+  while (end == 0) {
+    fgets(p, 1010, stdin);
+    for (i = 0; p[i]; i++) {
+      if ('a' <= p[i] && p[i] <= 'z' || 'A' <= p[i] && p[i] <= 'Z') {
+        if (p[i] == r[0]) {
+          end = 1;
+          for (j = 0; r[j]; j++) {
+            if (p[i + j] != r[j]) {
+              end = 0;
+              break;
+            }
+          }
+          if (end)
+            break;
+        }
+        if (tolower(p[i]) == tolower(s[0])) {
+          ok = 1;
+          j = i;
+          for (; s[i - j] != '\\n'; i++) {
+            if (tolower(p[i]) != tolower(s[i - j])) {
+              ok = 0;
+              i--;
+              break;
+            }
+          }
+          if ('a' <= p[i] && p[i] <= 'z' || 'A' <= p[i] && p[i] <= 'Z')
+            ok = 0;
+
+          if (ok) {
+            cnt++;
+            i--;
+          }
+        }
+      }
+      for (;; i++) {
+        if ('a' <= p[i] && p[i] <= 'z' || 'A' <= p[i] && p[i] <= 'Z')
+          ;
+        else
+          break;
+      }
+    }
+  }","  FILE *fp;
+  fp = fopen(""in3.txt"", ""r"");
+  fgets(s, 13, stdin);
+
+  while (end == 0) {
+    fgets(p, 1010, stdin);
+    for (i = 0; p[i]; i++) {
+      if ('a' <= p[i] && p[i] <= 'z' || 'A' <= p[i] && p[i] <= 'Z') {
+        if (p[i] == r[0]) {
+          end = 1;
+          for (j = 0; r[j]; j++) {
+            if (p[i + j] != r[j]) {
+              end = 0;
+              break;
+            }
+          }
+          if (end)
+            break;
+        }
+        if (tolower(p[i]) == tolower(s[0])) {
+          ok = 1;
+          j = i;
+          for (; s[i - j] != '\\n'; i++) {
+            if (tolower(p[i]) != tolower(s[i - j])) {
+              ok = 0;
+              i--;
+              break;
+            }
+          }
+          if (ok) {
+            cnt++;
+            i--;
+          }
+        }
+      }
+      for (;; i++) {
+        if ('a' <= p[i] && p[i] <= 'z' || 'A' <= p[i] && p[i] <= 'Z')
+          ;
+        else
+          break;
+      }
+    }
+  }
+  fclose(fp);","<insert>@- -> FILE@L20; <insert>@- -> *@L20; <insert>@- -> fp@L20; <insert>@- -> ;@L20; <insert>@- -> fp@L21; <insert>@- -> =@L21; <insert>@- -> fopen@L21; <insert>@- -> (@L21; <insert>@- -> ""in3.txt""@L21; <insert>@- -> ,@L21; <insert>@- -> ""r""@L21; <insert>@- -> )@L21; <insert>@- -> ;@L21; <insert>@- -> ok@L49; <insert>@- -> )@L49; <insert>@- -> {@L49; <insert>@- -> cnt@L50; <insert>@- -> ++@L50; <insert>@- -> ;@L50; <insert>@- -> i@L51; <insert>@- -> --@L51; <insert>@- -> ;@L51; <insert>@- -> }@L52; <insert>@- -> }@L53; <insert>@- -> }@L54; <insert>@- -> for@L55; <insert>@- -> (@L55; <insert>@- -> ;@L55; <insert>@- -> ;@L55; <insert>@- -> i@L55; <insert>@- -> ++@L55; <insert>@- -> )@L55; <insert>@- -> {@L55; <insert>@- -> if@L56; <insert>@- -> (@L56; ok@L48 -> <delete>@-; =@L48 -> <delete>@-; 0@L48 -> <delete>@-; ;@L48 -> <delete>@-; if@L50 -> <delete>@-; (@L50 -> <delete>@-; ok@L50 -> <delete>@-; )@L50 -> <delete>@-; {@L50 -> <delete>@-; cnt@L51 -> <delete>@-; ++@L51 -> <delete>@-; ;@L51 -> <delete>@-; i@L52 -> <delete>@-; --@L52 -> <delete>@-; ;@L52 -> <delete>@-; }@L53 -> <delete>@-; }@L54 -> <delete>@-; }@L55 -> <delete>@-; for@L56 -> <delete>@-; (@L56 -> <delete>@-; ;@L56 -> <delete>@-; ;@L56 -> <delete>@-; i@L56 -> <delete>@-; ++@L56 -> <delete>@-; )@L56 -> <delete>@-; {@L56 -> <delete>@-; if@L57 -> <delete>@-; (@L57 -> <delete>@-; 'a'@L57 -> <delete>@-; <=@L57 -> <delete>@-; p@L57 -> <delete>@-; [@L57 -> <delete>@-; i@L57 -> <delete>@-; ]@L57 -> <delete>@-; &&@L57 -> <delete>@-; p@L57 -> <delete>@-; [@L57 -> <delete>@-; i@L57 -> <delete>@-; ]@L57 -> <delete>@-; <=@L57 -> <delete>@-; 'z'@L57 -> <delete>@-; ||@L57 -> <delete>@-; 'A'@L57 -> <delete>@-; <=@L57 -> <delete>@-; p@L57 -> <delete>@-; [@L57 -> <delete>@-; i@L57 -> <delete>@-; ]@L57 -> <delete>@-; &&@L57 -> <delete>@-; p@L57 -> <delete>@-; [@L57 -> <delete>@-; i@L57 -> <delete>@-; ]@L57 -> <delete>@-; <=@L57 -> <delete>@-; 'Z'@L57 -> <delete>@-; )@L57 -> <delete>@-; <insert>@- -> fclose@L63; <insert>@- -> (@L63; <insert>@- -> fp@L63; <insert>@- -> )@L63; <insert>@- -> ;@L63",missing_reset,,
+p02396,"  n = 0;
+  while (num[n] != 0) {","  while (num[n] != 0, n++) {
+    printf(""Case %d: %d\\n"", n, num[n]);
+  }
+  return 0;","n@L11 -> <delete>@-; =@L11 -> <delete>@-; 0@L11 -> <delete>@-; ;@L11 -> <delete>@-; <insert>@- -> ,@L11; <insert>@- -> n@L11; <insert>@- -> ++@L11; <insert>@- -> printf@L12; <insert>@- -> (@L12; <insert>@- -> ""Case %d: %d\\n""@L12; <insert>@- -> ,@L12; <insert>@- -> n@L12; <insert>@- -> ,@L12; <insert>@- -> num@L12; <insert>@- -> [@L12; <insert>@- -> n@L12; <insert>@- -> ]@L12; <insert>@- -> )@L12; <insert>@- -> ;@L12; <insert>@- -> }@L13; <insert>@- -> return@L14; <insert>@- -> 0@L14; <insert>@- -> ;@L14",missing_reset,,
+p01227,"    int end = min(k - 1, n - 1);","    rep(i, k - 1) { s -= d[i]; }
+    s = max(0, s);
+    cout << s << endl;","int@L29 -> rep@L29; end@L29 -> <delete>@-; =@L29 -> <delete>@-; min@L29 -> <delete>@-; <insert>@- -> i@L29; <insert>@- -> ,@L29; <insert>@- -> )@L29; <insert>@- -> {@L29; <insert>@- -> s@L29; <insert>@- -> -=@L29; <insert>@- -> d@L29; <insert>@- -> [@L29; <insert>@- -> i@L29; <insert>@- -> ]@L29; <insert>@- -> ;@L29; <insert>@- -> }@L29; <insert>@- -> s@L30; <insert>@- -> =@L30; <insert>@- -> max@L30; <insert>@- -> (@L30; <insert>@- -> 0@L30; n@L29 -> s@L30; -@L29 -> <delete>@-; 1@L29 -> <delete>@-; <insert>@- -> cout@L31; <insert>@- -> <<@L31; <insert>@- -> s@L31; <insert>@- -> <<@L31; <insert>@- -> endl@L31; <insert>@- -> ;@L31",missing_reset,,
+p00002,"  while ((scanf(""%d%d"", &a, &b)) != EOF) {
+    c = 0;
+    x = a + b;
+    while (x != 0) {
+      x = x / 10;
+      c++;
+    }
+    printf(""%d\\n"", c);
+  }
+}","  x = 0;
+  c = 1;
+  b = 1;
+  while (scanf(""%d%d"", &a, &b) != EOF) {
+    x = a + b;
+    while (1) {","<insert>@- -> x@L4; <insert>@- -> =@L4; <insert>@- -> 0@L4; <insert>@- -> ;@L4; <insert>@- -> c@L5; <insert>@- -> =@L5; <insert>@- -> 1@L5; <insert>@- -> ;@L5; <insert>@- -> b@L6; <insert>@- -> =@L6; <insert>@- -> 1@L6; <insert>@- -> ;@L6; (@L4 -> <delete>@-; )@L4 -> <delete>@-; c@L5 -> <delete>@-; =@L5 -> <delete>@-; 0@L5 -> <delete>@-; ;@L5 -> <delete>@-; x@L7 -> 1@L9; !=@L7 -> <delete>@-; 0@L7 -> <delete>@-; x@L8 -> <delete>@-; =@L8 -> <delete>@-; x@L8 -> <delete>@-; /@L8 -> <delete>@-; 10@L8 -> <delete>@-; ;@L8 -> <delete>@-; c@L9 -> <delete>@-; ++@L9 -> <delete>@-; ;@L9 -> <delete>@-; }@L10 -> <delete>@-; printf@L11 -> <delete>@-; (@L11 -> <delete>@-; ""%d\\n""@L11 -> <delete>@-; ,@L11 -> <delete>@-; c@L11 -> <delete>@-; )@L11 -> <delete>@-; ;@L11 -> <delete>@-; }@L12 -> <delete>@-; }@L13 -> <delete>@-",missing_reset,,
+p02417,"#include <cctype>
+#include <cstdio>
+#include <iostream>
+using namespace std;
+
+int main() {
+  int co[40] = {};
+  int i, j;
+  char al[40] = ""abcdefghijklmnopqrstuvwxyz"";
+  char ch;
+  while (scanf(""%c"", &ch) != EOF) {
+    if (isupper(ch)) {
+      ch = tolower(ch);","#include <cstdio>
+#include <iostream>
+using namespace std;
+
+int main() {
+  int co[40] = {};
+  int i, j;
+  char al[40] = ""abcdefghijklmnopqrstuvwxyz"";
+  char ch;
+  while (true) {
+    scanf(""%c"", 'ch');
+    if (ch = '.')
+      break;
+    for (i = 0; i < 26; i++) {",#@L1 -> <delete>@-; include@L1 -> <delete>@-; <@L1 -> <delete>@-; cctype@L1 -> <delete>@-; >@L1 -> <delete>@-; <insert>@- -> true@L10; <insert>@- -> )@L10; <insert>@- -> {@L10; &@L11 -> 'ch'@L11; <insert>@- -> )@L11; <insert>@- -> ;@L11; <insert>@- -> if@L12; <insert>@- -> (@L12; <insert>@- -> =@L12; <insert>@- -> '.'@L12; !=@L11 -> break@L13; EOF@L11 -> ;@L13; <insert>@- -> for@L14; <insert>@- -> (@L14; <insert>@- -> i@L14; <insert>@- -> =@L14; <insert>@- -> 0@L14; <insert>@- -> ;@L14; <insert>@- -> i@L14; <insert>@- -> <@L14; <insert>@- -> 26@L14; <insert>@- -> ;@L14; <insert>@- -> i@L14; <insert>@- -> ++@L14; if@L12 -> <delete>@-; (@L12 -> <delete>@-; isupper@L12 -> <delete>@-; (@L12 -> <delete>@-; ch@L12 -> <delete>@-; )@L12 -> <delete>@-; )@L12 -> <delete>@-; {@L12 -> <delete>@-; ch@L13 -> <delete>@-; =@L13 -> <delete>@-; tolower@L13 -> <delete>@-; (@L13 -> <delete>@-; ch@L13 -> <delete>@-; )@L13 -> <delete>@-; ;@L13 -> <delete>@-,missing_reset,,
+p02388,"
+int main() {
+  int n = 0;
+  scanf(""%d"", &n);
+  int ans = n * n * n;
+  printf(""%d\\n"", ans);
+  return 0;
+}","#include <stdlib.h>
+
+int main(int argc, char *argv[]) {
+  if (argc != 2) {","<insert>@- -> #@L2; <insert>@- -> include@L2; <insert>@- -> <@L2; <insert>@- -> stdlib@L2; <insert>@- -> .@L2; <insert>@- -> h@L2; <insert>@- -> >@L2; <insert>@- -> int@L4; <insert>@- -> argc@L4; <insert>@- -> ,@L4; <insert>@- -> char@L4; <insert>@- -> *@L4; <insert>@- -> argv@L4; <insert>@- -> [@L4; <insert>@- -> ]@L4; int@L4 -> if@L5; n@L4 -> <delete>@-; =@L4 -> <delete>@-; 0@L4 -> <delete>@-; ;@L4 -> <delete>@-; scanf@L5 -> <delete>@-; ""%d""@L5 -> argc@L5; ,@L5 -> !=@L5; &@L5 -> 2@L5; n@L5 -> <delete>@-; ;@L5 -> {@L5; int@L6 -> <delete>@-; ans@L6 -> <delete>@-; =@L6 -> <delete>@-; n@L6 -> <delete>@-; *@L6 -> <delete>@-; n@L6 -> <delete>@-; *@L6 -> <delete>@-; n@L6 -> <delete>@-; ;@L6 -> <delete>@-; printf@L7 -> <delete>@-; (@L7 -> <delete>@-; ""%d\\n""@L7 -> <delete>@-; ,@L7 -> <delete>@-; ans@L7 -> <delete>@-; )@L7 -> <delete>@-; ;@L7 -> <delete>@-; return@L8 -> <delete>@-; 0@L8 -> <delete>@-; ;@L8 -> <delete>@-; }@L9 -> <delete>@-",missing_reset,,
+p02390,"
+using namespace std;
+
+int main() {
+  int s;
+
+  cin >> s;
+  int h = s / 3600;
+  s %= 3600;
+  int m = s / 60;
+  s %= 60;
+  cout << h << "":"" << m << "":"" << s << endl;
+
+  return 0;
+}","using namespace std;
+int main(void) {
+  unsigned int s;
+  s = 0;
+  cin >> s;
+  if (s = 86400) {
+    return 1;
+  } else if (s > 86400) {
+    return 1;
+  } else {
+    unsigned int hour;
+    unsigned int minute;
+    unsigned int second;","<insert>@- -> void@L3; <insert>@- -> unsigned@L4; <insert>@- -> ;@L4; <insert>@- -> s@L5; <insert>@- -> =@L5; <insert>@- -> 0@L5; int@L9 -> if@L7; h@L9 -> (@L7; <insert>@- -> s@L7; s@L9 -> 86400@L7; /@L9 -> )@L7; 3600@L9 -> {@L7; ;@L9 -> <delete>@-; s@L10 -> <delete>@-; %=@L10 -> <delete>@-; 3600@L10 -> <delete>@-; ;@L10 -> <delete>@-; int@L11 -> <delete>@-; m@L11 -> <delete>@-; =@L11 -> <delete>@-; s@L11 -> <delete>@-; /@L11 -> <delete>@-; 60@L11 -> <delete>@-; ;@L11 -> <delete>@-; s@L12 -> <delete>@-; %=@L12 -> <delete>@-; 60@L12 -> <delete>@-; ;@L12 -> <delete>@-; cout@L13 -> <delete>@-; <<@L13 -> <delete>@-; h@L13 -> <delete>@-; <<@L13 -> <delete>@-; "":""@L13 -> <delete>@-; <<@L13 -> <delete>@-; m@L13 -> <delete>@-; <<@L13 -> <delete>@-; "":""@L13 -> <delete>@-; <<@L13 -> <delete>@-; s@L13 -> <delete>@-; <<@L13 -> <delete>@-; endl@L13 -> <delete>@-; ;@L13 -> <delete>@-; 0@L15 -> 1@L8; <insert>@- -> else@L9; <insert>@- -> if@L9; <insert>@- -> (@L9; <insert>@- -> s@L9; <insert>@- -> >@L9; <insert>@- -> 86400@L9; <insert>@- -> )@L9; <insert>@- -> {@L9; <insert>@- -> return@L10; <insert>@- -> 1@L10; <insert>@- -> ;@L10; <insert>@- -> }@L11; <insert>@- -> else@L11; <insert>@- -> {@L11; <insert>@- -> unsigned@L12; <insert>@- -> int@L12; <insert>@- -> hour@L12; <insert>@- -> ;@L12; <insert>@- -> unsigned@L13; <insert>@- -> int@L13; <insert>@- -> minute@L13; <insert>@- -> ;@L13; <insert>@- -> unsigned@L14; <insert>@- -> int@L14; <insert>@- -> second@L14; <insert>@- -> ;@L14",missing_reset,,
+p00705,"    int ans = 0;
+    bool flag = true;
+    int anss = 0;
+    for (int i = 1; i < 100000; i++) {
+      if (hai[i] >= q) {
+        if (ans < hai[i]) {
+          ans = max(ans, hai[i]);
+          anss = i;
+        }","    bool flag = true;
+    for (int i = 1; i <= 100000; i++) {
+      if (hai[i] >= q) {
+        cout << i << endl;
+        flag = false;
+      }
+    }
+    if (flag)
+      cout << 0 << endl;
+  }
+  return 0;
+}","int@L25 -> <delete>@-; ans@L25 -> <delete>@-; =@L25 -> <delete>@-; 0@L25 -> <delete>@-; ;@L25 -> <delete>@-; ;@L26 -> <delete>@-; int@L27 -> <delete>@-; anss@L27 -> <delete>@-; =@L27 -> <delete>@-; 0@L27 -> <delete>@-; <@L28 -> <=@L26; <insert>@- -> cout@L28; <insert>@- -> <<@L28; <insert>@- -> i@L28; <insert>@- -> <<@L28; <insert>@- -> endl@L28; <insert>@- -> ;@L28; <insert>@- -> flag@L29; <insert>@- -> =@L29; <insert>@- -> false@L29; <insert>@- -> ;@L29; <insert>@- -> }@L30; <insert>@- -> }@L31; ans@L30 -> flag@L32; <@L30 -> <delete>@-; hai@L30 -> <delete>@-; [@L30 -> <delete>@-; i@L30 -> <delete>@-; ]@L30 -> <delete>@-; {@L30 -> cout@L33; ans@L31 -> <<@L33; =@L31 -> 0@L33; max@L31 -> <<@L33; (@L31 -> endl@L33; ans@L31 -> <delete>@-; ,@L31 -> <delete>@-; hai@L31 -> <delete>@-; [@L31 -> <delete>@-; i@L31 -> <delete>@-; ]@L31 -> <delete>@-; )@L31 -> <delete>@-; ;@L31 -> <delete>@-; anss@L32 -> <delete>@-; =@L32 -> <delete>@-; i@L32 -> <delete>@-; <insert>@- -> return@L35; <insert>@- -> 0@L35; <insert>@- -> ;@L35; <insert>@- -> }@L36",missing_reset,,
+p00018,"  reverse(a, a + 5);
+  cout << a[0];
+  for (int j = 1; j < 5; j++) {
+    cout << "" "" << a[j];
+  }
+  cout << endl;","  for (int j = 4; j >= 0; j++) {
+    if (j == 0)
+      cout << a[0] << endl;
+    else
+      cout << a[j] << "" "";
+  }","reverse@L10 -> for@L10; a@L10 -> int@L10; ,@L10 -> j@L10; a@L10 -> =@L10; +@L10 -> 4@L10; 5@L10 -> ;@L10; <insert>@- -> j@L10; <insert>@- -> >=@L10; <insert>@- -> 0@L10; <insert>@- -> ;@L10; <insert>@- -> j@L10; <insert>@- -> ++@L10; ;@L10 -> {@L10; <insert>@- -> if@L11; <insert>@- -> (@L11; <insert>@- -> j@L11; <insert>@- -> ==@L11; <insert>@- -> 0@L11; <insert>@- -> )@L11; <insert>@- -> <<@L12; <insert>@- -> endl@L12; for@L12 -> else@L13; (@L12 -> <delete>@-; int@L12 -> <delete>@-; j@L12 -> <delete>@-; =@L12 -> <delete>@-; 1@L12 -> <delete>@-; ;@L12 -> <delete>@-; j@L12 -> <delete>@-; <@L12 -> <delete>@-; 5@L12 -> <delete>@-; ;@L12 -> <delete>@-; j@L12 -> <delete>@-; ++@L12 -> <delete>@-; )@L12 -> <delete>@-; {@L12 -> <delete>@-; <<@L13 -> <delete>@-; "" ""@L13 -> <delete>@-; <insert>@- -> <<@L14; <insert>@- -> "" ""@L14; cout@L15 -> <delete>@-; <<@L15 -> <delete>@-; endl@L15 -> <delete>@-; ;@L15 -> <delete>@-",missing_reset,,
+p00002,"  int a, b, sum, cou = 0;
+  while (scanf_s(""%d %d"", &a, &b) != EOF) {
+    sum = a + b;
+    while (1) {
+      if (sum <= 0)
+        break;
+      sum /= 10;
+      ++cou;
+    }
+    printf(""%d\\n"", cou);
+    cou = 0;
+  }
+}","  int a, b, i, sum, cou = 0;
+  int ans[MAX] = {0};
+  while (scanf_s(""%d %d"", &a, &b) != 0) {
+    sum = a + b;
+    ++ans[cou];
+    if (sum != 0) {
+      while (1) {
+        if (sum <= 1)
+          break;
+        sum /= 10;
+        ++ans[cou];","<insert>@- -> ,@L7; <insert>@- -> i@L7; <insert>@- -> ;@L7; <insert>@- -> int@L8; <insert>@- -> ans@L8; <insert>@- -> [@L8; <insert>@- -> MAX@L8; <insert>@- -> ]@L8; <insert>@- -> =@L8; <insert>@- -> {@L8; <insert>@- -> 0@L8; <insert>@- -> }@L8; EOF@L8 -> 0@L9; <insert>@- -> ++@L11; <insert>@- -> ans@L11; <insert>@- -> [@L11; <insert>@- -> cou@L11; <insert>@- -> ]@L11; <insert>@- -> ;@L11; <insert>@- -> if@L12; <insert>@- -> (@L12; <insert>@- -> sum@L12; <insert>@- -> !=@L12; <insert>@- -> 0@L12; <insert>@- -> )@L12; <insert>@- -> {@L12; 0@L11 -> 1@L14; <insert>@- -> ans@L17; <insert>@- -> [@L17; <insert>@- -> ]@L17; }@L15 -> <delete>@-; printf@L16 -> <delete>@-; (@L16 -> <delete>@-; ""%d\\n""@L16 -> <delete>@-; ,@L16 -> <delete>@-; cou@L16 -> <delete>@-; )@L16 -> <delete>@-; ;@L16 -> <delete>@-; cou@L17 -> <delete>@-; =@L17 -> <delete>@-; 0@L17 -> <delete>@-; ;@L17 -> <delete>@-; }@L18 -> <delete>@-; }@L19 -> <delete>@-",missing_reset,,
+p02392,"  scanf(""%d"", &a);
+  scanf(""%d"", &b);
+  scanf(""%d"", &c);
+  if (a < b && b < c) {","  scanf(""%d"", a);
+  scanf(""%d"", b);
+  scanf(""%d"", c);
+  if (a < b < c) {",&@L4 -> <delete>@-; &@L5 -> <delete>@-; &@L6 -> <delete>@-; &&@L7 -> <delete>@-; b@L7 -> <delete>@-,other,,
+p02401,"    cin >> a >> op >> b;
+    if (op == '?')
+      break;","    if (op == '?')
+      break;
+    cin >> a >> op >> b;",<insert>@- -> if@L8; <insert>@- -> (@L8; <insert>@- -> op@L8; <insert>@- -> ==@L8; <insert>@- -> '?'@L8; <insert>@- -> )@L8; <insert>@- -> break@L9; <insert>@- -> ;@L9; if@L9 -> <delete>@-; (@L9 -> <delete>@-; op@L9 -> <delete>@-; ==@L9 -> <delete>@-; '?'@L9 -> <delete>@-; )@L9 -> <delete>@-; break@L10 -> <delete>@-; ;@L10 -> <delete>@-,other,,

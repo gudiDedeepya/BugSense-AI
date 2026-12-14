@@ -2,10 +2,12 @@
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 import src.pipeline as pipeline
+from src.mutators.base import Mutant
 from src.pipeline import check_reference, main, run_pipeline
 from src.runner import probe_bounds_checking
 from src.stress import load_generator
@@ -22,6 +24,90 @@ int main() {
     std::cout << value << '\\n';
 }
 """
+
+
+def _fake_mutators(
+    candidate_counts: list[int],
+) -> list[tuple[str, Any, str]]:
+    """Create mutators whose candidates have unique source and line values."""
+    mutators = []
+    for index, count in enumerate(candidate_counts):
+        category = f"category_{index}"
+        candidates = [
+            Mutant(
+                source=f"{category}:{line}",
+                category=category,
+                operator="fake",
+                line=line,
+                original_snippet="old",
+                mutated_snippet="new",
+            )
+            for line in range(1, count + 1)
+        ]
+        module = SimpleNamespace(
+            generate_mutants=lambda source, candidates=candidates: candidates
+        )
+        mutators.append((category, module, category))
+    return mutators
+
+
+def test_mutant_selection_round_robins_equal_candidate_lists() -> None:
+    selected, summary = pipeline._select_mutants_for_solution(
+        "fake_problem",
+        Path("sol_01.cpp"),
+        "source",
+        _fake_mutators([30] * 5),
+        40,
+    )
+
+    assert len(selected) == 40
+    assert [count for _category, _candidates, count in summary] == [8] * 5
+
+
+def test_mutant_selection_lets_short_list_exhaust_before_sharing_rest() -> None:
+    selected, summary = pipeline._select_mutants_for_solution(
+        "fake_problem",
+        Path("sol_01.cpp"),
+        "source",
+        _fake_mutators([3, 30, 30, 30, 30]),
+        40,
+    )
+
+    selected_counts = [count for _category, _candidates, count in summary]
+    assert len(selected) == 40
+    assert selected_counts[0] == 3
+    assert selected_counts[1:] == [10, 9, 9, 9]
+
+
+def test_mutant_selection_is_deterministic() -> None:
+    mutators = _fake_mutators([30] * 5)
+
+    first, _first_summary = pipeline._select_mutants_for_solution(
+        "fake_problem", Path("sol_01.cpp"), "source", mutators, 17
+    )
+    second, _second_summary = pipeline._select_mutants_for_solution(
+        "fake_problem", Path("sol_01.cpp"), "source", mutators, 17
+    )
+
+    assert [(mutant.category, mutant.line) for mutant in first] == [
+        (mutant.category, mutant.line) for mutant in second
+    ]
+
+
+def test_mutant_selection_spreads_across_candidate_line_range() -> None:
+    selected, _summary = pipeline._select_mutants_for_solution(
+        "fake_problem",
+        Path("sol_01.cpp"),
+        "source",
+        _fake_mutators([100]),
+        10,
+    )
+    selected_lines = [mutant.line for mutant in selected]
+
+    assert len(selected_lines) == 10
+    assert min(selected_lines) <= 20
+    assert max(selected_lines) >= 80
+    assert max(selected_lines) - min(selected_lines) >= 70
 
 
 def _create_problem(

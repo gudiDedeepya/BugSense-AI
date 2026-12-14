@@ -5,6 +5,8 @@ accesses slower, which is acceptable for validation.
 """
 
 from contextlib import contextmanager
+import ctypes
+import os
 import shutil
 import subprocess
 import tempfile
@@ -22,6 +24,20 @@ _BOUNDS_PROBE_WARNING = (
 _bounds_checking_result: bool | None = None
 _bounds_checking_lock = threading.Lock()
 _T = TypeVar("_T")
+
+
+def _suppress_windows_error_dialogs() -> None:
+    """Disable Windows error dialogs for this process and its child processes."""
+    try:
+        kernel32 = ctypes.windll.kernel32
+        current_mode = kernel32.SetErrorMode(0)
+        kernel32.SetErrorMode(current_mode | 0x0001 | 0x0002 | 0x8000)
+    except Exception:
+        pass
+
+
+if os.name == "nt":
+    _suppress_windows_error_dialogs()
 
 
 def retry_io(

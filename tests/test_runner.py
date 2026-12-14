@@ -1,3 +1,4 @@
+import importlib
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -5,6 +6,56 @@ from typing import Any
 import pytest
 import src.runner as runner
 from src.runner import CHECKED_FLAGS, compile_cpp, run_exe
+
+
+@pytest.mark.skipif(runner.os.name == "nt", reason="requires non-Windows import")
+def test_import_runner_skips_windows_error_mode_on_non_windows(
+    monkeypatch: Any,
+) -> None:
+    """Importing runner on non-Windows must not call the Windows API."""
+    calls: list[int] = []
+    fake_kernel32 = SimpleNamespace(
+        SetErrorMode=lambda mode: calls.append(mode) or 0
+    )
+    monkeypatch.setattr(
+        runner.ctypes,
+        "windll",
+        SimpleNamespace(kernel32=fake_kernel32),
+        raising=False,
+    )
+
+    importlib.reload(runner)
+
+    assert calls == []
+
+
+@pytest.mark.parametrize("fail_on_call", [1, 2])
+def test_windows_error_mode_suppression_never_raises(
+    monkeypatch: Any, fail_on_call: int
+) -> None:
+    """Ignore errors from reading or setting the Windows error mode."""
+    calls: list[int] = []
+
+    def set_error_mode(mode: int) -> int:
+        calls.append(mode)
+        if len(calls) == fail_on_call:
+            raise OSError("SetErrorMode failed")
+        return 0x0100
+
+    monkeypatch.setattr(
+        runner.ctypes,
+        "windll",
+        SimpleNamespace(kernel32=SimpleNamespace(SetErrorMode=set_error_mode)),
+        raising=False,
+    )
+
+    runner._suppress_windows_error_dialogs()
+
+    assert calls[0] == 0
+    if fail_on_call == 1:
+        assert calls == [0]
+    else:
+        assert calls == [0, 0x8103]
 
 
 def test_sum_array():

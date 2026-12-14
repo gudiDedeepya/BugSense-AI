@@ -8,6 +8,7 @@ import random
 import subprocess
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,8 @@ _OUTCOME_ORDER = (
     "infra_error",
 )
 _REFERENCE_UNSTABLE_REASON = "reference differs at -O0"
+_ABNORMAL_STATUSES = {"runtime_error", "timeout"}
+_COMPLETES_NORMALLY_REASON = "completes normally on some runs"
 
 
 def is_ambiguous(record: dict[str, Any]) -> bool:
@@ -147,6 +150,30 @@ def _failure_kind(
     return None
 
 
+def _repeated_runs_are_stable(
+    initial_status: str,
+    initial_stdout: str,
+    repeated_runs: list[tuple[str, str]],
+    require_abnormal: bool = False,
+) -> tuple[bool, str | None]:
+    """Compare repeated executions, grouping crashes and timeouts together."""
+    if require_abnormal or initial_status in _ABNORMAL_STATUSES:
+        if initial_status not in _ABNORMAL_STATUSES or any(
+            status not in _ABNORMAL_STATUSES
+            for status, _stdout in repeated_runs
+        ):
+            return False, _COMPLETES_NORMALLY_REASON
+        return True, None
+
+    baseline = (initial_status, initial_stdout.split())
+    if any(
+        (status, stdout.split()) != baseline
+        for status, stdout in repeated_runs
+    ):
+        return False, "output differs between repeated runs"
+    return True, None
+
+
 def _check_stability(
     failure_details: list[dict[str, Any]],
     inputs: list[str],
@@ -157,15 +184,17 @@ def _check_stability(
     executable_dir: Path,
     timeout: float,
     extra_flags: list[str],
-) -> tuple[bool, str | None, float, int, int]:
+    require_abnormal: bool = False,
+) -> tuple[bool, str | None, float, int, int, list[str]]:
     """Repeat failed cases, then verify the verdict with an -O0 build."""
     started = time.perf_counter()
     compile_calls = 0
     launches = 0
+    stability_statuses: list[str] = []
 
     def finish(
         stable: bool, reason: str | None
-    ) -> tuple[bool, str | None, float, int, int]:
+    ) -> tuple[bool, str | None, float, int, int, list[str]]:
         """Return the stability verdict with elapsed work counters."""
         return (
             stable,
@@ -173,20 +202,29 @@ def _check_stability(
             time.perf_counter() - started,
             compile_calls,
             launches,
+            stability_statuses,
         )
 
     for detail in failure_details[:20]:
         index = int(detail["trial"])
-        baseline = (str(detail["status"]), str(detail["actual"]).split())
-        repeated: list[tuple[str, list[str]]] = []
+        initial_status = str(detail["status"])
+        repeated: list[tuple[str, str]] = []
+        stability_statuses.append(initial_status)
         for _ in range(3):
             status, stdout = run_exe(
                 mutant_o2_executable, inputs[index], timeout=timeout
             )
             launches += 1
-            repeated.append((status, stdout.split()))
-        if any(result != baseline for result in repeated):
-            return finish(False, "output differs between repeated runs")
+            repeated.append((status, stdout))
+            stability_statuses.append(status)
+        stable, reason = _repeated_runs_are_stable(
+            initial_status,
+            str(detail["actual"]),
+            repeated,
+            require_abnormal=require_abnormal,
+        )
+        if not stable:
+            return finish(False, reason)
 
     timeout_details = [
         detail
@@ -200,8 +238,9 @@ def _check_stability(
             timeout=10.0,
         )
         launches += 1
-        if status != "timeout":
-            return finish(False, "timeout depends on load")
+        stability_statuses.append(status)
+        if status not in _ABNORMAL_STATUSES:
+            return finish(False, _COMPLETES_NORMALLY_REASON)
 
     reference_o0_executable = _new_executable_path(
         parent_source, executable_dir, label="O0_reference_"
@@ -263,7 +302,11 @@ def _check_stability(
     if count == 0 or sum(kind is not None for kind in o0_kinds) / count < 0.9:
         return finish(False, "passes at -O0")
     matching_kinds = sum(
-        o0_kind == o2_kind
+        (
+            o0_kind in {"runtime_error", "timeout", "wrong_output"}
+            if o2_kind in _ABNORMAL_STATUSES
+            else o0_kind == o2_kind
+        )
         for o0_kind, o2_kind in zip(o0_kinds, o2_kinds)
     )
     if matching_kinds / count < 0.9:
@@ -351,6 +394,7 @@ def _run_mutant(
         "stage_a": stage_a,
         "n_total": n_total,
         "build_flags": build_flags,
+        "stability_statuses": [],
     }
     return validated_record, run_seconds, launches, failure_details
 
@@ -587,6 +631,7 @@ def validate_problem(
                         "build_flags": build_flags,
                         "stable": None,
                         "unstable_reason": None,
+                        "stability_statuses": [],
                     }
                     continue
                 parent_key = mutant_sources[index][2]
@@ -651,7 +696,14 @@ def validate_problem(
                     index = stability_futures[future]
                     record = validated_by_index[index]
                     try:
-                        stable, reason, seconds, compiles, launches = future.result()
+                        (
+                            stable,
+                            reason,
+                            seconds,
+                            compiles,
+                            launches,
+                            stability_statuses,
+                        ) = future.result()
                     except Exception as error:
                         infra_record = _infra_error_record(
                             records[index],
@@ -666,6 +718,7 @@ def validate_problem(
                         continue
                     record["stable"] = stable
                     record["unstable_reason"] = reason
+                    record["stability_statuses"] = stability_statuses
                     _accumulate_timing(
                         timings,
                         "stability_seconds",
@@ -682,6 +735,7 @@ def validate_problem(
                     if record["outcome"] in _KILLED_OUTCOMES:
                         record["stable"] = None
                         record["unstable_reason"] = None
+                        record["stability_statuses"] = []
 
             validated = list(validated_by_index.values())
 
@@ -699,6 +753,176 @@ def validate_problem(
     )
     _print_summary(validated)
     return validated
+
+
+def _recheck_record_stability(
+    record: dict[str, Any],
+    problem_name: str,
+    data_dir: Path,
+) -> tuple[bool, str | None, list[str]]:
+    """Re-run only one saved mutant's stability checks on its failed inputs."""
+    project_root = data_dir.resolve().parent
+    parent_source = _resolve_path(str(record["parent"]), project_root)
+    mutant_source = _resolve_path(str(record["file"]), project_root)
+    if not parent_source.is_file() or not mutant_source.is_file():
+        raise FileNotFoundError(
+            f"missing parent or mutant source for {record.get('file')}"
+        )
+
+    seed = int(record.get("seed", 0))
+    n_total = int(record.get("n_total", record.get("trials_run", 0)))
+    if n_total < 1:
+        raise ValueError(f"invalid n_total for {record.get('file')}: {n_total}")
+
+    generator = load_generator(
+        data_dir / "generators" / f"{problem_name}.py"
+    )
+    random_state = random.getstate()
+    try:
+        random.seed(seed)
+        inputs = [generator() for _ in range(n_total)]
+    finally:
+        random.setstate(random_state)
+
+    first_fail_trial = record.get("first_fail_trial")
+    if first_fail_trial is None:
+        raise ValueError(f"no saved first failure for {record.get('file')}")
+    first_fail_trial = int(first_fail_trial)
+    if first_fail_trial < 0 or first_fail_trial >= len(inputs):
+        raise ValueError(f"invalid first failure index for {record.get('file')}")
+    failure_input = inputs[first_fail_trial]
+    saved_input = record.get("first_fail_input")
+    if isinstance(saved_input, str) and saved_input and not failure_input.startswith(saved_input):
+        raise ValueError(
+            f"generator no longer reproduces the first failure for {record.get('file')}"
+        )
+    inputs = [failure_input]
+
+    build_flags = str(record.get("build_flags", ""))
+    flag_parts = build_flags.split()
+    extra_flags = flag_parts[2:] if len(flag_parts) >= 2 else []
+    timeout = 5.0 if extra_flags and os.name == "nt" else 2.0
+    temporary_root = project_root / "tmp"
+    temporary_root.mkdir(parents=True, exist_ok=True)
+
+    with retry_temporary_directory(
+        prefix=f"recheck_{problem_name}_", directory=temporary_root
+    ) as temporary_directory:
+        executable_dir = Path(temporary_directory)
+        parent_executable = _new_executable_path(
+            parent_source, executable_dir, label="parent_"
+        )
+        mutant_executable = _new_executable_path(
+            mutant_source, executable_dir, label="mutant_"
+        )
+        parent_compiled, parent_message, _parent_seconds = _compile_timed(
+            parent_source, parent_executable, extra_flags
+        )
+        if not parent_compiled:
+            raise RuntimeError(
+                f"reference failed to compile for recheck: {parent_message}"
+            )
+        mutant_compiled, mutant_message, _mutant_seconds = _compile_timed(
+            mutant_source, mutant_executable, extra_flags
+        )
+        if not mutant_compiled:
+            raise RuntimeError(
+                f"mutant failed to compile for recheck: {mutant_message}"
+            )
+
+        reference_status, expected = run_exe(
+            parent_executable, inputs[0], timeout=timeout
+        )
+        if reference_status != "ok":
+            raise RuntimeError(
+                f"reference returned {reference_status} on recheck input"
+            )
+        status, actual = run_exe(
+            mutant_executable, inputs[0], timeout=timeout
+        )
+        reference_outputs = [(reference_status, expected)]
+        failure_details = [
+            {
+                "trial": 0,
+                "input": inputs[0],
+                "expected": expected,
+                "actual": actual,
+                "status": status,
+                "reference_status": reference_status,
+            }
+        ]
+
+        stable, reason, _seconds, _compiles, _launches, statuses = (
+            _check_stability(
+                failure_details,
+                inputs,
+                reference_outputs,
+                parent_source,
+                mutant_source,
+                mutant_executable,
+                executable_dir,
+                timeout,
+                extra_flags,
+                require_abnormal=True,
+            )
+        )
+    return stable, reason, statuses
+
+
+def recheck_unstable(
+    problem_name: str,
+    data_dir: Path = Path("data"),
+) -> Counter[tuple[str, str]]:
+    """Recheck only unstable runtime-error/timeout records without regeneration."""
+    problem_dir = data_dir / "mutants" / problem_name
+    validated_path = problem_dir / "validated.jsonl"
+    if not validated_path.is_file():
+        raise FileNotFoundError(f"validated records not found: {validated_path}")
+
+    output_lines: list[str] = []
+    newly_stable: Counter[tuple[str, str]] = Counter()
+    rechecked_count = 0
+    with validated_path.open(encoding="utf-8") as validated_file:
+        original_lines = validated_file.readlines()
+
+    for original_line in original_lines:
+        if not original_line.strip():
+            output_lines.append(original_line)
+            continue
+        record = json.loads(original_line)
+        if (
+            record.get("stable") is False
+            and record.get("outcome") in {"killed_runtime_error", "killed_timeout"}
+        ):
+            stable, reason, statuses = _recheck_record_stability(
+                record, problem_name, data_dir
+            )
+            record["stable"] = stable
+            record["unstable_reason"] = reason
+            record["stability_statuses"] = statuses
+            rechecked_count += 1
+            if stable:
+                newly_stable[
+                    (str(record["outcome"]), str(record.get("operator", "")))
+                ] += 1
+            output_lines.append(
+                json.dumps(record, ensure_ascii=False) + "\n"
+            )
+        else:
+            output_lines.append(original_line)
+
+    validated_path.write_text("".join(output_lines), encoding="utf-8")
+    newly_stable_count = sum(newly_stable.values())
+    print(
+        f"Rechecked {rechecked_count} unstable abnormal mutant(s); "
+        f"{newly_stable_count} newly stable."
+    )
+    if newly_stable:
+        print("Newly stable by outcome and operator:")
+        print(f"{'Outcome':<22} {'Operator':<28} Count")
+        for (outcome, operator), count in sorted(newly_stable.items()):
+            print(f"{outcome:<22} {operator:<28} {count}")
+    return newly_stable
 
 
 def _error_text(error: Exception) -> str:
@@ -731,6 +955,7 @@ def _infra_error_record(
         "build_flags": build_flags,
         "stable": None,
         "unstable_reason": None,
+        "stability_statuses": [],
         "error": error_text,
     }
 
@@ -775,7 +1000,12 @@ def _print_summary(records: list[dict[str, Any]]) -> None:
 def main(argv: list[str] | None = None) -> int:
     """Parse CLI arguments and validate a problem's mutant set."""
     argument_parser = argparse.ArgumentParser()
-    argument_parser.add_argument("problem_name")
+    argument_parser.add_argument("problem_name", nargs="?")
+    argument_parser.add_argument(
+        "--recheck-unstable",
+        metavar="PROBLEM",
+        help="re-run stability checks for unstable abnormal mutants only",
+    )
     argument_parser.add_argument("--trials", type=int, default=300)
     argument_parser.add_argument("--seed", type=int, default=0)
     argument_parser.add_argument(
@@ -786,6 +1016,17 @@ def main(argv: list[str] | None = None) -> int:
     argument_parser.add_argument("--no-stability-check", action="store_true")
     argument_parser.add_argument("--plain-build", action="store_true")
     args = argument_parser.parse_args(argv)
+    if args.recheck_unstable is not None:
+        if args.problem_name is not None:
+            argument_parser.error(
+                "do not provide problem_name with --recheck-unstable"
+            )
+        recheck_unstable(args.recheck_unstable)
+        return 0
+    if args.problem_name is None:
+        argument_parser.error(
+            "problem_name is required unless --recheck-unstable is used"
+        )
     if not args.plain_build:
         probe_bounds_checking()
     validate_problem(

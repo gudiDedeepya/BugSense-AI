@@ -1,6 +1,7 @@
 """Tests for mutant validation."""
 
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -8,6 +9,46 @@ import pytest
 import src.validate as validate_module
 from src.validate import validate_problem
 from src.runner import probe_bounds_checking
+
+
+@pytest.mark.parametrize(
+    ("initial_status", "initial_stdout", "repeated_runs", "expected"),
+    [
+        (
+            "runtime_error",
+            "partial output",
+            [("timeout", ""), ("runtime_error", "other output")],
+            (True, None),
+        ),
+        (
+            "runtime_error",
+            "",
+            [("ok", "normal output")],
+            (False, "completes normally on some runs"),
+        ),
+        (
+            "ok",
+            "wrong answer",
+            [("ok", "different answer")],
+            (False, "output differs between repeated runs"),
+        ),
+        (
+            "ok",
+            "wrong answer",
+            [("ok", "wrong answer\n")],
+            (True, None),
+        ),
+    ],
+)
+def test_repeated_run_stability_rules(
+    initial_status: str,
+    initial_stdout: str,
+    repeated_runs: list[tuple[str, str]],
+    expected: tuple[bool, str | None],
+) -> None:
+    assert validate_module._repeated_runs_are_stable(
+        initial_status, initial_stdout, repeated_runs
+    ) == expected
 
 
 _REFERENCE_SOURCE = """#include <iostream>
@@ -120,6 +161,7 @@ def test_wrong_output_mutant_is_killed(tmp_path: Path) -> None:
     assert result["fail_indices"] == list(range(5))
     assert result["stable"] is True
     assert result["unstable_reason"] is None
+    assert result["stability_statuses"] == ["ok"] * 20
 
 
 def test_checked_build_catches_vector_out_of_bounds(tmp_path: Path) -> None:
@@ -233,6 +275,7 @@ int main() {
     assert result["trials_run"] == 5
     assert result["failure_rate"] > 0
     assert result["stable"] is True
+    assert result["stability_statuses"] == ["timeout"] * 5
 
 
 def test_sleep_timeout_depends_on_load(tmp_path: Path) -> None:
@@ -264,7 +307,14 @@ int main() {
 
     assert result["outcome"] == "killed_timeout"
     assert result["stable"] is False
-    assert result["unstable_reason"] == "timeout depends on load"
+    assert result["unstable_reason"] == "completes normally on some runs"
+    assert result["stability_statuses"] == [
+        "timeout",
+        "timeout",
+        "timeout",
+        "timeout",
+        "ok",
+    ]
 
 
 def test_time_dependent_output_is_unstable(tmp_path: Path) -> None:
@@ -287,6 +337,7 @@ int main() {
     assert result["outcome"] == "killed_wrong_output"
     assert result["stable"] is False
     assert result["unstable_reason"] == "output differs between repeated runs"
+    assert result["stability_statuses"] == ["ok"] * 4
 
 
 def test_reference_differing_at_o0_is_reference_unstable(
@@ -325,6 +376,74 @@ def test_no_stability_check_leaves_killed_record_unchecked(tmp_path: Path) -> No
     assert result["outcome"] == "killed_wrong_output"
     assert result["stable"] is None
     assert result["unstable_reason"] is None
+    assert result["stability_statuses"] == []
+
+
+def test_recheck_unstable_only_updates_target_rows(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    data_dir = tmp_path / "data"
+    problem_dir = data_dir / "mutants" / "tiny"
+    problem_dir.mkdir(parents=True)
+    validated_path = problem_dir / "validated.jsonl"
+    target = {
+        "file": "mutant.cpp",
+        "outcome": "killed_timeout",
+        "stable": False,
+        "unstable_reason": "old reason",
+        "operator": "test_operator",
+    }
+    untouched_raw = '{ "outcome": "survived", "stable": null }\n'
+    validated_path.write_text(
+        json.dumps(target) + "\n" + untouched_raw,
+        encoding="utf-8",
+    )
+    calls: list[str] = []
+
+    def fake_recheck(
+        record: dict[str, Any],
+        problem_name: str,
+        selected_data_dir: Path,
+    ) -> tuple[bool, str | None, list[str]]:
+        calls.append(str(record["file"]))
+        return True, None, ["runtime_error", "timeout", "runtime_error"]
+
+    monkeypatch.setattr(
+        validate_module, "_recheck_record_stability", fake_recheck
+    )
+
+    newly_stable = validate_module.recheck_unstable("tiny", data_dir)
+
+    updated_target = json.loads(
+        validated_path.read_text(encoding="utf-8").splitlines()[0]
+    )
+    rewritten_lines = validated_path.read_text(encoding="utf-8").splitlines(
+        keepends=True
+    )
+    assert calls == ["mutant.cpp"]
+    assert newly_stable == Counter({("killed_timeout", "test_operator"): 1})
+    assert updated_target["stable"] is True
+    assert updated_target["unstable_reason"] is None
+    assert updated_target["stability_statuses"] == [
+        "runtime_error",
+        "timeout",
+        "runtime_error",
+    ]
+    assert rewritten_lines[1] == untouched_raw
+
+
+def test_recheck_unstable_cli_option(
+    monkeypatch: Any,
+) -> None:
+    problems: list[str] = []
+    monkeypatch.setattr(
+        validate_module,
+        "recheck_unstable",
+        lambda problem: problems.append(problem) or Counter(),
+    )
+
+    assert validate_module.main(["--recheck-unstable", "tiny"]) == 0
+    assert problems == ["tiny"]
 
 
 def test_mutant_infrastructure_error_does_not_stop_other_mutants(

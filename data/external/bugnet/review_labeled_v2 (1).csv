@@ -1,0 +1,393 @@
+problem_id,fail_line,pass_line,diff_tokens,auto_suggestion,label,notes
+p00481,        if (0 <= nx && nx < H && 0 <= ny && ny < W && field[nx][ny] != 'X' &&,        if (0 <= nx && nx <= H && 0 <= ny && ny <= W && field[nx][ny] != 'X' &&,<@L41 -> <=@L41; <@L41 -> <=@L41,off_by_one,off_by_one,Both neighbor bounds change from < H/W to <= H/W; this is a one-step boundary change.
+p00481,"  for (int i = 0; i < 1001; i++) {
+    for (int j = 0; j < 1001; j++) {","  for (int i = 0; i <= 1001; i++) {
+    for (int j = 0; j <= 1001; j++) {",<@L20 -> <=@L20; <@L21 -> <=@L21,off_by_one,off_by_one,Both loop conditions change from < 1001 to <= 1001; classic off-by-one boundary change.
+p01140,        for (int j = i + 1; j < m; j++) {,        for (int j = 0; j < m; j++) {,i@L76 -> 0@L76; +@L76 -> <delete>@-; 1@L76 -> <delete>@-,off_by_one,wrong_variable,"The inner-loop start changes from 0 to i + 1. This is a variable/value substitution in the loop start, not a one-step bound change."
+p02393,    for (j = 2; j > i; j--) {,    for (j = 2; j >= i; j--) {,>@L12 -> >=@L12,off_by_one,off_by_one,The loop condition changes from j > i to j >= i; a one-step boundary change.
+p02407,"  int a[input_n - 1];
+
+  /* 入力 a[0]から順に格納 */
+  for (int i = 0; i < input_n; i++) {","  int a[input_n];
+
+  /* 入力 a[0]から順に格納 */
+  for (int i = 0; i <= input_n; i++) {",-@L14 -> <delete>@-; 1@L14 -> <delete>@-; <@L17 -> <=@L17,off_by_one,array_indexing,The array declaration changes from input_n - 1 elements to input_n elements; the array size is changed.
+p02536,  for (int i = 0; i < n - 1; i++) {,  for (int i = 0; i < n; i++) {,-@L50 -> <delete>@-; 1@L50 -> <delete>@-,off_by_one,off_by_one,"The loop upper bound changes from n - 1 to n, changing the number of iterations by one."
+p02548,    for (int j = i; j < 1000001; j += i) {,    for (int j = i; j <= 1000001; j += i) {,<@L12 -> <=@L12,off_by_one,off_by_one,The loop condition changes from j < 1000001 to j <= 1000001; a one-step boundary change.
+p02549,        dp[i + l] %= mod;,        dp[i + r + 1] %= mod;,l@L25 -> r@L25; <insert>@- -> +@L25; <insert>@- -> 1@L25,off_by_one,other,The DP update changes from dp[i + l] to dp[i + r + 1]. This changes the algorithmic expression and is not simply a one-step boundary/index mutation.
+p02549,"  vector<ll> l(k), r(k), dp(n + 100, 0), s(n + 100, 0);
+
+  for (int i = 0; i < k; i++) {
+    cin >> l[i] >> r[i];
+  }
+
+  dp[0] = 1;
+  s[1] = 1;
+
+  for (int i = 1; i < n; i++) {","  vector<ll> l(k), r(k), dp(n + 1, 0), s(n + 1, 0);
+
+  for (int i = 0; i < k; i++) {
+    cin >> l[i] >> r[i];
+  }
+
+  dp[0] = 1;
+  s[1] = 1;
+
+  for (int i = 1; i <= n; i++) {",100@L29 -> 1@L29; 100@L29 -> 1@L29; <@L38 -> <=@L38,off_by_one,off_by_one,The DP arrays shrink from n + 100 to n + 1 and the loop changes from i < n to i <= n; the explicit loop-bound change is one step.
+p02555,  long long dp[2005];,  long long dp[s + 1];,2005@L23 -> s@L23; <insert>@- -> +@L23; <insert>@- -> 1@L23,off_by_one,array_indexing,The DP array length changes from a fixed 2005 to s + 1; this is an array-size change.
+p01140,"    vector<int> h(n + 1, 0), w(m + 1, 0);","    vector<int> h(n + 1, 0), w(n + 1, 0);",m@L26 -> n@L26,wrong_variable,array_indexing,The second vector is sized with n + 1 instead of m + 1; the dimension/size variable is changed.
+p02235,    vvnLcsDP.clear();,    vvnLcsDP.shrink_to_fit();,clear@L25 -> shrink_to_fit@L25,wrong_variable,missing_reset,"The call changes from clear() to shrink_to_fit(); clear() removes the vector contents, while shrink_to_fit() does not. The reset/clear behavior is lost."
+p02257,  for (int i = 2; i < maxn; i++) { // 此处i<maxn与以前的不同,  for (int i = 2; i < base; i++) {,maxn@L14 -> base@L14,wrong_variable,wrong_variable,"The loop bound variable changes from maxn to base. This is a variable substitution, not a boundary +/-1 change."
+p02410,"  vector<int> b(m), c(n);","  vector<int> b(m), c(m);",n@L13 -> m@L13,wrong_variable,array_indexing,The vector c is sized with m instead of n; this is a changed array/vector dimension.
+p02410,"  vector<vector<int>> a(n, vector<int>(m, 0));","  vector<vector<int>> a(n, vector<int>(n, 0));",m@L8 -> n@L8,wrong_variable,array_indexing,The inner matrix dimension changes from m to n; this is a changed array dimension.
+p02413,  for (int i = 0; i < r + 2; i++) {,  for (int i = 0; i < c + 2; i++) {,r@L9 -> c@L9,wrong_variable,wrong_variable,"The loop bound uses c instead of r. This is a variable substitution in the bound, not a one-step off-by-one change."
+p02413,  for (int i = 0; i < c; i++) {,  for (int i = 0; i < r; i++) {,c@L24 -> r@L24,wrong_variable,wrong_variable,"The loop bound uses r instead of c. This is a variable substitution in the bound, not a one-step off-by-one change."
+p02536,  for (int i = 0; i < m; ++i),  for (int i = 0; i < n; ++i),m@L53 -> n@L53,wrong_variable,wrong_variable,The loop bound changes from m to n; one variable is substituted for another.
+p02537,"    t.assign(2 * size, S());","    t.assign(2 * _n, S());",size@L76 -> _n@L76,wrong_variable,wrong_variable,The segment-tree storage allocation changes from 2 * size to 2 * _n; this is a variable substitution in the allocation expression.
+p02537,  SegmentTree<RMQ<int>> seg(B);,  SegmentTree<RMQ<int>> seg(n);,B@L192 -> n@L192,wrong_variable,wrong_variable,The segment tree is constructed with B instead of n; one variable is substituted for another.
+p00002,"#include <iostream>
+
+int main() {
+  int count, a, b, tmp;
+
+  while (std::cin >> a >> b) {
+    count = 0;
+    tmp = a + b;
+    while (tmp > 0) {
+      count++;
+      tmp /= 10;
+    }
+    std::cout << count << std::endl;
+  }
+  return 0;
+}","#include <stdio.h>
+
+int main() {
+  int a = 0;
+  int b = 0;
+  int ans = 0;
+  while (scanf(""%d,%d"", a, b) != EOF) {
+    a += b;
+    while (1) {
+      a /= 10;
+      ans++;
+      if (a = 0) {
+        printf(""%d"", ans);","iostream@L1 -> stdio@L1; <insert>@- -> .@L1; <insert>@- -> h@L1; count@L4 -> a@L4; <insert>@- -> =@L4; <insert>@- -> 0@L4; <insert>@- -> ;@L4; <insert>@- -> int@L5; <insert>@- -> b@L5; <insert>@- -> =@L5; <insert>@- -> 0@L5; <insert>@- -> ;@L5; <insert>@- -> int@L6; <insert>@- -> ans@L6; <insert>@- -> =@L6; <insert>@- -> 0@L6; <insert>@- -> ;@L6; <insert>@- -> while@L7; <insert>@- -> (@L7; <insert>@- -> scanf@L7; <insert>@- -> (@L7; <insert>@- -> ""%d,%d""@L7; ,@L4 -> )@L7; tmp@L4 -> !=@L7; ;@L4 -> EOF@L7; while@L6 -> <delete>@-; (@L6 -> <delete>@-; std@L6 -> <delete>@-; ::@L6 -> <delete>@-; cin@L6 -> <delete>@-; >>@L6 -> <delete>@-; a@L6 -> <delete>@-; >>@L6 -> <delete>@-; b@L6 -> <delete>@-; count@L7 -> <delete>@-; =@L7 -> <delete>@-; 0@L7 -> <delete>@-; ;@L7 -> <delete>@-; tmp@L8 -> <delete>@-; =@L8 -> <delete>@-; +@L8 -> +=@L8; tmp@L9 -> 1@L9; >@L9 -> )@L9; <insert>@- -> {@L9; <insert>@- -> a@L10; <insert>@- -> /=@L10; <insert>@- -> 10@L10; <insert>@- -> ;@L10; <insert>@- -> ans@L11; <insert>@- -> ++@L11; <insert>@- -> ;@L11; <insert>@- -> if@L12; <insert>@- -> (@L12; <insert>@- -> a@L12; <insert>@- -> =@L12; count@L10 -> printf@L13; ++@L10 -> (@L13; <insert>@- -> ""%d""@L13; <insert>@- -> ,@L13; <insert>@- -> ans@L13; <insert>@- -> )@L13; tmp@L11 -> <delete>@-; /=@L11 -> <delete>@-; 10@L11 -> <delete>@-; ;@L11 -> <delete>@-; }@L12 -> <delete>@-; std@L13 -> <delete>@-; ::@L13 -> <delete>@-; cout@L13 -> <delete>@-; <<@L13 -> <delete>@-; count@L13 -> <delete>@-; <<@L13 -> <delete>@-; std@L13 -> <delete>@-; ::@L13 -> <delete>@-; endl@L13 -> <delete>@-; ;@L13 -> <delete>@-; }@L14 -> <delete>@-; return@L15 -> <delete>@-; 0@L15 -> <delete>@-; ;@L15 -> <delete>@-; }@L16 -> <delete>@-",missing_reset,other,"The two snippets differ in input parsing, variables, and the digit-counting algorithm; the changes are too broad to fit one listed mutation category."
+p00002,"  int size = 0;
+  int count = 0;
+
+  while (cin >> a >> b) {
+    b += a;
+    input = to_string(b);
+    size = input.size();
+    cout << size << endl;
+    count++;
+    if (count == 199) {
+      break;
+    }
+  }","  int size[3];
+  int i = 0;
+  int count = 0;
+  // cout << ""input two numbers"" << endl;
+  for (i = 0; i < 200; i++) {
+    cin >> a >> b;
+    b += a;
+    input = to_string(b);
+    size[i] = input.size();
+    count++;
+  }
+  for (i = 0; i < count; i++) {",<insert>@- -> [@L10; <insert>@- -> 3@L10; <insert>@- -> ]@L10; <insert>@- -> ;@L10; <insert>@- -> int@L11; <insert>@- -> i@L11; while@L13 -> for@L14; <insert>@- -> i@L14; <insert>@- -> =@L14; <insert>@- -> 0@L14; <insert>@- -> ;@L14; <insert>@- -> i@L14; <insert>@- -> <@L14; <insert>@- -> 200@L14; <insert>@- -> ;@L14; <insert>@- -> i@L14; <insert>@- -> ++@L14; <insert>@- -> )@L14; <insert>@- -> {@L14; )@L13 -> ;@L15; {@L13 -> <delete>@-; <insert>@- -> [@L18; <insert>@- -> i@L18; <insert>@- -> ]@L18; cout@L17 -> <delete>@-; <<@L17 -> <delete>@-; size@L17 -> <delete>@-; <<@L17 -> <delete>@-; endl@L17 -> <delete>@-; ;@L17 -> <delete>@-; if@L19 -> }@L20; <insert>@- -> for@L21; <insert>@- -> i@L21; <insert>@- -> =@L21; <insert>@- -> 0@L21; <insert>@- -> ;@L21; <insert>@- -> i@L21; <insert>@- -> <@L21; ==@L19 -> ;@L21; 199@L19 -> i@L21; <insert>@- -> ++@L21; break@L20 -> <delete>@-; ;@L20 -> <delete>@-; }@L21 -> <delete>@-; }@L22 -> <delete>@-,missing_reset,other,The snippets differ in loop structure and array/scalar representation; no single listed category is isolated.
+p00006,"#include <algorithm>
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main(void) {
+  string str;
+  cin >> str;
+  reverse(str.begin(), str.end());
+  cout << str << endl;
+  return 0;
+}","#include <stdio.h>
+#include <string.h>
+int main(void) {
+
+  int i, j, n;
+  i = 0;
+  j = 0;
+  char a[20], b[20];
+
+  scanf(""%s"", a);
+","algorithm@L1 -> stdio@L1; >@L1 -> .@L1; #@L2 -> h@L1; include@L2 -> <delete>@-; <@L2 -> <delete>@-; iostream@L2 -> <delete>@-; <insert>@- -> .@L2; <insert>@- -> h@L2; using@L5 -> <delete>@-; namespace@L5 -> <delete>@-; std@L5 -> <delete>@-; ;@L5 -> <delete>@-; string@L8 -> int@L5; str@L8 -> i@L5; <insert>@- -> ,@L5; <insert>@- -> j@L5; <insert>@- -> ,@L5; <insert>@- -> n@L5; cin@L9 -> i@L6; >>@L9 -> =@L6; str@L9 -> 0@L6; reverse@L10 -> j@L7; <insert>@- -> =@L7; <insert>@- -> 0@L7; <insert>@- -> ;@L7; <insert>@- -> char@L8; <insert>@- -> a@L8; <insert>@- -> [@L8; <insert>@- -> 20@L8; <insert>@- -> ]@L8; <insert>@- -> ,@L8; <insert>@- -> b@L8; <insert>@- -> [@L8; <insert>@- -> 20@L8; <insert>@- -> ]@L8; <insert>@- -> ;@L8; <insert>@- -> scanf@L10; str@L10 -> ""%s""@L10; .@L10 -> <delete>@-; begin@L10 -> <delete>@-; (@L10 -> <delete>@-; )@L10 -> <delete>@-; str@L10 -> a@L10; .@L10 -> <delete>@-; end@L10 -> <delete>@-; (@L10 -> <delete>@-; )@L10 -> <delete>@-; cout@L11 -> <delete>@-; <<@L11 -> <delete>@-; str@L11 -> <delete>@-; <<@L11 -> <delete>@-; endl@L11 -> <delete>@-; ;@L11 -> <delete>@-; return@L12 -> <delete>@-; 0@L12 -> <delete>@-; ;@L12 -> <delete>@-; }@L13 -> <delete>@-",missing_reset,other,The snippets use substantially different string-processing implementations and input handling; no single listed mutation category is supported.
+p00705,"#include <cmath>
+#include <cstdio>
+#include <functional>
+#include <iomanip>
+#include <iostream>
+#include <list>
+#include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <vector>
+using namespace std;
+int d[1000000];
+int main() {
+  int n, q;
+  while (cin >> n >> q && n != 0 && q != 0) {
+    fill(d, d + 1000000, 0);
+    int m, d2, sum[2] = {-1, 0}, maxd = -1;
+    for (int i = 0; i < n; i++) {
+      cin >> m;
+      for (int i = 0; i < m; i++) {
+        cin >> d2;
+        d[d2]++;
+        maxd = max(d2, maxd);
+      }
+    }
+    for (int i = 0; i <= maxd; i++) {
+      if (d[i] > sum[0]) {
+        sum[0] = d[i];","#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+int a[1000];
+int main() {
+  int m, q;
+  while (cin >> m >> q && m != 0) {
+    fill(a, a + 1000, 0);
+    for (int i = 0; i < m; i++) {
+      string b, h = """";
+      getline(cin, b);
+      b += "" "";
+      for (int j = 0; j < b.length(); j++) {
+        if (b[j] == ' ') {
+          int c = stoi(h);
+          a[c]++;
+          h = """";
+        } else
+          h += b[j];
+      }
+    }
+    int d = 0;
+    for (int i = 100; i >= 0; i--) {
+      if (a[i] >= q) {
+        d = i;
+        break;
+      }
+    }
+    cout << d << endl;
+  }
+}","#@L2 -> <delete>@-; include@L2 -> <delete>@-; <@L2 -> <delete>@-; cmath@L2 -> <delete>@-; >@L2 -> <delete>@-; #@L3 -> <delete>@-; include@L3 -> <delete>@-; <@L3 -> <delete>@-; cstdio@L3 -> <delete>@-; >@L3 -> <delete>@-; #@L4 -> <delete>@-; include@L4 -> <delete>@-; <@L4 -> <delete>@-; functional@L4 -> <delete>@-; >@L4 -> <delete>@-; #@L5 -> <delete>@-; include@L5 -> <delete>@-; <@L5 -> <delete>@-; iomanip@L5 -> <delete>@-; >@L5 -> <delete>@-; >@L6 -> <delete>@-; #@L7 -> <delete>@-; include@L7 -> <delete>@-; <@L7 -> <delete>@-; list@L7 -> <delete>@-; queue@L9 -> <delete>@-; >@L9 -> <delete>@-; #@L10 -> <delete>@-; include@L10 -> <delete>@-; <@L10 -> <delete>@-; set@L10 -> <delete>@-; >@L10 -> <delete>@-; #@L11 -> <delete>@-; include@L11 -> <delete>@-; <@L11 -> <delete>@-; stack@L11 -> <delete>@-; >@L11 -> <delete>@-; #@L12 -> <delete>@-; include@L12 -> <delete>@-; <@L12 -> <delete>@-; >@L12 -> <delete>@-; #@L13 -> <delete>@-; include@L13 -> <delete>@-; <@L13 -> <delete>@-; vector@L13 -> <delete>@-; d@L15 -> a@L6; 1000000@L15 -> 1000@L6; n@L17 -> m@L8; n@L18 -> m@L9; n@L18 -> m@L9; !=@L18 -> <delete>@-; 0@L18 -> <delete>@-; &&@L18 -> <delete>@-; q@L18 -> <delete>@-; d@L19 -> a@L10; d@L19 -> a@L10; 1000000@L19 -> 1000@L10; ;@L19 -> <delete>@-; int@L20 -> <delete>@-; m@L20 -> <delete>@-; ,@L20 -> <delete>@-; d2@L20 -> <delete>@-; ,@L20 -> <delete>@-; sum@L20 -> <delete>@-; [@L20 -> <delete>@-; 2@L20 -> <delete>@-; ]@L20 -> <delete>@-; =@L20 -> <delete>@-; {@L20 -> <delete>@-; -@L20 -> <delete>@-; 1@L20 -> <delete>@-; ,@L20 -> <delete>@-; 0@L20 -> <delete>@-; }@L20 -> <delete>@-; ,@L20 -> <delete>@-; maxd@L20 -> <delete>@-; =@L20 -> <delete>@-; -@L20 -> <delete>@-; 1@L20 -> <delete>@-; ;@L20 -> <delete>@-; for@L21 -> <delete>@-; (@L21 -> <delete>@-; int@L21 -> <delete>@-; i@L21 -> <delete>@-; =@L21 -> <delete>@-; 0@L21 -> <delete>@-; ;@L21 -> <delete>@-; i@L21 -> <delete>@-; <@L21 -> <delete>@-; n@L21 -> <delete>@-; ;@L21 -> <delete>@-; i@L21 -> <delete>@-; ++@L21 -> <delete>@-; )@L21 -> <delete>@-; {@L21 -> <delete>@-; cin@L22 -> <delete>@-; >>@L22 -> <delete>@-; m@L22 -> <delete>@-; <insert>@- -> string@L12; <insert>@- -> b@L12; <insert>@- -> ,@L12; <insert>@- -> h@L12; <insert>@- -> =@L12; <insert>@- -> """"@L12; <insert>@- -> ;@L12; <insert>@- -> getline@L13; <insert>@- -> (@L13; >>@L24 -> ,@L13; d2@L24 -> b@L13; <insert>@- -> )@L13; d@L25 -> b@L14; <insert>@- -> +=@L14; <insert>@- -> "" ""@L14; <insert>@- -> ;@L14; <insert>@- -> for@L15; <insert>@- -> (@L15; <insert>@- -> int@L15; <insert>@- -> j@L15; <insert>@- -> =@L15; <insert>@- -> 0@L15; <insert>@- -> ;@L15; <insert>@- -> j@L15; <insert>@- -> <@L15; <insert>@- -> b@L15; <insert>@- -> .@L15; <insert>@- -> length@L15; <insert>@- -> (@L15; <insert>@- -> )@L15; <insert>@- -> ;@L15; <insert>@- -> j@L15; <insert>@- -> ++@L15; <insert>@- -> )@L15; <insert>@- -> {@L15; <insert>@- -> if@L16; <insert>@- -> (@L16; <insert>@- -> b@L16; d2@L25 -> j@L16; <insert>@- -> ]@L16; <insert>@- -> ==@L16; <insert>@- -> ' '@L16; <insert>@- -> )@L16; <insert>@- -> {@L16; <insert>@- -> int@L17; <insert>@- -> c@L17; <insert>@- -> =@L17; <insert>@- -> stoi@L17; <insert>@- -> (@L17; <insert>@- -> h@L17; <insert>@- -> )@L17; <insert>@- -> ;@L17; <insert>@- -> a@L18; <insert>@- -> [@L18; <insert>@- -> c@L18; maxd@L26 -> h@L19; max@L26 -> """"@L19; (@L26 -> ;@L19; d2@L26 -> }@L20; ,@L26 -> else@L20; maxd@L26 -> h@L21; )@L26 -> +=@L21; <insert>@- -> b@L21; <insert>@- -> [@L21; <insert>@- -> j@L21; <insert>@- -> ]@L21; <insert>@- -> int@L24; <insert>@- -> d@L24; <insert>@- -> =@L24; <insert>@- -> 0@L24; <insert>@- -> ;@L24; <insert>@- -> 100@L25; <insert>@- -> ;@L25; <insert>@- -> i@L25; <insert>@- -> >=@L25; <=@L29 -> --@L25; maxd@L29 -> <delete>@-; ;@L29 -> <delete>@-; i@L29 -> <delete>@-; ++@L29 -> <delete>@-; d@L30 -> a@L26; >@L30 -> >=@L26; sum@L30 -> q@L26; [@L30 -> <delete>@-; 0@L30 -> <delete>@-; ]@L30 -> <delete>@-; sum@L31 -> d@L27; [@L31 -> <delete>@-; 0@L31 -> <delete>@-; ]@L31 -> <delete>@-; <insert>@- -> i@L27; <insert>@- -> ;@L27; <insert>@- -> break@L28; <insert>@- -> ;@L28; <insert>@- -> }@L29; <insert>@- -> }@L30; <insert>@- -> cout@L31; <insert>@- -> <<@L31; [@L31 -> <<@L31; i@L31 -> endl@L31; ]@L31 -> <delete>@-; <insert>@- -> }@L32; <insert>@- -> }@L33",missing_reset,other,The two submissions use substantially different implementations and data representations; the token diff does not isolate one listed category.
+p00705,"  int N, Q;
+  while (cin >> N >> Q, N | Q) {
+    int p_max = 0;
+    vector<int> date(110);
+    for (int i = 0; i < N; i++) {
+      int M;
+      cin >> M;
+      for (int j = 0; j < M; j++) {
+        int d;
+        cin >> d;
+        date[d]++;
+        p_max = max(p_max, date[d]);
+      }
+    }
+    if (p_max < Q) {
+      cout << 0 << endl;
+    } else {
+      for (int i = 0; i < 110; i++) {
+        if (date[i] == p_max) {
+          cout << i << endl;
+          break;
+        }
+      }
+    }
+  }","  int N, Q, M;
+  while (cin >> N >> Q, N | Q) {
+    int d_max, p_max;
+    vector<int> date(110);
+    for (int i = 0; i < N; i++) {
+      p_max = 0;
+      cin >> M;
+      for (int j = 0; j < M; j++) {
+        int d;
+        cin >> d;
+        date[d]++;
+        p_max = max(p_max, date[d]);
+        d_max = max(d, d_max);
+      }
+    }
+    if (p_max < Q) {
+      cout << 0 << endl;
+    } else {
+      for (int i = 0; i < d_max; i++) {
+        if (date[i] == p_max) {
+          cout << i << endl;
+        }
+      }
+    }
+  }
+}","<insert>@- -> ,@L8; <insert>@- -> M@L8; <insert>@- -> d_max@L10; <insert>@- -> ,@L10; =@L10 -> <delete>@-; 0@L10 -> <delete>@-; int@L13 -> p_max@L13; M@L13 -> =@L13; <insert>@- -> 0@L13; <insert>@- -> d_max@L20; <insert>@- -> =@L20; <insert>@- -> max@L20; <insert>@- -> (@L20; <insert>@- -> d@L20; <insert>@- -> ,@L20; <insert>@- -> d_max@L20; <insert>@- -> )@L20; <insert>@- -> ;@L20; 110@L25 -> d_max@L26; break@L28 -> <delete>@-; ;@L28 -> <delete>@-; <insert>@- -> }@L33",missing_reset,missing_reset,"p_max is initialized before the outer loop in the wrong code, but reset inside the outer loop in the correct code; the per-iteration reinitialization is missing."
+p01227,      for (int j = 0; j < n; ++j),"      std::cin >> n;
+      std::cout << 0 << std::endl;",for@L18 -> std@L18; (@L18 -> ::@L18; int@L18 -> cin@L18; j@L18 -> >>@L18; =@L18 -> <delete>@-; 0@L18 -> <delete>@-; ;@L18 -> <delete>@-; j@L18 -> <delete>@-; <@L18 -> <delete>@-; ++@L18 -> std@L19; j@L18 -> ::@L19; )@L18 -> cout@L19; <insert>@- -> <<@L19; <insert>@- -> 0@L19; <insert>@- -> <<@L19; <insert>@- -> std@L19; <insert>@- -> ::@L19; <insert>@- -> endl@L19; <insert>@- -> ;@L19,missing_reset,other,"The loop is replaced by input/output statements; this is a broad control-flow rewrite, not a specific reset/initialization mutation."
+p02235,"int memo[1001][1001];
+
+int solve(int l1, int l2) {
+  if (l1 < 0 or l2 < 0)
+    return 0;
+  if (memo[l1][l2] >= 0)
+    return memo[l1][l2];
+  // cout << s1[l1] << s2[l2] << endl;
+  if (s1[l1] == s2[l2]) {
+    return memo[l1][l2] = solve(l1 - 1, l2 - 1) + 1;
+  }
+  return memo[l1][l2] = max(solve(l1, l2 - 1), solve(l1 - 1, l2));
+}
+int main() {
+  int n;
+  cin >> n;
+  for (int i = 0; i < n; i++) {
+    fill(memo[0], memo[1001], -1);","int memo[100][100];
+
+int solve(int l1, int l2) {
+  if (l1 < 0 or l2 < 0)
+    return 0;
+  if (memo[l1][l2] >= 0)
+    return memo[l1][l2];
+  // cout << s1[l1] << s2[l2] << endl;
+  if (s1[l1] == s2[l2]) {
+    return memo[l1][l2] = solve(l1 - 1, l2 - 1) + 1;
+  }
+  return memo[l1][l2] = max(solve(l1, l2 - 1), solve(l1 - 1, l2));
+}
+int main() {
+  int n;
+  cin >> n;
+  for (int i = 0; i < n; i++) {
+    fill(memo[0], memo[100], -1);",1001@L7 -> 100@L7; 1001@L7 -> 100@L7; 1001@L24 -> 100@L24,missing_reset,array_indexing,The memo table dimensions shrink from 1001 x 1001 to 100 x 100; this is an array-size change.
+p02257,"#include <iostream>
+using namespace std;
+int n, k, t = 0;
+bool prime(int o) {
+  if (o < 2)
+    return false;
+  for (int i = 2; i * i <= o; i++)
+    if (o % i == 0)
+      return false;
+  return true;
+}
+int main() {
+  cin >> n;
+  while (n--) {
+    cin >> k;
+    if (prime(k))
+      t++;
+  }
+  cout << t << endl;
+  return 0;
+}","#include <cmath>
+#include <iostream>
+using namespace std;
+string prime(int a) {
+  for (int j = 0; j < sqrt(a); j++) {
+    if (a % j == 0) {
+      return ""no"";
+    }
+  }
+  return ""yes"";
+}
+int main() {
+  int n;
+  cin >> n;
+  int a[n];
+  for (int i = 0; i < n; i++) {
+    cin >> a[i];
+  }
+  int cnt = 0;","<insert>@- -> #@L1; <insert>@- -> include@L1; <insert>@- -> <@L1; <insert>@- -> cmath@L1; <insert>@- -> >@L1; <insert>@- -> string@L4; <insert>@- -> prime@L4; <insert>@- -> (@L4; n@L3 -> a@L4; ,@L3 -> )@L4; k@L3 -> {@L4; ,@L3 -> for@L5; t@L3 -> (@L5; <insert>@- -> int@L5; <insert>@- -> j@L5; bool@L4 -> j@L5; prime@L4 -> <@L5; <insert>@- -> sqrt@L5; int@L4 -> a@L5; o@L4 -> )@L5; <insert>@- -> ;@L5; <insert>@- -> j@L5; <insert>@- -> ++@L5; o@L5 -> a@L6; <@L5 -> <delete>@-; 2@L5 -> <delete>@-; )@L5 -> <delete>@-; return@L6 -> <delete>@-; false@L6 -> <delete>@-; ;@L6 -> <delete>@-; for@L7 -> <delete>@-; (@L7 -> <delete>@-; int@L7 -> <delete>@-; i@L7 -> <delete>@-; =@L7 -> <delete>@-; 2@L7 -> <delete>@-; ;@L7 -> <delete>@-; i@L7 -> <delete>@-; *@L7 -> <delete>@-; i@L7 -> <delete>@-; <=@L7 -> <delete>@-; o@L7 -> <delete>@-; ;@L7 -> <delete>@-; i@L7 -> <delete>@-; ++@L7 -> <delete>@-; )@L7 -> <delete>@-; if@L8 -> <delete>@-; (@L8 -> <delete>@-; o@L8 -> <delete>@-; i@L8 -> j@L6; <insert>@- -> {@L6; false@L9 -> ""no""@L7; <insert>@- -> }@L8; <insert>@- -> }@L9; true@L10 -> ""yes""@L10; <insert>@- -> int@L13; <insert>@- -> n@L13; <insert>@- -> ;@L13; while@L14 -> int@L15; <insert>@- -> a@L15; <insert>@- -> [@L15; <insert>@- -> n@L15; <insert>@- -> ]@L15; <insert>@- -> ;@L15; <insert>@- -> for@L16; <insert>@- -> int@L16; <insert>@- -> i@L16; <insert>@- -> =@L16; <insert>@- -> 0@L16; <insert>@- -> ;@L16; <insert>@- -> i@L16; <insert>@- -> <@L16; --@L14 -> ;@L16; <insert>@- -> i@L16; <insert>@- -> ++@L16; k@L15 -> a@L17; ;@L15 -> [@L17; if@L16 -> i@L17; (@L16 -> ]@L17; prime@L16 -> <delete>@-; (@L16 -> <delete>@-; k@L16 -> <delete>@-; )@L16 -> <delete>@-; )@L16 -> <delete>@-; t@L17 -> <delete>@-; ++@L17 -> <delete>@-; cout@L19 -> int@L19; <<@L19 -> cnt@L19; t@L19 -> =@L19; <<@L19 -> <delete>@-; endl@L19 -> <delete>@-; ;@L19 -> <delete>@-; return@L20 -> <delete>@-; }@L21 -> <delete>@-",missing_reset,other,The primality-checking functions and overall main logic are substantially different; no single listed mutation category is isolated.
+p02268,"#include <cstdio>
+#include <iostream>
+using namespace std;
+const int N = 1e6 + 10;
+int a[N], n;
+int binarysearch(int key) {
+  int left = 0;
+  int right = n;
+  int mid;
+  while (left < right) {
+    mid = (left + right) / 2;
+    if (key == a[mid])
+      return 1;
+    if (key > a[mid])
+      left = mid + 1;
+    else if (key < a[mid])
+      right = mid;
+  }
+  return 0;
+}
+int main() {
+  int i, q, key, sum = 0;
+  cin >> n;
+  for (i = 0; i < n; i++)","#include <stdio.h>
+#include <string.h>
+int a[100010];
+int b[100010];
+int c[100010];
+int d[100010];
+int main() {
+  int t, n;
+  while (~scanf(""%d"", &t)) {
+    memset(c, 0, sizeof(c));
+
+    for (int i = 0; i < t; i++) {
+      scanf(""%d"", &a[i]);
+      c[a[i]]++;
+    }
+    scanf(""%d"", &n);
+    int l = 0;
+    for (int i = 0; i < n; i++) {
+      scanf(""%d"", &b[i]);
+      if (c[b[i]] != 0)
+        d[l++] = b[i];
+    }
+    printf(""%d\\n"", l);
+  }
+}","cstdio@L1 -> stdio@L1; <insert>@- -> .@L1; <insert>@- -> h@L1; iostream@L2 -> string@L2; <insert>@- -> .@L2; <insert>@- -> h@L2; using@L3 -> <delete>@-; namespace@L3 -> <delete>@-; std@L3 -> <delete>@-; ;@L3 -> <delete>@-; const@L4 -> <delete>@-; int@L4 -> <delete>@-; N@L4 -> <delete>@-; =@L4 -> <delete>@-; 1e6@L4 -> <delete>@-; +@L4 -> <delete>@-; 10@L4 -> <delete>@-; ;@L4 -> <delete>@-; N@L5 -> 100010@L3; ,@L5 -> <delete>@-; n@L5 -> <delete>@-; binarysearch@L6 -> b@L4; (@L6 -> [@L4; int@L6 -> 100010@L4; key@L6 -> ]@L4; )@L6 -> <delete>@-; {@L6 -> <delete>@-; int@L7 -> <delete>@-; left@L7 -> <delete>@-; =@L7 -> <delete>@-; 0@L7 -> <delete>@-; right@L8 -> c@L5; =@L8 -> [@L5; n@L8 -> 100010@L5; <insert>@- -> ]@L5; mid@L9 -> d@L6; <insert>@- -> [@L6; <insert>@- -> 100010@L6; <insert>@- -> ]@L6; while@L10 -> <delete>@-; (@L10 -> <delete>@-; left@L10 -> <delete>@-; <@L10 -> <delete>@-; right@L10 -> <delete>@-; )@L10 -> <delete>@-; {@L10 -> <delete>@-; mid@L11 -> <delete>@-; =@L11 -> <delete>@-; (@L11 -> <delete>@-; left@L11 -> <delete>@-; +@L11 -> <delete>@-; right@L11 -> <delete>@-; )@L11 -> <delete>@-; /@L11 -> <delete>@-; 2@L11 -> <delete>@-; ;@L11 -> <delete>@-; if@L12 -> <delete>@-; (@L12 -> <delete>@-; key@L12 -> <delete>@-; ==@L12 -> <delete>@-; a@L12 -> <delete>@-; [@L12 -> <delete>@-; mid@L12 -> <delete>@-; ]@L12 -> <delete>@-; )@L12 -> <delete>@-; return@L13 -> <delete>@-; 1@L13 -> <delete>@-; ;@L13 -> <delete>@-; if@L14 -> <delete>@-; (@L14 -> <delete>@-; key@L14 -> <delete>@-; >@L14 -> <delete>@-; a@L14 -> <delete>@-; [@L14 -> <delete>@-; mid@L14 -> <delete>@-; ]@L14 -> <delete>@-; )@L14 -> <delete>@-; left@L15 -> <delete>@-; =@L15 -> <delete>@-; mid@L15 -> <delete>@-; +@L15 -> <delete>@-; 1@L15 -> <delete>@-; ;@L15 -> <delete>@-; else@L16 -> <delete>@-; if@L16 -> <delete>@-; (@L16 -> <delete>@-; key@L16 -> <delete>@-; <@L16 -> <delete>@-; a@L16 -> <delete>@-; [@L16 -> <delete>@-; mid@L16 -> <delete>@-; ]@L16 -> <delete>@-; )@L16 -> <delete>@-; right@L17 -> <delete>@-; =@L17 -> <delete>@-; mid@L17 -> <delete>@-; ;@L17 -> <delete>@-; }@L18 -> <delete>@-; return@L19 -> <delete>@-; 0@L19 -> <delete>@-; ;@L19 -> <delete>@-; }@L20 -> <delete>@-; <insert>@- -> t@L8; <insert>@- -> ,@L8; <insert>@- -> n@L8; <insert>@- -> ;@L8; <insert>@- -> while@L9; <insert>@- -> (@L9; <insert>@- -> ~@L9; <insert>@- -> scanf@L9; <insert>@- -> (@L9; <insert>@- -> ""%d""@L9; <insert>@- -> ,@L9; <insert>@- -> &@L9; <insert>@- -> t@L9; <insert>@- -> )@L9; <insert>@- -> )@L9; <insert>@- -> {@L9; <insert>@- -> memset@L10; <insert>@- -> (@L10; <insert>@- -> c@L10; <insert>@- -> ,@L10; <insert>@- -> 0@L10; <insert>@- -> ,@L10; <insert>@- -> sizeof@L10; <insert>@- -> (@L10; <insert>@- -> c@L10; <insert>@- -> )@L10; <insert>@- -> )@L10; <insert>@- -> ;@L10; <insert>@- -> for@L12; <insert>@- -> (@L12; <insert>@- -> int@L12; ,@L22 -> <delete>@-; q@L22 -> <delete>@-; ,@L22 -> <delete>@-; key@L22 -> <delete>@-; ,@L22 -> <delete>@-; sum@L22 -> <delete>@-; cin@L23 -> i@L12; >>@L23 -> <@L12; <insert>@- -> t@L12; <insert>@- -> ;@L12; <insert>@- -> i@L12; <insert>@- -> ++@L12; <insert>@- -> )@L12; <insert>@- -> {@L12; <insert>@- -> scanf@L13; <insert>@- -> (@L13; <insert>@- -> ""%d""@L13; <insert>@- -> ,@L13; <insert>@- -> &@L13; <insert>@- -> a@L13; <insert>@- -> [@L13; <insert>@- -> i@L13; <insert>@- -> ]@L13; <insert>@- -> )@L13; <insert>@- -> ;@L13; <insert>@- -> c@L14; <insert>@- -> [@L14; <insert>@- -> a@L14; <insert>@- -> [@L14; <insert>@- -> i@L14; <insert>@- -> ]@L14; <insert>@- -> ]@L14; <insert>@- -> ++@L14; <insert>@- -> ;@L14; <insert>@- -> }@L15; <insert>@- -> scanf@L16; <insert>@- -> (@L16; <insert>@- -> ""%d""@L16; <insert>@- -> ,@L16; <insert>@- -> &@L16; <insert>@- -> )@L16; <insert>@- -> ;@L16; <insert>@- -> int@L17; <insert>@- -> l@L17; <insert>@- -> =@L17; <insert>@- -> 0@L17; <insert>@- -> int@L18; <insert>@- -> {@L18; <insert>@- -> scanf@L19; <insert>@- -> (@L19; <insert>@- -> ""%d""@L19; <insert>@- -> ,@L19; <insert>@- -> &@L19; <insert>@- -> b@L19; <insert>@- -> [@L19; <insert>@- -> i@L19; <insert>@- -> ]@L19; <insert>@- -> )@L19; <insert>@- -> ;@L19; <insert>@- -> if@L20; <insert>@- -> (@L20; <insert>@- -> c@L20; <insert>@- -> [@L20; <insert>@- -> b@L20; <insert>@- -> [@L20; <insert>@- -> i@L20; <insert>@- -> ]@L20; <insert>@- -> ]@L20; <insert>@- -> !=@L20; <insert>@- -> 0@L20; <insert>@- -> )@L20; <insert>@- -> d@L21; <insert>@- -> [@L21; <insert>@- -> l@L21; <insert>@- -> ++@L21; <insert>@- -> ]@L21; <insert>@- -> =@L21; <insert>@- -> b@L21; <insert>@- -> [@L21; <insert>@- -> i@L21; <insert>@- -> ]@L21; <insert>@- -> ;@L21; <insert>@- -> }@L22; <insert>@- -> printf@L23; <insert>@- -> (@L23; <insert>@- -> ""%d\\n""@L23; <insert>@- -> ,@L23; <insert>@- -> l@L23; <insert>@- -> )@L23; <insert>@- -> ;@L23; <insert>@- -> }@L24; <insert>@- -> }@L25",missing_reset,other,The two programs implement different approaches (binary search versus frequency/intersection counting); the diff is a broad rewrite.
+p02268,"#include <bits/stdc++.h>
+using namespace std;
+int a[100005];
+int n, q;
+int main() {
+  //	freopen(""a.txt"",""r"",stdin);
+  cin >> n;
+  for (int i = 0; i < n; i++)
+    cin >> a[i];
+  //	sort(a,a+n);
+  cin >> q;
+  int res = 0, number;
+  for (int i = 0; i < q; i++) {
+    cin >> number;
+    if (*lower_bound(a, a + n, number) == number)
+      res++;
+  }
+  cout << res << endl;
+  return 0;","#include <cstdio>
+#include <iostream>
+using namespace std;
+int a[10010];
+int main() {
+  int n, m, h = 0, b;
+  scanf(""%d"", &n);
+  for (int i = 0; i < n; i++)
+    scanf(""%d"", &a[i]);
+  scanf(""%d"", &m);
+  for (int i = 0; i < m; i++) {
+    scanf(""%d"", &b);
+    for (int j = 0; j < n; j++)
+      if (b == a[j]) {
+        h++;
+        break;
+      }
+  }","bits@L1 -> cstdio@L1; /@L1 -> >@L1; stdc@L1 -> #@L2; ++@L1 -> include@L2; .@L1 -> <@L2; h@L1 -> iostream@L2; 100005@L3 -> 10010@L4; ;@L3 -> <delete>@-; int@L4 -> <delete>@-; n@L4 -> <delete>@-; ,@L4 -> <delete>@-; q@L4 -> <delete>@-; cin@L7 -> int@L6; >>@L7 -> <delete>@-; <insert>@- -> ,@L6; <insert>@- -> m@L6; <insert>@- -> ,@L6; <insert>@- -> h@L6; <insert>@- -> =@L6; <insert>@- -> 0@L6; <insert>@- -> ,@L6; <insert>@- -> b@L6; <insert>@- -> ;@L6; <insert>@- -> scanf@L7; <insert>@- -> (@L7; <insert>@- -> ""%d""@L7; <insert>@- -> ,@L7; <insert>@- -> &@L7; <insert>@- -> n@L7; <insert>@- -> )@L7; cin@L9 -> scanf@L9; >>@L9 -> (@L9; <insert>@- -> ""%d""@L9; <insert>@- -> ,@L9; <insert>@- -> &@L9; <insert>@- -> )@L9; cin@L11 -> scanf@L10; >>@L11 -> (@L10; q@L11 -> ""%d""@L10; ;@L11 -> <delete>@-; int@L12 -> <delete>@-; res@L12 -> <delete>@-; =@L12 -> <delete>@-; 0@L12 -> <delete>@-; number@L12 -> &@L10; <insert>@- -> m@L10; <insert>@- -> )@L10; q@L13 -> m@L11; cin@L14 -> scanf@L12; >>@L14 -> (@L12; number@L14 -> ""%d""@L12; <insert>@- -> ,@L12; <insert>@- -> &@L12; <insert>@- -> b@L12; <insert>@- -> )@L12; <insert>@- -> for@L13; <insert>@- -> (@L13; <insert>@- -> int@L13; <insert>@- -> j@L13; <insert>@- -> =@L13; <insert>@- -> 0@L13; <insert>@- -> ;@L13; <insert>@- -> j@L13; <insert>@- -> <@L13; <insert>@- -> n@L13; <insert>@- -> ;@L13; <insert>@- -> j@L13; <insert>@- -> ++@L13; <insert>@- -> )@L13; *@L15 -> b@L14; lower_bound@L15 -> ==@L14; (@L15 -> <delete>@-; ,@L15 -> [@L14; a@L15 -> j@L14; +@L15 -> ]@L14; n@L15 -> <delete>@-; ,@L15 -> <delete>@-; number@L15 -> <delete>@-; ==@L15 -> {@L14; number@L15 -> h@L15; )@L15 -> <delete>@-; res@L16 -> <delete>@-; <insert>@- -> break@L16; <insert>@- -> ;@L16; cout@L18 -> }@L18; <<@L18 -> <delete>@-; res@L18 -> <delete>@-; <<@L18 -> <delete>@-; endl@L18 -> <delete>@-; ;@L18 -> <delete>@-; return@L19 -> <delete>@-; 0@L19 -> <delete>@-; ;@L19 -> <delete>@-",missing_reset,other,The two programs implement different approaches (lower_bound versus nested-loop membership checks) and have different input/output structures; no single listed category is isolated.

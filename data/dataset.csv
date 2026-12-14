@@ -1,5 +1,281 @@
 id,problem_id,parent,category,operator,line,failure_rate,code,split
-m000001,array_max,data/correct/array_max/sol_01.cpp,incorrect_operator,swap_relational_direction,10,1.0,"#include <bits/stdc++.h>
+m000001,array_max,data/correct/array_max/sol_01.cpp,array_indexing,shrink_container_size,8,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n / 2);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000002,array_max,data/correct/array_max/sol_01.cpp,array_indexing,change_index_variable,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[maxi]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000003,array_max,data/correct/array_max/sol_01.cpp,array_indexing,constant_index,17,0.5333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[n - 1]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000004,array_max,data/correct/array_max/sol_01.cpp,array_indexing,scale_index,17,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i / 2]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000005,array_max,data/correct/array_max/sol_01.cpp,array_indexing,constant_index,11,0.6333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n - 1];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000006,array_max,data/correct/array_max/sol_01.cpp,array_indexing,scale_index,11,0.5,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i / 2];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000007,array_max,data/correct/array_max/sol_01.cpp,array_indexing,constant_index,11,0.6333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[0];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000008,array_max,data/correct/array_max/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000009,array_max,data/correct/array_max/sol_01.cpp,array_indexing,scale_index,11,0.8666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[2 * i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000010,array_max,data/correct/array_max/sol_01.cpp,array_indexing,change_index_variable,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[n]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000011,array_max,data/correct/array_max/sol_01.cpp,array_indexing,constant_index,17,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[0]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000012,array_max,data/correct/array_max/sol_01.cpp,array_indexing,scale_index,17,0.8666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[2 * i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000013,array_max,data/correct/array_max/sol_01.cpp,incorrect_operator,swap_relational_direction,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -21,8 +297,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000002,array_max,data/correct/array_max/sol_01.cpp,incorrect_operator,swap_relational_direction,16,1.0,"#include <bits/stdc++.h>
+}",val
+m000014,array_max,data/correct/array_max/sol_01.cpp,incorrect_operator,swap_relational_direction,16,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -44,8 +320,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000003,array_max,data/correct/array_max/sol_01.cpp,incorrect_operator,swap_min_max,17,1.0,"#include <bits/stdc++.h>
+}",val
+m000015,array_max,data/correct/array_max/sol_01.cpp,incorrect_operator,swap_min_max,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -67,8 +343,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000004,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+}",val
+m000016,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,10,0.4666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -77,8 +353,8 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i - 1];
+    for (int i = 0; i < (n - 1); i++) {
+        cin >> arr[i];
     }
 
     int maxi = INT_MIN;
@@ -90,8 +366,31 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000005,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
+}",val
+m000017,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,16,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < (n + 1); i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000018,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -113,8 +412,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000006,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
+}",val
+m000019,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -136,8 +435,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000007,array_max,data/correct/array_max/sol_01.cpp,off_by_one,flip_boundary,16,1.0,"#include <bits/stdc++.h>
+}",val
+m000020,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_start,10,0.4666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -146,30 +445,30 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 1; i < n; i++) {
         cin >> arr[i];
     }
 
     int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000021,array_max,data/correct/array_max/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
 
     for (int i = 0; i <= n; i++) {
-        maxi = max(maxi, arr[i]);
-    }
-
-    cout << maxi;
-
-    return 0;
-}",train
-m000008,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_start,10,0.54,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 1; i < n; i++) {
         cin >> arr[i];
     }
 
@@ -182,54 +481,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000009,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_start,16,0.35,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-
-    for (int i = 1; i < n; i++) {
-        maxi = max(maxi, arr[i]);
-    }
-
-    cout << maxi;
-
-    return 0;
-}",train
-m000010,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,10,0.54,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < (n - 1); i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        maxi = max(maxi, arr[i]);
-    }
-
-    cout << maxi;
-
-    return 0;
-}",train
-m000011,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+}",val
+m000022,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -251,8 +504,8 @@ int main() {
     cout << maxi;
 
     return 0;
-}",train
-m000012,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,16,0.49,"#include <bits/stdc++.h>
+}",val
+m000023,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -262,43 +515,20 @@ int main() {
     vector<int> arr(n);
 
     for (int i = 0; i < n; i++) {
-        cin >> arr[i];
+        cin >> arr[i - 1];
     }
 
     int maxi = INT_MIN;
-
-    for (int i = 0; i < (n - 1); i++) {
-        maxi = max(maxi, arr[i]);
-    }
-
-    cout << maxi;
-
-    return 0;
-}",train
-m000013,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,16,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
 
     for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-
-    for (int i = 0; i < (n + 1); i++) {
         maxi = max(maxi, arr[i]);
     }
 
     cout << maxi;
 
     return 0;
-}",train
-m000014,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+}",val
+m000024,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -320,8 +550,458 @@ int main() {
     cout << maxi;
 
     return 0;
+}",val
+m000025,array_max,data/correct/array_max/sol_01.cpp,off_by_one,flip_boundary,16,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i <= n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000026,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_bound,16,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < (n - 1); i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000027,array_max,data/correct/array_max/sol_01.cpp,off_by_one,shift_loop_start,16,0.3333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 1; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000028,array_max,data/correct/array_max/sol_01.cpp,wrong_variable,swap_variable,17,0.6666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(i, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000029,array_max,data/correct/array_max/sol_01.cpp,wrong_variable,swap_variable,17,0.6666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(n, arr[i]);
+    }
+
+    cout << maxi;
+
+    return 0;
+}",val
+m000030,array_max,data/correct/array_max/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        maxi = max(maxi, arr[i]);
+    }
+
+    cout << n;
+
+    return 0;
+}",val
+m000031,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,shrink_container_size,9,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n / 2);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
 }",train
-m000015,count_greater,data/correct/count_greater/sol_01.cpp,incorrect_operator,swap_relational_direction,11,0.69,"#include <bits/stdc++.h>
+m000032,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[n] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000033,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,scale_index,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[2 * i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000034,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,constant_index,18,0.7,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[n - 1] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000035,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,change_index_variable,12,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000036,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,scale_index,12,0.5666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i / 2];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000037,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,scale_index,12,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[2 * i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000038,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,constant_index,12,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[0];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000039,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,constant_index,12,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n - 1];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000040,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,scale_index,18,0.5333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i / 2] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000041,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,change_index_variable,18,0.5666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[count] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000042,count_greater,data/correct/count_greater/sol_01.cpp,array_indexing,constant_index,18,0.7,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[0] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000043,count_greater,data/correct/count_greater/sol_01.cpp,incorrect_operator,swap_relational_direction,11,0.7,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -347,7 +1027,7 @@ int main() {
 
     return 0;
 }",train
-m000016,count_greater,data/correct/count_greater/sol_01.cpp,incorrect_operator,swap_relational_direction,17,0.72,"#include <bits/stdc++.h>
+m000044,count_greater,data/correct/count_greater/sol_01.cpp,incorrect_operator,swap_relational_direction,17,0.8,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -373,7 +1053,7 @@ int main() {
 
     return 0;
 }",train
-m000017,count_greater,data/correct/count_greater/sol_01.cpp,incorrect_operator,swap_relational_direction,18,0.88,"#include <bits/stdc++.h>
+m000045,count_greater,data/correct/count_greater/sol_01.cpp,incorrect_operator,swap_relational_direction,18,0.9333333333333333,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -399,7 +1079,7 @@ int main() {
 
     return 0;
 }",train
-m000018,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,12,1.0,"#include <bits/stdc++.h>
+m000046,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -408,92 +1088,14 @@ int main() {
     cin >> n >> x;
 
     vector<long long> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i + 1];
-    }
-
-    int count = 0;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > x) {
-            count++;
-        }
-    }
-
-    cout << count << '\n';
-
-    return 0;
-}",train
-m000019,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,12,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    long long x;
-    cin >> n >> x;
-
-    vector<long long> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i - 1];
-    }
-
-    int count = 0;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > x) {
-            count++;
-        }
-    }
-
-    cout << count << '\n';
-
-    return 0;
-}",train
-m000020,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    long long x;
-    cin >> n >> x;
-
-    vector<long long> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int count = 0;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i - 1] > x) {
-            count++;
-        }
-    }
-
-    cout << count << '\n';
-
-    return 0;
-}",train
-m000021,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    long long x;
-    cin >> n >> x;
-
-    vector<long long> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int count = 0;
 
     for (int i = 0; i <= n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
         if (arr[i] > x) {
             count++;
         }
@@ -503,7 +1105,59 @@ int main() {
 
     return 0;
 }",train
-m000022,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,flip_boundary,18,0.56,"#include <bits/stdc++.h>
+m000047,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,17,0.5,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < (n - 1); i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000048,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i + 1] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000049,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,flip_boundary,18,0.6666666666666666,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -529,33 +1183,7 @@ int main() {
 
     return 0;
 }",train
-m000023,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_start,11,0.3,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    long long x;
-    cin >> n >> x;
-
-    vector<long long> arr(n);
-
-    for (int i = 1; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int count = 0;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > x) {
-            count++;
-        }
-    }
-
-    cout << count << '\n';
-
-    return 0;
-}",train
-m000024,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_start,17,0.32,"#include <bits/stdc++.h>
+m000050,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -571,8 +1199,8 @@ int main() {
 
     int count = 0;
 
-    for (int i = 1; i < n; i++) {
-        if (arr[i] > x) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i - 1] > x) {
             count++;
         }
     }
@@ -581,7 +1209,7 @@ int main() {
 
     return 0;
 }",train
-m000025,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,11,0.3,"#include <bits/stdc++.h>
+m000051,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,11,0.3,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -607,7 +1235,111 @@ int main() {
 
     return 0;
 }",train
-m000026,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,17,0.47,"#include <bits/stdc++.h>
+m000052,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_start,11,0.3,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 1; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000053,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < (n + 1); i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000054,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,12,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i + 1];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000055,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_index,12,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i - 1];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000056,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -623,7 +1355,7 @@ int main() {
 
     int count = 0;
 
-    for (int i = 0; i < (n - 1); i++) {
+    for (int i = 0; i <= n; i++) {
         if (arr[i] > x) {
             count++;
         }
@@ -633,7 +1365,7 @@ int main() {
 
     return 0;
 }",train
-m000027,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
+m000057,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -659,14 +1391,66 @@ int main() {
 
     return 0;
 }",train
-m000028,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,18,0.5666666666666667,"#include <bits/stdc++.h>
+m000058,count_greater,data/correct/count_greater/sol_01.cpp,off_by_one,shift_loop_start,17,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << count << '\n';
+
+    return 0;
+}",train
+m000059,count_greater,data/correct/count_greater/sol_01.cpp,wrong_variable,swap_variable,23,0.9,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    long long x;
+    cin >> n >> x;
+
+    vector<long long> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > x) {
+            count++;
+        }
+    }
+
+    cout << n << '\n';
+
+    return 0;
+}",train
+m000060,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,shrink_container_size,8,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
     int n;
     cin >> n;
 
-    vector<int> arr(n);
+    vector<int> arr(n / 2);
 
     for (int i = 0; i < n; i++) {
         cin >> arr[i];
@@ -676,7 +1460,7 @@ int main() {
     int index = -1;
 
     for (int i = 0; i < n; i++) {
-        if (arr[0] < mini) {
+        if (arr[i] < mini) {
             mini = arr[i];
             index = i + 1;
         }
@@ -685,8 +1469,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000029,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,18,0.26666666666666666,"#include <bits/stdc++.h>
+}",val
+m000061,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,18,0.26666666666666666,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -712,62 +1496,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000030,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,18,0.9333333333333333,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[2 * i] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000031,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,18,0.36666666666666664,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i / 2] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000032,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,19,1.0,"#include <bits/stdc++.h>
+}",val
+m000062,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,19,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -793,8 +1523,35 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000033,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,19,0.23333333333333334,"#include <bits/stdc++.h>
+}",val
+m000063,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,19,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[n];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000064,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,19,0.23333333333333334,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -820,89 +1577,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000034,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,19,0.6333333333333333,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[n - 1];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000035,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,19,0.4666666666666667,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[2 * i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000036,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[n];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000037,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,19,0.23333333333333334,"#include <bits/stdc++.h>
+}",val
+m000065,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,19,0.23333333333333334,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -928,8 +1604,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000038,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,11,0.7,"#include <bits/stdc++.h>
+}",val
+m000066,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,19,0.6333333333333333,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -939,7 +1615,7 @@ int main() {
     vector<int> arr(n);
 
     for (int i = 0; i < n; i++) {
-        cin >> arr[0];
+        cin >> arr[i];
     }
 
     int mini = INT_MAX;
@@ -947,7 +1623,7 @@ int main() {
 
     for (int i = 0; i < n; i++) {
         if (arr[i] < mini) {
-            mini = arr[i];
+            mini = arr[n - 1];
             index = i + 1;
         }
     }
@@ -955,8 +1631,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000039,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,11,0.5333333333333333,"#include <bits/stdc++.h>
+}",val
+m000067,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,11,0.5333333333333333,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -982,8 +1658,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000040,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,11,0.9333333333333333,"#include <bits/stdc++.h>
+}",val
+m000068,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,11,0.7,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -993,7 +1669,7 @@ int main() {
     vector<int> arr(n);
 
     for (int i = 0; i < n; i++) {
-        cin >> arr[2 * i];
+        cin >> arr[0];
     }
 
     int mini = INT_MAX;
@@ -1009,8 +1685,35 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000041,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,11,0.7333333333333333,"#include <bits/stdc++.h>
+}",val
+m000069,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000070,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,11,0.7333333333333333,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1036,35 +1739,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000042,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[index] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000043,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
+}",val
+m000071,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1090,8 +1766,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000044,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
+}",val
+m000072,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,constant_index,18,0.5666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1108,7 +1784,7 @@ int main() {
     int index = -1;
 
     for (int i = 0; i < n; i++) {
-        if (arr[n] < mini) {
+        if (arr[0] < mini) {
             mini = arr[i];
             index = i + 1;
         }
@@ -1117,8 +1793,62 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000045,first_min_index,data/correct/first_min_index/sol_01.cpp,incorrect_operator,swap_relational_direction,10,0.5666666666666667,"#include <bits/stdc++.h>
+}",val
+m000073,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,18,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i / 2] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000074,first_min_index,data/correct/first_min_index/sol_01.cpp,array_indexing,scale_index,18,0.9333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[2 * i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000075,first_min_index,data/correct/first_min_index/sol_01.cpp,incorrect_operator,swap_relational_direction,10,0.5666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1144,8 +1874,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000046,first_min_index,data/correct/first_min_index/sol_01.cpp,incorrect_operator,swap_relational_direction,17,1.0,"#include <bits/stdc++.h>
+}",val
+m000076,first_min_index,data/correct/first_min_index/sol_01.cpp,incorrect_operator,swap_relational_direction,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1171,8 +1901,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000047,first_min_index,data/correct/first_min_index/sol_01.cpp,incorrect_operator,swap_relational_direction,18,1.0,"#include <bits/stdc++.h>
+}",val
+m000077,first_min_index,data/correct/first_min_index/sol_01.cpp,incorrect_operator,swap_relational_direction,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1198,8 +1928,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000048,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
+}",val
+m000078,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1208,7 +1938,7 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i <= n; i++) {
+    for (int i = 0; i < (n + 1); i++) {
         cin >> arr[i];
     }
 
@@ -1225,89 +1955,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000049,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i + 1];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000050,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i - 1];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000051,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i + 1] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000052,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
+}",val
+m000079,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1333,8 +1982,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000053,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,19,0.8,"#include <bits/stdc++.h>
+}",val
+m000080,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1351,61 +2000,7 @@ int main() {
     int index = -1;
 
     for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[i + 1];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000054,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,19,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[i - 1];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000055,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i <= n; i++) {
-        if (arr[i] < mini) {
+        if (arr[i + 1] < mini) {
             mini = arr[i];
             index = i + 1;
         }
@@ -1414,8 +2009,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000056,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,flip_boundary,18,0.16666666666666666,"#include <bits/stdc++.h>
+}",val
+m000081,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,flip_boundary,18,0.16666666666666666,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1441,35 +2036,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000057,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_start,10,0.7666666666666667,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 1; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int mini = INT_MAX;
-    int index = -1;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] < mini) {
-            mini = arr[i];
-            index = i + 1;
-        }
-    }
-
-    cout << index << '\n';
-
-    return 0;
-}",train
-m000058,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_start,17,0.43333333333333335,"#include <bits/stdc++.h>
+}",val
+m000082,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,19,0.8,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1485,9 +2053,9 @@ int main() {
     int mini = INT_MAX;
     int index = -1;
 
-    for (int i = 1; i < n; i++) {
+    for (int i = 0; i < n; i++) {
         if (arr[i] < mini) {
-            mini = arr[i];
+            mini = arr[i + 1];
             index = i + 1;
         }
     }
@@ -1495,8 +2063,35 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000059,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,10,0.23333333333333334,"#include <bits/stdc++.h>
+}",val
+m000083,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,19,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i - 1];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000084,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,10,0.23333333333333334,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1522,8 +2117,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000060,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+}",val
+m000085,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1532,7 +2127,7 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < (n + 1); i++) {
+    for (int i = 0; i <= n; i++) {
         cin >> arr[i];
     }
 
@@ -1549,8 +2144,116 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000061,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,17,0.26666666666666666,"#include <bits/stdc++.h>
+}",val
+m000086,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i + 1];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000087,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i - 1];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000088,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < (n + 1); i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000089,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_start,17,0.43333333333333335,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000090,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,17,0.26666666666666666,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1576,8 +2279,8 @@ int main() {
     cout << index << '\n';
 
     return 0;
-}",train
-m000062,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
+}",val
+m000091,first_min_index,data/correct/first_min_index/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1593,7 +2296,7 @@ int main() {
     int mini = INT_MAX;
     int index = -1;
 
-    for (int i = 0; i < (n + 1); i++) {
+    for (int i = 0; i <= n; i++) {
         if (arr[i] < mini) {
             mini = arr[i];
             index = i + 1;
@@ -1603,8 +2306,1355 @@ int main() {
     cout << index << '\n';
 
     return 0;
+}",val
+m000092,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,18,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < index) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000093,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,18,0.7666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < i) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000094,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,18,0.7666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < n) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000095,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = n + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000096,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = mini + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000097,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = index + 1;
+        }
+    }
+
+    cout << index << '\n';
+
+    return 0;
+}",val
+m000098,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,24,0.7333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << n << '\n';
+
+    return 0;
+}",val
+m000099,first_min_index,data/correct/first_min_index/sol_01.cpp,wrong_variable,swap_variable,24,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int mini = INT_MAX;
+    int index = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < mini) {
+            mini = arr[i];
+            index = i + 1;
+        }
+    }
+
+    cout << mini << '\n';
+
+    return 0;
+}",val
+m000100,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,shrink_container_size,8,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n / 2);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
 }",train
-m000063,palindrome_check,data/correct/palindrome_check/sol_01.cpp,incorrect_operator,swap_relational_direction,13,0.47,"#include <bits/stdc++.h>
+m000101,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,constant_index,18,0.43333333333333335,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[0] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000102,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,constant_index,18,0.3,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[n - 1];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000103,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,constant_index,18,0.43333333333333335,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[n - 1] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000104,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,scale_index,18,0.26666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j / 2];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000105,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,change_index_variable,18,0.26666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[i];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000106,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,scale_index,11,0.6333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i / 2];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000107,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,constant_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[n - 1];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000108,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[n];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000109,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,scale_index,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[2 * j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000110,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,scale_index,18,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[2 * i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000111,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[n];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000112,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,change_index_variable,18,0.26666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[j] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000113,max_pair_product,data/correct/max_pair_product/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[n] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000114,max_pair_product,data/correct/max_pair_product/sol_01.cpp,incorrect_operator,swap_relational_direction,10,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i > n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000115,max_pair_product,data/correct/max_pair_product/sol_01.cpp,incorrect_operator,swap_relational_direction,16,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i > n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000116,max_pair_product,data/correct/max_pair_product/sol_01.cpp,incorrect_operator,swap_relational_direction,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j > n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000117,max_pair_product,data/correct/max_pair_product/sol_01.cpp,incorrect_operator,swap_arithmetic_mul_div,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] / a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000118,max_pair_product,data/correct/max_pair_product/sol_01.cpp,incorrect_operator,swap_relational_direction,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p < best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000119,max_pair_product,data/correct/max_pair_product/sol_01.cpp,integer_overflow,narrow_decl_type,14,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    int best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000120,max_pair_product,data/correct/max_pair_product/sol_01.cpp,integer_overflow,drop_ll_cast,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000121,max_pair_product,data/correct/max_pair_product/sol_01.cpp,integer_overflow,narrow_decl_type,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            int p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000122,max_pair_product,data/correct/max_pair_product/sol_01.cpp,integer_overflow,narrow_cast_type,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (int)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000123,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < (n + 1); i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000124,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_index,18,0.26666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j - 1];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000125,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j + 1];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000126,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_index,18,0.26666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i + 1] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000127,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i - 1] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000128,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_loop_bound,10,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < (n - 1); i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000129,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_loop_start,10,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 1; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000130,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i - 1];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000131,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i + 1];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000132,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_loop_start,16,0.26666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 1; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000133,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < (n + 1); j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000134,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j <= n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000135,max_pair_product,data/correct/max_pair_product/sol_01.cpp,off_by_one,shift_loop_bound,17,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < (n - 1); j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000136,max_pair_product,data/correct/max_pair_product/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > p) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000137,max_pair_product,data/correct/max_pair_product/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (best > best) {
+                best = p;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000138,max_pair_product,data/correct/max_pair_product/sol_01.cpp,wrong_variable,swap_variable,21,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            long long p = (long long)a[i] * a[j];
+
+            if (p > best) {
+                best = best;
+            }
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}",train
+m000139,palindrome_check,data/correct/palindrome_check/sol_01.cpp,incorrect_operator,swap_relational_direction,13,0.4666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1634,8 +3684,8 @@ int main() {
     }
 
     return 0;
-}",val
-m000064,palindrome_check,data/correct/palindrome_check/sol_01.cpp,incorrect_operator,swap_equality,14,0.54,"#include <bits/stdc++.h>
+}",train
+m000140,palindrome_check,data/correct/palindrome_check/sol_01.cpp,incorrect_operator,swap_equality,14,0.4666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1665,8 +3715,8 @@ int main() {
     }
 
     return 0;
-}",val
-m000065,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_loop_bound,13,0.12,"#include <bits/stdc++.h>
+}",train
+m000141,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_loop_bound,13,0.1,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1696,39 +3746,8 @@ int main() {
     }
 
     return 0;
-}",val
-m000066,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.49,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    string s;
-    cin >> s;
-
-    int left = 0;
-    int right = s.size() - 1;
-
-    bool isPalindrome = true;
-
-    while (left < right) {
-        if (s[left + 1] != s[right]) {
-            isPalindrome = false;
-            break;
-        }
-
-        left++;
-        right--;
-    }
-
-    if (isPalindrome) {
-        cout << ""YES"" << '\n';
-    }
-    else {
-        cout << ""NO"" << '\n';
-    }
-
-    return 0;
-}",val
-m000067,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.85,"#include <bits/stdc++.h>
+}",train
+m000142,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.8333333333333334,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1758,8 +3777,8 @@ int main() {
     }
 
     return 0;
-}",val
-m000068,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.38,"#include <bits/stdc++.h>
+}",train
+m000143,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.36666666666666664,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1789,8 +3808,8 @@ int main() {
     }
 
     return 0;
-}",val
-m000069,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.44,"#include <bits/stdc++.h>
+}",train
+m000144,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.43333333333333335,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1820,8 +3839,996 @@ int main() {
     }
 
     return 0;
-}",val
-m000070,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,shrink_container_size,8,1.0,"#include <bits/stdc++.h>
+}",train
+m000145,palindrome_check,data/correct/palindrome_check/sol_01.cpp,off_by_one,shift_index,14,0.4666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s;
+    cin >> s;
+
+    int left = 0;
+    int right = s.size() - 1;
+
+    bool isPalindrome = true;
+
+    while (left < right) {
+        if (s[left + 1] != s[right]) {
+            isPalindrome = false;
+            break;
+        }
+
+        left++;
+        right--;
+    }
+
+    if (isPalindrome) {
+        cout << ""YES"" << '\n';
+    }
+    else {
+        cout << ""NO"" << '\n';
+    }
+
+    return 0;
+}",train
+m000146,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,shrink_container_size,9,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n / 2);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000147,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,constant_index,19,0.8,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[n - 1];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000148,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,constant_index,19,0.7,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[0];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000149,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,scale_index,12,0.7333333333333333,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i / 2];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000150,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,change_index_variable,12,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[n];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000151,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,constant_index,12,0.8,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[0];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000152,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,constant_index,12,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[n - 1];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000153,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,scale_index,12,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[2 * i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000154,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,scale_index,19,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[2 * i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000155,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,scale_index,19,0.7,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i / 2];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000156,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,array_indexing,change_index_variable,19,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[n];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000157,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,incorrect_operator,swap_relational_direction,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i > n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000158,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,incorrect_operator,swap_relational_direction,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i > n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000159,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,incorrect_operator,swap_compound_assign,19,0.9666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum -= a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000160,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,incorrect_operator,swap_relational_direction,20,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum < best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000161,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,integer_overflow,narrow_decl_type,15,0.4666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    int best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000162,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,integer_overflow,narrow_decl_type,16,0.4,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    int sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000163,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < (n + 1); i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000164,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_loop_bound,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < (n + 1); i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000165,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_index,19,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i + 1];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000166,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_index,19,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i - 1];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000167,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_loop_bound,11,0.3,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < (n - 1); i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000168,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_loop_start,11,0.4666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 1; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000169,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i <= n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000170,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_index,12,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i + 1];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000171,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_index,12,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i - 1];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000172,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,flip_boundary,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i <= n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000173,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_loop_start,18,0.8333333333333334,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 1; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000174,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,off_by_one,shift_loop_bound,18,0.3,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < (n - 1); i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000175,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > sum) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000176,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,wrong_variable,swap_variable,20,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (best > best) {
+            best = sum;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000177,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,wrong_variable,swap_variable,21,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = best;
+        }
+    }
+
+    cout << best << '\n';
+
+    return 0;
+}
+",train
+m000178,prefix_sum_max,data/correct/prefix_sum_max/sol_01.cpp,wrong_variable,swap_variable,25,0.6666666666666666,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long best = LLONG_MIN;
+    long long sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        if (sum > best) {
+            best = sum;
+        }
+    }
+
+    cout << sum << '\n';
+
+    return 0;
+}
+",train
+m000179,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,shrink_container_size,8,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1851,8 +4858,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000071,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,17,0.8,"#include <bits/stdc++.h>
+}",test
+m000180,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,17,0.8,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -1882,442 +4889,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000072,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,17,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[n - 1] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000073,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,17,0.8,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[2 * i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000074,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,17,0.8,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i / 2] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000075,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,21,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[k];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000076,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,21,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[n];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000077,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,21,0.4,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[0];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000078,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,21,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[n - 1];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000079,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,21,0.4,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i / 2];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000080,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[k];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000081,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[n];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000082,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,11,0.8,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[0];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000083,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,11,0.8,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[n - 1];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000084,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,11,0.8,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[2 * i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000085,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,11,0.8,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i / 2];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000086,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,17,0.6,"#include <bits/stdc++.h>
+}",test
+m000181,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,17,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2347,8 +4920,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000087,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,17,1.0,"#include <bits/stdc++.h>
+}",test
+m000182,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,21,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2364,7 +4937,131 @@ int main() {
     k = k % n;
 
     for (int i = k; i < n; i++) {
-        cout << arr[n] << "" "";
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[k];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000183,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,21,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[0];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000184,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,21,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[2 * i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000185,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,21,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[n];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000186,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
     }
 
     for (int i = 0; i < k; i++) {
@@ -2378,8 +5075,225 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000088,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_relational_direction,10,1.0,"#include <bits/stdc++.h>
+}",test
+m000187,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,11,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[0];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000188,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[k];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000189,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,constant_index,11,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n - 1];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000190,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,11,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i / 2];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000191,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,11,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[2 * i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000192,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,17,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i / 2] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000193,rotate_left,data/correct/rotate_left/sol_01.cpp,array_indexing,scale_index,17,0.8,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[2 * i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000194,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_relational_direction,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2409,8 +5323,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000089,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_relational_direction,16,1.0,"#include <bits/stdc++.h>
+}",test
+m000195,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_relational_direction,16,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2440,8 +5354,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000090,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_relational_direction,20,0.6,"#include <bits/stdc++.h>
+}",test
+m000196,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_relational_direction,20,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2471,8 +5385,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000091,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_equality,23,0.4,"#include <bits/stdc++.h>
+}",test
+m000197,rotate_left,data/correct/rotate_left/sol_01.cpp,incorrect_operator,swap_equality,23,0.4,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2502,8 +5416,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000092,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
+}",test
+m000198,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2533,163 +5447,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000093,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,20,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < (k - 1); i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000094,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,20,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < (k + 1); i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000095,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i + 1];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000096,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i - 1];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000097,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i + 1] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000098,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
+}",test
+m000199,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2719,163 +5478,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000099,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,21,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i + 1];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000100,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,21,0.6,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i - 1];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000101,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,flip_boundary,16,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i <= n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000102,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,flip_boundary,20,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i <= k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000103,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_start,10,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n, k;
-    cin >> n >> k;
-
-    vector<int> arr(n);
-
-    for (int i = 1; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    k = k % n;
-
-    for (int i = k; i < n; i++) {
-        cout << arr[i] << "" "";
-    }
-
-    for (int i = 0; i < k; i++) {
-        cout << arr[i];
-
-        if (i != k - 1) {
-            cout << "" "";
-        }
-    }
-
-    cout << '\n';
-
-    return 0;
-}",train
-m000104,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_start,20,0.6,"#include <bits/stdc++.h>
+}",test
+m000200,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_start,20,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2905,8 +5509,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000105,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+}",test
+m000201,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,flip_boundary,20,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2915,7 +5519,7 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < (n - 1); i++) {
+    for (int i = 0; i < n; i++) {
         cin >> arr[i];
     }
 
@@ -2925,7 +5529,7 @@ int main() {
         cout << arr[i] << "" "";
     }
 
-    for (int i = 0; i < k; i++) {
+    for (int i = 0; i <= k; i++) {
         cout << arr[i];
 
         if (i != k - 1) {
@@ -2936,8 +5540,101 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000106,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+}",test
+m000202,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,20,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < (k - 1); i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000203,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,21,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i - 1];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000204,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,21,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i + 1];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000205,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2967,8 +5664,8 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000107,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,16,1.0,"#include <bits/stdc++.h>
+}",test
+m000206,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_start,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -2977,13 +5674,13 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 1; i < n; i++) {
         cin >> arr[i];
     }
 
     k = k % n;
 
-    for (int i = k; i < (n - 1); i++) {
+    for (int i = k; i < n; i++) {
         cout << arr[i] << "" "";
     }
 
@@ -2998,8 +5695,70 @@ int main() {
     cout << '\n';
 
     return 0;
-}",train
-m000108,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,16,1.0,"#include <bits/stdc++.h>
+}",test
+m000207,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i + 1];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000208,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i - 1];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000209,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,16,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3029,8 +5788,548 @@ int main() {
     cout << '\n';
 
     return 0;
+}",test
+m000210,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,flip_boundary,16,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i <= n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000211,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_loop_bound,16,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < (n - 1); i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000212,rotate_left,data/correct/rotate_left/sol_01.cpp,off_by_one,shift_index,17,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i + 1] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000213,rotate_left,data/correct/rotate_left/sol_01.cpp,wrong_variable,swap_variable,14,0.6666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = k % k;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000214,rotate_left,data/correct/rotate_left/sol_01.cpp,wrong_variable,swap_variable,14,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    k = n % n;
+
+    for (int i = k; i < n; i++) {
+        cout << arr[i] << "" "";
+    }
+
+    for (int i = 0; i < k; i++) {
+        cout << arr[i];
+
+        if (i != k - 1) {
+            cout << "" "";
+        }
+    }
+
+    cout << '\n';
+
+    return 0;
+}",test
+m000215,second_max,data/correct/second_max/sol_01.cpp,array_indexing,shrink_container_size,8,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n / 2);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
 }",train
-m000109,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,10,0.91,"#include <bits/stdc++.h>
+m000216,second_max,data/correct/second_max/sol_01.cpp,array_indexing,scale_index,23,0.4666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[2 * i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000217,second_max,data/correct/second_max/sol_01.cpp,array_indexing,change_index_variable,23,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[second_maxi];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000218,second_max,data/correct/second_max/sol_01.cpp,array_indexing,constant_index,11,0.9333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n - 1];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000219,second_max,data/correct/second_max/sol_01.cpp,array_indexing,change_index_variable,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[n];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000220,second_max,data/correct/second_max/sol_01.cpp,array_indexing,scale_index,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[2 * i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000221,second_max,data/correct/second_max/sol_01.cpp,array_indexing,scale_index,18,0.6333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i / 2] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000222,second_max,data/correct/second_max/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[n] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000223,second_max,data/correct/second_max/sol_01.cpp,array_indexing,constant_index,20,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[n - 1];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000224,second_max,data/correct/second_max/sol_01.cpp,array_indexing,scale_index,22,0.3,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i / 2] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000225,second_max,data/correct/second_max/sol_01.cpp,array_indexing,constant_index,22,0.13333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[n - 1] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000226,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,10,0.9,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3065,7 +6364,7 @@ int main() {
 
     return 0;
 }",train
-m000110,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,17,0.91,"#include <bits/stdc++.h>
+m000227,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,17,0.9,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3100,7 +6399,7 @@ int main() {
 
     return 0;
 }",train
-m000111,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,18,0.91,"#include <bits/stdc++.h>
+m000228,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,18,0.9,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3135,7 +6434,7 @@ int main() {
 
     return 0;
 }",train
-m000112,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_logical,22,0.59,"#include <bits/stdc++.h>
+m000229,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_logical,22,0.5666666666666667,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3170,42 +6469,7 @@ int main() {
 
     return 0;
 }",train
-m000113,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.5,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] > maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000114,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.68,"#include <bits/stdc++.h>
+m000230,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3240,7 +6504,42 @@ int main() {
 
     return 0;
 }",train
-m000115,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_equality,27,1.0,"#include <bits/stdc++.h>
+m000231,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_relational_direction,22,0.5,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] > maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000232,second_max,data/correct/second_max/sol_01.cpp,incorrect_operator,swap_equality,27,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3275,7 +6574,7 @@ int main() {
 
     return 0;
 }",train
-m000116,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
+m000233,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3283,114 +6582,9 @@ int main() {
     cin >> n;
 
     vector<int> arr(n);
-
-    for (int i = 0; i <= n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000117,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,0.38,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < (n - 1); i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000118,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
 
     for (int i = 0; i < (n + 1); i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000119,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i + 1];
+        cin >> arr[i];
     }
 
     int maxi = INT_MIN;
@@ -3415,287 +6609,7 @@ int main() {
 
     return 0;
 }",train
-m000120,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i + 1] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000121,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i - 1] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000122,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,20,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i - 1];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000123,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.77,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i + 1] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000124,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.24,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i - 1] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000125,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i <= n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000126,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.68,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i + 1] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000127,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.42,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i - 1] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000128,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.35,"#include <bits/stdc++.h>
+m000234,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.3,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3730,7 +6644,7 @@ int main() {
 
     return 0;
 }",train
-m000129,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,23,0.5,"#include <bits/stdc++.h>
+m000235,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,10,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3739,112 +6653,7 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i - 1];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000130,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,18,0.22,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] >= maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] < maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000131,second_max,data/correct/second_max/sol_01.cpp,off_by_one,flip_boundary,22,0.22,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 0; i < n; i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
-        if (arr[i] > maxi) {
-            second_maxi = maxi;
-            maxi = arr[i];
-        }
-        else if (arr[i] <= maxi && arr[i] > second_maxi) {
-            second_maxi = arr[i];
-        }
-    }
-
-    if (second_maxi == INT_MIN) {
-        cout << ""NONE"" << '\n';
-    }
-    else {
-        cout << second_maxi << '\n';
-    }
-
-    return 0;
-}",train
-m000132,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,10,0.44,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-
-    vector<int> arr(n);
-
-    for (int i = 1; i < n; i++) {
+    for (int i = 0; i <= n; i++) {
         cin >> arr[i];
     }
 
@@ -3870,7 +6679,42 @@ int main() {
 
     return 0;
 }",train
-m000133,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,17,0.34,"#include <bits/stdc++.h>
+m000236,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i - 1];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000237,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_start,17,0.3,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3905,7 +6749,7 @@ int main() {
 
     return 0;
 }",train
-m000134,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,0.44,"#include <bits/stdc++.h>
+m000238,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,17,0.43333333333333335,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3913,15 +6757,15 @@ int main() {
     cin >> n;
 
     vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
 
     for (int i = 0; i < (n - 1); i++) {
-        cin >> arr[i];
-    }
-
-    int maxi = INT_MIN;
-    int second_maxi = INT_MIN;
-
-    for (int i = 0; i < n; i++) {
         if (arr[i] > maxi) {
             second_maxi = maxi;
             maxi = arr[i];
@@ -3940,7 +6784,7 @@ int main() {
 
     return 0;
 }",train
-m000135,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_loop_bound,10,1.0,"#include <bits/stdc++.h>
+m000239,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,18,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3949,7 +6793,217 @@ int main() {
 
     vector<int> arr(n);
 
-    for (int i = 0; i < (n + 1); i++) {
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i + 1] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000240,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,20,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i - 1];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000241,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.7,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i + 1] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000242,second_max,data/correct/second_max/sol_01.cpp,off_by_one,shift_index,22,0.2,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i - 1] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000243,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,18,0.7333333333333333,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > n) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000244,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,27,0.1,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000245,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,31,0.9,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
         cin >> arr[i];
     }
 
@@ -3970,12 +7024,292 @@ int main() {
         cout << ""NONE"" << '\n';
     }
     else {
+        cout << maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000246,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,18,0.6666666666666666,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > second_maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
         cout << second_maxi << '\n';
     }
 
     return 0;
 }",train
-m000136,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_relational_direction,11,1.0,"#include <bits/stdc++.h>
+m000247,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,19,0.6,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = i;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000248,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,19,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = second_maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000249,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,19,0.7666666666666667,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = n;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000250,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,22,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < i && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000251,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,22,0.5,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000252,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,22,0.4,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < n && arr[i] > second_maxi) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000253,second_max,data/correct/second_max/sol_01.cpp,wrong_variable,swap_variable,22,0.36666666666666664,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int maxi = INT_MIN;
+    int second_maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > maxi) {
+            second_maxi = maxi;
+            maxi = arr[i];
+        }
+        else if (arr[i] < maxi && arr[i] > n) {
+            second_maxi = arr[i];
+        }
+    }
+
+    if (second_maxi == INT_MIN) {
+        cout << ""NONE"" << '\n';
+    }
+    else {
+        cout << second_maxi << '\n';
+    }
+
+    return 0;
+}",train
+m000254,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_relational_direction,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -3992,8 +7326,8 @@ int main() {
     }
     cout << s << '\n';
     return 0;
-}",test
-m000137,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_compound_assign,14,1.0,"#include <bits/stdc++.h>
+}",train
+m000255,sum_array,data/correct/sum_array/sol_01.cpp,incorrect_operator,swap_compound_assign,14,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -4010,8 +7344,8 @@ int main() {
     }
     cout << s << '\n';
     return 0;
-}",test
-m000138,sum_array,data/correct/sum_array/sol_01.cpp,integer_overflow,narrow_decl_type,10,0.55,"#include <bits/stdc++.h>
+}",train
+m000256,sum_array,data/correct/sum_array/sol_01.cpp,integer_overflow,narrow_decl_type,10,0.6,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -4028,44 +7362,8 @@ int main() {
     }
     cout << s << '\n';
     return 0;
-}",test
-m000139,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int n;
-    cin >> n;
-    long long s = 0;
-    for (int i = 0; i <= n; i++) {
-        long long x;
-        cin >> x;
-        s += x;
-    }
-    cout << s << '\n';
-    return 0;
-}",test
-m000140,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_start,11,1.0,"#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int n;
-    cin >> n;
-    long long s = 0;
-    for (int i = 1; i < n; i++) {
-        long long x;
-        cin >> x;
-        s += x;
-    }
-    cout << s << '\n';
-    return 0;
-}",test
-m000141,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+}",train
+m000257,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -4082,8 +7380,26 @@ int main() {
     }
     cout << s << '\n';
     return 0;
-}",test
-m000142,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
+}",train
+m000258,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_start,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 1; i < n; i++) {
+        long long x;
+        cin >> x;
+        s += x;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
+m000259,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -4100,4 +7416,965 @@ int main() {
     }
     cout << s << '\n';
     return 0;
-}",test
+}",train
+m000260,sum_array,data/correct/sum_array/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 0; i <= n; i++) {
+        long long x;
+        cin >> x;
+        s += x;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
+m000261,sum_array,data/correct/sum_array/sol_01.cpp,wrong_variable,swap_variable,14,1.0,"#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin >> n;
+    long long s = 0;
+    for (int i = 0; i < n; i++) {
+        long long x;
+        cin >> x;
+        s += s;
+    }
+    cout << s << '\n';
+    return 0;
+}",train
+m000262,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,shrink_container_size,9,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n / 2);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000263,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,scale_index,18,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i / 2];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000264,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,scale_index,18,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[2 * i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000265,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[n];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000266,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,constant_index,18,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[0];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000267,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,scale_index,18,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i / 2] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000268,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,change_index_variable,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[n] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000269,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,constant_index,18,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[0] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000270,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,constant_index,12,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[0];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000271,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,scale_index,12,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[2 * i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000272,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,scale_index,12,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i / 2];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000273,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,change_index_variable,12,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[n];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000274,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,constant_index,12,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[n - 1];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000275,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,constant_index,18,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[n - 1] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000276,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,scale_index,18,0.9,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[2 * i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000277,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,array_indexing,constant_index,18,0.8666666666666667,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[n - 1];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000278,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,incorrect_operator,swap_relational_direction,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i > n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000279,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,incorrect_operator,swap_relational_direction,17,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i > n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000280,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,incorrect_operator,swap_arithmetic_mul_div,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] / a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000281,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,incorrect_operator,swap_compound_assign,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total -= (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000282,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,integer_overflow,narrow_decl_type,15,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    int total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000283,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,integer_overflow,narrow_cast_type,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (int)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000284,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,integer_overflow,drop_ll_cast,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000285,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < (n + 1); i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000286,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < (n - 1); i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000287,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_index,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i + 1];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000288,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_index,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i - 1];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000289,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_index,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i - 1] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000290,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_index,18,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i + 1] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000291,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_loop_start,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 1; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000292,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_loop_bound,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < (n - 1); i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000293,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,flip_boundary,11,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i <= n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000294,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_index,12,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i - 1];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000295,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_index,12,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i + 1];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000296,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_loop_bound,17,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i < (n + 1); i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000297,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,flip_boundary,17,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 0; i <= n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
+m000298,sum_of_squares,data/correct/sum_of_squares/sol_01.cpp,off_by_one,shift_loop_start,17,1.0,"
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long total = 0;
+
+    for (int i = 1; i < n; i++) {
+        total += (long long)a[i] * a[i];
+    }
+
+    cout << total << '\n';
+
+    return 0;
+}
+",test
