@@ -17,6 +17,7 @@ def _add_record(
     category: str = "integer_overflow",
     validated: bool = True,
     stable: bool = True,
+    outcome: str = "killed_wrong_output",
 ) -> None:
     """Write one mutant source and append its metadata record."""
     problem_dir = base_dir / "data" / "mutants" / problem_id
@@ -31,6 +32,7 @@ def _add_record(
         "operator": "test_operator",
         "line": 1,
         "failure_rate": 0.25,
+        "outcome": outcome,
         "parent": f"data/correct/{problem_id}/accepted.cpp",
         "validated": validated,
         "stable": stable,
@@ -174,12 +176,76 @@ def test_csv_round_trip_preserves_multiline_code(tmp_path: Path) -> None:
     restored = pd.read_csv(tmp_path / "data" / "dataset.csv")
 
     assert restored.loc[0, "code"] == code
+    assert restored.loc[0, "outcome"] == "killed_wrong_output"
     stats = (tmp_path / "results" / "dataset_stats.md").read_text(
         encoding="utf-8"
     )
     assert "Rows per category per split" in stats
+    assert "Rows per category by outcome" in stats
     assert "Mean failure rate per category" in stats
     assert "fewer than 20 rows in train" in stats
+
+
+def test_outcome_is_copied_and_stats_include_category_outcome_counts(
+    tmp_path: Path,
+) -> None:
+    """Keep each validated outcome in the CSV and summarize category counts."""
+    records = [
+        ("one", "a.cpp", "int main() { return 1; }\n",
+         "integer_overflow", "killed_wrong_output"),
+        ("two", "b.cpp", "int main() { return 2; }\n",
+         "integer_overflow", "killed_runtime_error"),
+        ("three", "c.cpp", "int main() { return 3; }\n",
+         "off_by_one", "killed_wrong_output"),
+        ("four", "d.cpp", "int main() { return 4; }\n",
+         "off_by_one", "killed_timeout"),
+    ]
+    for problem_id, filename, code, category, outcome in records:
+        _add_record(
+            tmp_path,
+            problem_id,
+            filename,
+            code,
+            category=category,
+            outcome=outcome,
+        )
+
+    frame, counters = build_frame(tmp_path)
+    split_frame, split_problems = assign_splits(
+        frame, seed=0, val_frac=0.15, test_frac=0.15
+    )
+    write_outputs(split_frame, split_problems, counters, tmp_path, seed=0)
+
+    restored = pd.read_csv(tmp_path / "data" / "dataset.csv")
+    outcomes_by_code = dict(zip(restored["code"], restored["outcome"]))
+    assert outcomes_by_code == {
+        code: outcome for _problem, _filename, code, _category, outcome in records
+    }
+    stats = (tmp_path / "results" / "dataset_stats.md").read_text(
+        encoding="utf-8"
+    )
+    lines = stats.splitlines()
+    table_start = lines.index("## Rows per category by outcome") + 2
+    table_rows = [
+        [cell.strip() for cell in line.strip("|").split("|")]
+        for line in lines[table_start:lines.index("", table_start)]
+        if line.startswith("|")
+    ]
+    assert table_rows[0] == [
+        "Category",
+        "killed_wrong_output",
+        "killed_runtime_error",
+        "killed_timeout",
+        "Total",
+    ]
+    counts_by_category = {
+        row[0]: [int(value) for value in row[1:]]
+        for row in table_rows[2:]
+    }
+    assert counts_by_category == {
+        "integer_overflow": [1, 1, 0, 2],
+        "off_by_one": [1, 0, 1, 2],
+    }
 
 
 def test_seed_repeats_splits_and_another_seed_can_change_them(

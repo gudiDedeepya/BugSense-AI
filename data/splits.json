@@ -1,19 +1,24 @@
 {
   "seed": 0,
   "train": [
-    "second_max",
-    "sum_array",
     "count_greater",
+    "rotate_left",
     "prefix_sum_max",
     "max_pair_product",
-    "palindrome_check"
-  ],
-  "val": [
+    "second_max",
+    "count_pairs_sum_ge",
     "first_min_index",
+    "multi_mode_small",
+    "palindrome_check",
+    "grid_row_max_sum",
     "array_max"
   ],
+  "val": [
+    "two_sum_exists",
+    "sum_array"
+  ],
   "test": [
-    "sum_of_squares",
-    "rotate_left"
+    "multi_count_even",
+    "sum_of_squares"
   ]
 }

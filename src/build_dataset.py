@@ -25,6 +25,7 @@ _DATA_COLUMNS = [
     "problem_id",
     "parent",
     "category",
+    "outcome",
     "operator",
     "line",
     "failure_rate",
@@ -86,6 +87,7 @@ def build_frame(base_dir: Path) -> tuple[pd.DataFrame, dict[str, int]]:
             "problem_id": source_path.parent.name,
             "parent": record["parent"],
             "category": record["category"],
+            "outcome": record["outcome"],
             "operator": record["operator"],
             "line": record["line"],
             "failure_rate": record["failure_rate"],
@@ -212,6 +214,24 @@ def _build_stats(
         ]
         category_rows.append([category, *counts, sum(counts)])
 
+    outcomes = (
+        "killed_wrong_output",
+        "killed_runtime_error",
+        "killed_timeout",
+    )
+    category_outcome_rows = []
+    for category in categories:
+        counts = [
+            int(
+                (
+                    (frame["category"] == category)
+                    & (frame["outcome"] == outcome)
+                ).sum()
+            )
+            for outcome in outcomes
+        ]
+        category_outcome_rows.append([category, *counts, sum(counts)])
+
     operator_counts = (
         frame.groupby("operator").size().sort_index()
         if not frame.empty
@@ -258,6 +278,11 @@ def _build_stats(
         _markdown_table(
             ["Category", "Train", "Val", "Test", "Total"],
             category_rows,
+        ),
+        "## Rows per category by outcome",
+        _markdown_table(
+            ["Category", *outcomes, "Total"],
+            category_outcome_rows,
         ),
         "## Rows per operator",
         _markdown_table(["Operator", "Rows"], operator_rows),

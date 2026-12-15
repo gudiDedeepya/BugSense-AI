@@ -6,7 +6,7 @@ int main() {
     long long target;
     cin >> n >> target;
 
-    vector<int> a(n);
+    vector<long long> a(n);
     for (int i = 0; i < n; i++) {
         cin >> a[i];
     }

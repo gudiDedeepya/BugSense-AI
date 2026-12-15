@@ -1,46 +1,63 @@
-# NAME: 2 <= n <= 10, 0 <= a_i <= 1000000000, 0 <= target <= 2000000000. Input: n target, then n ints.
+# NAME: 2 <= n <= 10, 0 <= a_i <= 1500000000, 0 <= target <= 3000000000. Input: n target, then n ints.
 import random
 
 
-_LIMIT = 1_000_000_000
-_MAX_TARGET = 2_000_000_000
+_LIMIT = 1_500_000_000
+_NEAR_WIDTH = 1_000_000
+_MAX_TARGET = 3_000_000_000
 
 
-def _limit_heavy_values(n: int) -> list[int]:
-    """Create values with at least 40 percent at a valid limit."""
-    extreme_count = (2 * n + 4) // 5
-    extreme_positions = set(random.sample(range(n), extreme_count))
-    values = []
-    for i in range(n):
-        if i in extreme_positions:
-            values.append(random.choice([0, _LIMIT]))
-        else:
-            values.append(random.randint(1, _LIMIT - 1))
+def _values(n: int, minimum_near_limit: int = 0) -> list[int]:
+    """Make at least 40 percent of values close to the upper limit."""
+    near_count = max((2 * n + 4) // 5, minimum_near_limit)
+    values = [
+        random.randint(_LIMIT - _NEAR_WIDTH, _LIMIT)
+        for _ in range(near_count)
+    ]
+    values.extend(
+        random.randint(0, _LIMIT - _NEAR_WIDTH - 1)
+        for _ in range(n - near_count)
+    )
     return values
 
 
+def _pair_target(values: list[int]) -> int:
+    """Choose a valid target equal or adjacent to a real pair sum."""
+    pair_sum = values[0] + values[1]
+    deltas = [
+        delta
+        for delta in (-1, 0, 1)
+        if 0 <= pair_sum + delta <= _MAX_TARGET
+    ]
+    return pair_sum + random.choice(deltas)
+
+
 def _yes_pair(max_n: int) -> tuple[list[int], int]:
-    """Pick two distinct positions and set target to their sum."""
+    """Pick two upper-limit values and set target near their sum."""
     n = random.randint(2, max_n)
-    values = _limit_heavy_values(n)
-    first, second = random.sample(range(n), 2)
-    return values, values[first] + values[second]
+    values = _values(n, minimum_near_limit=2)
+    return values, _pair_target(values)
 
 
 def _no_duplicate_double(max_n: int) -> tuple[list[int], int]:
-    """Double a unique maximum while keeping every other pair below it."""
+    """Double one unique maximum while keeping all other pairs below it."""
     n = random.randint(2, max_n)
     values = [_LIMIT]
-    values.extend(random.randint(1, 400_000_000) for _ in range(n - 1))
+    values.extend(
+        random.randint(_LIMIT - _NEAR_WIDTH, _LIMIT - 1)
+        for _ in range(max((2 * (n - 1) + 4) // 5, 1))
+    )
+    values = values[:n]
+    values.extend([0] * (n - len(values)))
     return values, 2 * _LIMIT
 
 
 def _duplicates(max_n: int) -> tuple[list[int], int]:
     """Include duplicate values that form the target pair."""
     n = random.randint(2, max_n)
-    repeated = random.choice([0, _LIMIT])
+    repeated = random.randint(_LIMIT - _NEAR_WIDTH, _LIMIT)
     values = [repeated, repeated]
-    values.extend(random.choice([0, _LIMIT]) for _ in range(n - 2))
+    values.extend(_values(n - 2))
     return values, 2 * repeated
 
 
@@ -51,14 +68,15 @@ def _both_large(max_n: int) -> tuple[list[int], int]:
 
 def _two_elements(max_n: int) -> tuple[list[int], int]:
     """Generate an arbitrary two-element case."""
-    values = _limit_heavy_values(2)
-    return values, random.randint(0, _MAX_TARGET)
+    values = _values(2, minimum_near_limit=2)
+    return values, _pair_target(values)
 
 
 def _random_case(max_n: int) -> tuple[list[int], int]:
-    """Generate an unconstrained target with limit-heavy values."""
+    """Generate limit-heavy values and a target near a real pair sum."""
     n = random.randint(2, max_n)
-    return _limit_heavy_values(n), random.randint(0, _MAX_TARGET)
+    values = _values(n, minimum_near_limit=2)
+    return values, _pair_target(values)
 
 
 def generate(max_n: int = 10) -> str:
