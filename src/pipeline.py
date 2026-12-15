@@ -372,24 +372,41 @@ def _select_mutants_for_solution(
     """Generate full candidate lists, then select a seeded balanced subset."""
     if max_per_file < 0:
         raise ValueError("max_per_file must be non-negative")
+    candidate_lists = [
+        (category, list(module.generate_mutants(source)))
+        for _module_name, module, category in mutators
+    ]
+    return _select_mutants_from_candidates(
+        problem, solution, candidate_lists, max_per_file
+    )
 
-    candidate_lists: list[tuple[str, list[Mutant]]] = []
-    for _module_name, module, category in mutators:
-        candidates = list(module.generate_mutants(source))
-        shuffled = candidates.copy()
+
+def _select_mutants_from_candidates(
+    problem: str,
+    solution: Path,
+    candidate_lists: Sequence[tuple[str, Sequence[Mutant]]],
+    max_per_file: int,
+) -> tuple[list[Mutant], list[tuple[str, int, int]]]:
+    """Select a deterministic balanced subset from precomputed candidates."""
+    if max_per_file < 0:
+        raise ValueError("max_per_file must be non-negative")
+
+    shuffled_lists: list[tuple[str, list[Mutant]]] = []
+    for category, candidates in candidate_lists:
+        shuffled = list(candidates)
         random.Random(
             f"{problem}:{solution.name}:{category}"
         ).shuffle(shuffled)
-        candidate_lists.append((category, shuffled))
+        shuffled_lists.append((category, shuffled))
 
     selected_by_mutator: list[list[Mutant]] = [
-        [] for _category, _candidates in candidate_lists
+        [] for _category, _candidates in shuffled_lists
     ]
     selected_count = 0
     round_index = 0
     while selected_count < max_per_file:
         selected_this_round = False
-        for index, (_category, candidates) in enumerate(candidate_lists):
+        for index, (_category, candidates) in enumerate(shuffled_lists):
             if round_index >= len(candidates) or selected_count >= max_per_file:
                 continue
             selected_by_mutator[index].append(candidates[round_index])
@@ -402,7 +419,7 @@ def _select_mutants_for_solution(
     selected: list[Mutant] = []
     summary: list[tuple[str, int, int]] = []
     for (category, candidates), chosen in zip(
-        candidate_lists, selected_by_mutator
+        shuffled_lists, selected_by_mutator
     ):
         chosen.sort(key=lambda mutant: mutant.line)
         summary.append((category, len(candidates), len(chosen)))
@@ -420,13 +437,73 @@ def _select_mutants_for_solution(
     return selected, summary
 
 
+def _choose_solution_indices(
+    candidate_counts: Sequence[dict[str, int]],
+    max_solutions: int = 3,
+) -> list[int]:
+    """Choose high-yield solutions while covering reset and overflow classes."""
+    if max_solutions < 0:
+        raise ValueError("max_solutions must be non-negative")
+    limit = min(max_solutions, len(candidate_counts))
+    if limit == 0:
+        return []
+
+    required_categories = {
+        category
+        for category in ("missing_reset", "integer_overflow")
+        if any(counts.get(category, 0) > 0 for counts in candidate_counts)
+    }
+    chosen: list[int] = []
+    uncovered = set(required_categories)
+    while uncovered and len(chosen) < limit:
+        available = [
+            index for index in range(len(candidate_counts)) if index not in chosen
+        ]
+        if not available:
+            break
+        best_index = max(
+            available,
+            key=lambda index: (
+                sum(
+                    candidate_counts[index].get(category, 0) > 0
+                    for category in uncovered
+                ),
+                sum(candidate_counts[index].values()),
+                -index,
+            ),
+        )
+        newly_covered = {
+            category
+            for category in uncovered
+            if candidate_counts[best_index].get(category, 0) > 0
+        }
+        if not newly_covered:
+            break
+        chosen.append(best_index)
+        uncovered.difference_update(newly_covered)
+
+    remaining = [
+        index for index in range(len(candidate_counts)) if index not in chosen
+    ]
+    remaining.sort(
+        key=lambda index: (
+            -sum(candidate_counts[index].values()),
+            index,
+        )
+    )
+    chosen.extend(remaining[: limit - len(chosen)])
+    return sorted(chosen)
+
+
 def generate_for_problem(
     problem: str,
     solutions: Sequence[Path],
     base_dir: Path,
     max_per_file: int = 40,
-) -> tuple[int, Counter[str]]:
+) -> tuple[int, Counter[str], list[Path]]:
     """Regenerate one problem's mutants with every discovered mutator."""
+    if max_per_file < 0:
+        raise ValueError("max_per_file must be non-negative")
     output_dir = base_dir / "data" / "mutants" / problem
     expected_parent = (base_dir / "data" / "mutants").resolve()
     resolved_output = output_dir.resolve()
@@ -439,15 +516,43 @@ def generate_for_problem(
     metadata_path.touch()
 
     mutators = _discover_mutators()
-    generated_count = 0
-    category_counts: Counter[str] = Counter()
+    prepared_solutions: list[
+        tuple[Path, str, list[tuple[str, list[Mutant]]]]
+    ] = []
     for solution in solutions:
         source = solution.read_text(encoding="utf-8")
-        generated_for_file, selection_summary = _select_mutants_for_solution(
+        candidates = [
+            (category, list(module.generate_mutants(source)))
+            for _module_name, module, category in mutators
+        ]
+        prepared_solutions.append((solution, source, candidates))
+
+    selected_indices = _choose_solution_indices(
+        [
+            {
+                category: len(candidates)
+                for category, candidates in candidate_lists
+            }
+            for _solution, _source, candidate_lists in prepared_solutions
+        ]
+    )
+    selected_solutions = [
+        prepared_solutions[index][0] for index in selected_indices
+    ]
+    if len(solutions) > len(selected_solutions):
+        print(
+            f"{problem}: selected {len(selected_solutions)} of "
+            f"{len(solutions)} correct solutions for mutation generation"
+        )
+
+    generated_count = 0
+    category_counts: Counter[str] = Counter()
+    for index in selected_indices:
+        solution, _source, candidate_lists = prepared_solutions[index]
+        generated_for_file, selection_summary = _select_mutants_from_candidates(
             problem,
             solution,
-            source,
-            mutators,
+            candidate_lists,
             max_per_file,
         )
         for category, candidate_count, selected_count in selection_summary:
@@ -463,7 +568,7 @@ def generate_for_problem(
         )
         generated_count += len(entries)
         category_counts.update(str(entry["category"]) for entry in entries)
-    return generated_count, category_counts
+    return generated_count, category_counts, selected_solutions
 
 
 def _apply_validation_counts(result: ProblemResult, records: Sequence[dict[str, Any]]) -> None:
@@ -545,16 +650,16 @@ def run_pipeline(
                 keep_disagreeing=keep_disagreeing,
                 timings=timings,
             )
-            result.solutions_used = len(accepted_solutions)
             result.excluded_solutions = [
                 solution.name for solution in excluded_solutions
             ]
-            generated_count, category_counts = generate_for_problem(
+            generated_count, category_counts, selected_solutions = generate_for_problem(
                 problem,
                 accepted_solutions,
                 base_dir,
                 max_per_file=max_per_file,
             )
+            result.solutions_used = len(selected_solutions)
             result.mutants_generated = generated_count
             result.category_counts.update(category_counts)
             category_totals.update(category_counts)

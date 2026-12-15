@@ -110,6 +110,91 @@ def test_mutant_selection_spreads_across_candidate_line_range() -> None:
     assert max(selected_lines) - min(selected_lines) >= 70
 
 
+def test_solution_selection_covers_reset_and_overflow_candidates() -> None:
+    selected = pipeline._choose_solution_indices(
+        [
+            {"array_indexing": 80},
+            {"missing_reset": 2},
+            {"integer_overflow": 3},
+            {"array_indexing": 50},
+        ]
+    )
+
+    assert selected == [0, 1, 2]
+
+
+def test_one_solution_can_cover_both_required_mutator_categories() -> None:
+    selected = pipeline._choose_solution_indices(
+        [
+            {"missing_reset": 1, "integer_overflow": 1},
+            {"array_indexing": 100},
+            {"off_by_one": 50},
+            {"array_indexing": 20},
+        ]
+    )
+
+    assert selected == [0, 1, 2]
+
+
+def test_generation_selects_three_solutions_with_required_class_coverage(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Apply class coverage and candidate-count ranking during generation."""
+    problem_dir = tmp_path / "data" / "correct" / "coverage"
+    problem_dir.mkdir(parents=True)
+    sources = {
+        "sol_01.cpp": "general",
+        "sol_02.cpp": "reset",
+        "sol_03.cpp": "overflow",
+        "sol_04.cpp": "other",
+    }
+    solutions = []
+    for filename, tag in sources.items():
+        solution = problem_dir / filename
+        solution.write_text(tag, encoding="utf-8")
+        solutions.append(solution)
+
+    def fake_mutator(
+        category: str, counts: dict[str, int]
+    ) -> tuple[str, Any, str]:
+        def generate(source: str) -> list[Mutant]:
+            return [
+                Mutant(
+                    source=f"{category}-{source}-{line}",
+                    category=category,
+                    operator="fake",
+                    line=line,
+                    original_snippet="old",
+                    mutated_snippet="new",
+                )
+                for line in range(1, counts.get(source, 0) + 1)
+            ]
+
+        return category, SimpleNamespace(generate_mutants=generate), category
+
+    monkeypatch.setattr(
+        pipeline,
+        "_discover_mutators",
+        lambda: [
+            fake_mutator("array_indexing", {"general": 30, "other": 20}),
+            fake_mutator("missing_reset", {"reset": 1}),
+            fake_mutator("integer_overflow", {"overflow": 1}),
+        ],
+    )
+
+    _generated, counts, selected = pipeline.generate_for_problem(
+        "coverage", solutions, tmp_path, max_per_file=40
+    )
+
+    assert [path.name for path in selected] == [
+        "sol_01.cpp",
+        "sol_02.cpp",
+        "sol_03.cpp",
+    ]
+    assert counts["missing_reset"] == 1
+    assert counts["integer_overflow"] == 1
+
+
 def _create_problem(
     base_dir: Path,
     name: str,

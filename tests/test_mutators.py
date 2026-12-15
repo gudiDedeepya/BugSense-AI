@@ -111,9 +111,115 @@ def test_drop_leading_long_long_literal_mutant() -> None:
     mutants = generate_mutants(source)
 
     assert any(
-        item.operator == "drop_ll_cast" and "return factor;" in item.source
+        item.operator == "drop_ll_literal" and "return factor;" in item.source
         for item in mutants
     )
+
+
+def test_typedef_alias_is_narrowed_without_editing_alias_line() -> None:
+    """Treat a typedef alias as wide while leaving its definition untouched."""
+    source = (
+        "typedef long long ll;\n"
+        "int main() {\n"
+        "    ll value = 2;\n"
+        "    return value;\n"
+        "}\n"
+    )
+
+    mutants = generate_mutants(source)
+
+    assert any("int value = 2;" in item.source for item in mutants)
+    assert all(item.source.splitlines()[0] == "typedef long long ll;" for item in mutants)
+    assert all(item.line != 1 for item in mutants)
+
+
+def test_using_alias_is_supported_for_types_and_casts() -> None:
+    """Support aliases in declarations, template arguments, and casts."""
+    source = (
+        "using wide = long long;\n"
+        "int main() {\n"
+        "    wide value = 2;\n"
+        "    vector<wide> values;\n"
+        "    return (wide)value;\n"
+        "}\n"
+    )
+
+    mutants = generate_mutants(source)
+
+    assert any(
+        item.operator == "narrow_decl_type"
+        and "int value = 2;" in item.source
+        for item in mutants
+    )
+    assert any(
+        item.operator == "narrow_template_arg"
+        and "vector<int> values;" in item.source
+        for item in mutants
+    )
+    assert any(
+        item.operator == "narrow_cast_type"
+        and "return (int)value;" in item.source
+        for item in mutants
+    )
+    assert any(
+        item.operator == "drop_ll_cast"
+        and "return value;" in item.source
+        for item in mutants
+    )
+
+
+def test_int64_t_aliases_are_supported() -> None:
+    """Recognize typedef and using aliases based on int64_t."""
+    source = (
+        "typedef int64_t old_wide;\n"
+        "using new_wide = int64_t;\n"
+        "int main() {\n"
+        "    old_wide first = 1;\n"
+        "    new_wide second = 2;\n"
+        "    return first + second;\n"
+        "}\n"
+    )
+
+    mutants = generate_mutants(source)
+
+    assert any("int first = 1;" in item.source for item in mutants)
+    assert any("int second = 2;" in item.source for item in mutants)
+
+
+def test_long_long_literal_prefix_uses_own_operator() -> None:
+    """Remove only the 1ll multiplication prefix and use its dedicated label."""
+    source = "int main() { int value = 3; return 1ll * value; }\n"
+
+    mutants = generate_mutants(source)
+
+    assert any(
+        item.operator == "drop_ll_literal" and "return value;" in item.source
+        for item in mutants
+    )
+
+
+def test_int_long_long_macro_source_is_skipped() -> None:
+    """Skip global int rewrites that invalidate type-narrowing assumptions."""
+    source = (
+        "#define int long long\n"
+        "int main() { int value = 2; return value; }\n"
+    )
+
+    assert generate_mutants(source) == []
+
+
+def test_scanf_source_is_skipped() -> None:
+    """Skip C formatted input calls."""
+    source = '#include <cstdio>\nint main() { long long value; scanf("%lld", &value); }\n'
+
+    assert generate_mutants(source) == []
+
+
+def test_long_long_format_string_is_skipped_without_scanf() -> None:
+    """Skip a long-long format string even when no formatted call is present."""
+    source = 'const char* format = "%lld";\nlong long value;\n'
+
+    assert generate_mutants(source) == []
 
 
 def test_printf_source_is_skipped() -> None:
