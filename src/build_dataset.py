@@ -160,6 +160,43 @@ def assign_splits(
     return split_frame, split_problems
 
 
+def assign_frozen_splits(
+    frame: pd.DataFrame,
+    split_path: Path,
+) -> tuple[pd.DataFrame, dict[str, list[str]]]:
+    """Apply saved problem splits, failing when any dataset problem is missing."""
+    payload = json.loads(split_path.read_text(encoding="utf-8"))
+    split_problems: dict[str, list[str]] = {}
+    problem_to_split: dict[str, str] = {}
+    for split_name in _SPLITS:
+        problems = payload.get(split_name)
+        if not isinstance(problems, list) or not all(
+            isinstance(problem, str) for problem in problems
+        ):
+            raise ValueError(
+                f"invalid frozen split '{split_name}' in {split_path}"
+            )
+        split_problems[split_name] = problems
+        for problem in problems:
+            if problem in problem_to_split:
+                raise ValueError(
+                    f"problem {problem!r} appears more than once in {split_path}"
+                )
+            problem_to_split[problem] = split_name
+
+    missing = sorted(set(frame["problem_id"].astype(str)) - problem_to_split.keys())
+    if missing:
+        raise ValueError(
+            "problems missing from frozen splits: " + ", ".join(missing)
+        )
+
+    split_frame = frame.copy()
+    split_frame["split"] = split_frame["problem_id"].map(problem_to_split)
+    if split_frame["split"].isna().any():
+        raise ValueError(f"failed to assign every dataset row from {split_path}")
+    return split_frame, split_problems
+
+
 def _markdown_table(headers: Sequence[str], rows: Sequence[Sequence[Any]]) -> str:
     """Format rows as a Markdown table without requiring optional packages."""
     def format_cell(value: Any) -> str:
@@ -331,17 +368,20 @@ def write_outputs(
 def main(argv: list[str] | None = None) -> int:
     """Parse CLI options and build the project training dataset."""
     argument_parser = argparse.ArgumentParser()
-    argument_parser.add_argument("--seed", type=int, default=0)
-    argument_parser.add_argument("--val-frac", type=float, default=0.15)
-    argument_parser.add_argument("--test-frac", type=float, default=0.15)
-    args = argument_parser.parse_args(argv)
+    argument_parser.parse_args(argv)
 
     base_dir = Path(__file__).resolve().parents[1]
+    split_path = base_dir / "data" / "splits_frozen.json"
+    if not split_path.is_file():
+        raise FileNotFoundError(
+            f"frozen split file not found: {split_path}; "
+            "run python -m src.freeze_splits first"
+        )
     frame, counters = build_frame(base_dir)
-    frame, split_problems = assign_splits(
-        frame, args.seed, args.val_frac, args.test_frac
-    )
-    write_outputs(frame, split_problems, counters, base_dir, args.seed)
+    frame, split_problems = assign_frozen_splits(frame, split_path)
+    split_payload = json.loads(split_path.read_text(encoding="utf-8"))
+    seed = int(split_payload.get("seed", 0))
+    write_outputs(frame, split_problems, counters, base_dir, seed)
     print(
         f"Built {len(frame)} dataset rows from "
         f"{sum(len(problems) for problems in split_problems.values())} problems."

@@ -195,6 +195,45 @@ def test_generation_selects_three_solutions_with_required_class_coverage(
     assert counts["integer_overflow"] == 1
 
 
+def test_pipeline_skips_generator_reference_check_for_saved_tests(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """Run test-file-backed problems without a brute/generator self-check."""
+    problem = "cc_saved"
+    correct_dir = tmp_path / "data" / "correct" / problem
+    correct_dir.mkdir(parents=True)
+    solution = correct_dir / "sol_01.cpp"
+    solution.write_text(_VALID_SOLUTION, encoding="utf-8")
+    tests_dir = tmp_path / "data" / "tests"
+    tests_dir.mkdir()
+    (tests_dir / f"{problem}.json").write_text(
+        '[{"input":"1\\n","output":"1\\n"}]\n',
+        encoding="utf-8",
+    )
+
+    def reject_reference_check(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("saved-test problems must skip generator checks")
+
+    monkeypatch.setattr(pipeline, "probe_bounds_checking", lambda *_args: True)
+    monkeypatch.setattr(pipeline, "check_reference", reject_reference_check)
+    monkeypatch.setattr(
+        pipeline,
+        "generate_for_problem",
+        lambda _problem, solutions, _base_dir, max_per_file=40: (
+            0,
+            pipeline.Counter(),
+            list(solutions),
+        ),
+    )
+    monkeypatch.setattr(pipeline, "validate_problem", lambda *_args, **_kwargs: [])
+
+    result = run_pipeline(
+        tmp_path, problems=[problem], trials=1, skip_build=True
+    )
+
+    assert result["problems"][0].solutions_used == 1
+
+
 def _create_problem(
     base_dir: Path,
     name: str,

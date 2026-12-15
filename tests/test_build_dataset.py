@@ -5,8 +5,14 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+import pytest
 
-from src.build_dataset import assign_splits, build_frame, write_outputs
+from src.build_dataset import (
+    assign_frozen_splits,
+    assign_splits,
+    build_frame,
+    write_outputs,
+)
 
 
 def _add_record(
@@ -282,3 +288,40 @@ def test_two_problems_go_to_train_with_warning(
     assert set(split_frame["split"]) == {"train"}
     assert split_problems == {"train": ["one", "two"], "val": [], "test": []}
     assert "fewer than 3 problems" in capsys.readouterr().out
+
+
+def test_frozen_splits_are_applied_and_missing_problem_is_an_error(
+    tmp_path: Path,
+) -> None:
+    """Use the frozen assignment and refuse to infer missing problem splits."""
+    frame = _six_problem_frame(tmp_path)
+    split_path = tmp_path / "data" / "splits_frozen.json"
+    split_path.write_text(
+        json.dumps(
+            {
+                "seed": 0,
+                "train": ["problem_0", "problem_1"],
+                "val": ["problem_2", "problem_3"],
+                "test": ["problem_4", "problem_5"],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    split_frame, split_problems = assign_frozen_splits(frame, split_path)
+
+    assert split_problems["train"] == ["problem_0", "problem_1"]
+    assert split_frame.groupby("problem_id")["split"].nunique().eq(1).all()
+    assert dict(zip(split_frame["problem_id"], split_frame["split"])) == {
+        f"problem_{index}": split
+        for index, split in enumerate(
+            ("train", "train", "val", "val", "test", "test")
+        )
+    }
+
+    split_path.write_text(
+        json.dumps({"seed": 0, "train": ["problem_0"], "val": [], "test": []}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="problems missing from frozen splits"):
+        assign_frozen_splits(frame, split_path)

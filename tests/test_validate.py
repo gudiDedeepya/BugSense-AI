@@ -110,6 +110,22 @@ def _create_project(
     return data_dir
 
 
+def _create_tests_mode_project(
+    root: Path,
+    mutant_source: str,
+    tests: list[dict[str, str]],
+) -> Path:
+    """Create a test-file-backed validation project without a generator."""
+    data_dir = _create_project(root, mutant_source)
+    (data_dir / "generators" / "tiny.py").unlink()
+    tests_dir = data_dir / "tests"
+    tests_dir.mkdir()
+    (tests_dir / "tiny.json").write_text(
+        json.dumps(tests), encoding="utf-8"
+    )
+    return data_dir
+
+
 def _validate(
     data_dir: Path,
     timeout: float | None = None,
@@ -133,6 +149,102 @@ def _validate(
         stability_check=stability_check,
         plain_build=plain_build,
     )[0]
+
+
+def test_tests_mode_uses_saved_outputs_and_first_ten_tests(
+    tmp_path: Path,
+) -> None:
+    """Use expected outputs directly and cap Stage A at ten saved tests."""
+    mutant = _REFERENCE_SOURCE.replace(
+        "std::cout << value", "std::cout << value + 1"
+    )
+    tests = [
+        {"input": f"{index}\n", "output": f"{index}\n"}
+        for index in range(12)
+    ]
+    data_dir = _create_tests_mode_project(tmp_path, mutant, tests)
+
+    result = validate_problem(
+        "tiny",
+        trials=200,
+        data_dir=data_dir,
+        workers=1,
+        stage_a=1,
+        stability_check=False,
+    )[0]
+
+    assert result["outcome"] == "killed_wrong_output"
+    assert result["stage_a"] == 10
+    assert result["n_total"] == 12
+    assert result["trials_run"] == 10
+    assert result["failures"] == 10
+
+
+@pytest.mark.parametrize(
+    ("mutant", "expected_outcome", "timeout"),
+    [
+        (
+            "#include <iostream>\nint main() { return 1; }\n",
+            "killed_runtime_error",
+            5.0,
+        ),
+        (
+            "int main() { while (true) {} }\n",
+            "killed_timeout",
+            0.2,
+        ),
+    ],
+)
+def test_tests_mode_treats_crash_and_timeout_as_kills(
+    tmp_path: Path,
+    mutant: str,
+    expected_outcome: str,
+    timeout: float,
+) -> None:
+    """Classify abnormal executions against saved expected output as kills."""
+    tests = [{"input": "1\n", "output": "1\n"}]
+    data_dir = _create_tests_mode_project(tmp_path, mutant, tests)
+
+    result = validate_problem(
+        "tiny",
+        trials=0,
+        data_dir=data_dir,
+        workers=1,
+        timeout=timeout,
+        stability_check=False,
+    )[0]
+
+    assert result["outcome"] == expected_outcome
+    assert result["failures"] == 1
+
+
+def test_tests_mode_arbitrary_output_byte_is_wrong_output_not_infra_error(
+    tmp_path: Path,
+) -> None:
+    """Replace undecodable stdout bytes and classify the output mismatch."""
+    mutant = """#include <iostream>
+int main() {
+    std::cout.put(static_cast<char>(0x90));
+    std::cout << '\\n';
+}
+"""
+    data_dir = _create_tests_mode_project(
+        tmp_path,
+        mutant,
+        [{"input": "", "output": "expected output\\n"}],
+    )
+
+    result = validate_problem(
+        "tiny",
+        trials=0,
+        data_dir=data_dir,
+        workers=1,
+        stability_check=False,
+    )[0]
+
+    assert result["outcome"] == "killed_wrong_output"
+    assert result["outcome"] != "infra_error"
+    assert result["failures"] == 1
 
 
 def test_behaviorally_identical_mutant_survives(tmp_path: Path) -> None:
