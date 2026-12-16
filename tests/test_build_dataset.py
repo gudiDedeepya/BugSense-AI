@@ -325,3 +325,28 @@ def test_frozen_splits_are_applied_and_missing_problem_is_an_error(
     )
     with pytest.raises(ValueError, match="problems missing from frozen splits"):
         assign_frozen_splits(frame, split_path)
+
+
+def test_repository_dataset_rows_match_frozen_problem_splits() -> None:
+    """Reject any checked-in dataset row whose split differs from its problem."""
+    project_root = Path(__file__).resolve().parents[1]
+    dataset_path = project_root / "data" / "dataset.csv"
+    if not dataset_path.is_file():
+        pytest.skip("repository dataset.csv is absent")
+
+    frozen_path = project_root / "data" / "splits_frozen.json"
+    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+    problem_to_split = {
+        problem: split
+        for split in ("train", "val", "test")
+        for problem in frozen[split]
+    }
+    dataset = pd.read_csv(dataset_path, keep_default_na=False)
+    expected = dataset["problem_id"].map(problem_to_split)
+
+    assert expected.notna().all(), "dataset contains problems missing from frozen splits"
+    mismatches = dataset.loc[dataset["split"] != expected, ["problem_id", "split"]]
+    assert mismatches.empty, (
+        "dataset rows disagree with frozen splits: "
+        + mismatches.to_dict(orient="records").__repr__()
+    )

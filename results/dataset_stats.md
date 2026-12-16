@@ -4,20 +4,20 @@
 
 | Split | Rows |
 | ----- | ---- |
-| train | 3105 |
-| val   | 543  |
-| test  | 757  |
+| train | 3083 |
+| val   | 661  |
+| test  | 661  |
 
 ## Rows per category per split
 
 | Category           | Train | Val | Test | Total |
 | ------------------ | ----- | --- | ---- | ----- |
-| array_indexing     | 671   | 156 | 178  | 1005  |
-| incorrect_operator | 723   | 112 | 164  | 999   |
-| integer_overflow   | 38    | 12  | 10   | 60    |
-| missing_reset      | 17    | 1   | 14   | 32    |
-| off_by_one         | 798   | 153 | 214  | 1165  |
-| wrong_variable     | 858   | 109 | 177  | 1144  |
+| array_indexing     | 663   | 170 | 172  | 1005  |
+| incorrect_operator | 721   | 131 | 147  | 999   |
+| integer_overflow   | 30    | 18  | 12   | 60    |
+| missing_reset      | 12    | 12  | 8    | 32    |
+| off_by_one         | 731   | 226 | 208  | 1165  |
+| wrong_variable     | 926   | 104 | 114  | 1144  |
 
 ## Rows per category by outcome
 
@@ -61,9 +61,9 @@
 
 | Split | Problems |
 | ----- | -------- |
-| train | 53       |
-| val   | 12       |
-| test  | 12       |
+| train | 41       |
+| val   | 20       |
+| test  | 16       |
 
 ## Mean failure rate per category
 
