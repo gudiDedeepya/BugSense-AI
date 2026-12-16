@@ -86,6 +86,7 @@ def compile_cpp(
     extra_flags: list[str] | None = None,
 ) -> tuple[bool, str]:
     """Compile a C++ file with optional extra flags."""
+    out.parent.mkdir(parents=True, exist_ok=True)
     command = ["g++", "-O2", "-std=c++17", *(extra_flags or [])]
     command.extend([str(source), "-o", str(out)])
     result = subprocess.run(

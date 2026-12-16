@@ -58,14 +58,31 @@ def test_windows_error_mode_suppression_never_raises(
         assert calls == [0, 0x8103]
 
 
-def test_sum_array():
+def test_sum_array(tmp_path: Path) -> None:
     src = Path("data/correct/sum_array/sol_01.cpp")
-    exe = Path("tmp/sum_array.exe")
+    exe = tmp_path / "sum_array.exe"
     ok, msg = compile_cpp(src, exe)
     assert ok, msg
     status, out = run_exe(exe, "3\n1 2 3\n")
     assert status == "ok"
     assert out.strip() == "6"
+
+
+def test_compile_cpp_creates_nested_output_directory(tmp_path: Path) -> None:
+    """Compile successfully when the executable's parent directories are absent."""
+    source = tmp_path / "program.cpp"
+    source.write_text("#include <iostream>\nint main() { std::cout << 7; }\n")
+    output_directory = tmp_path / "not-created" / "nested"
+    executable = output_directory / "program.exe"
+
+    assert not output_directory.exists()
+    compiled, message = compile_cpp(source, executable)
+
+    assert compiled, message
+    assert output_directory.is_dir()
+    status, output = run_exe(executable, "")
+    assert status == "ok"
+    assert output == "7"
 
 
 def test_compile_cpp_includes_optional_extra_flags(
