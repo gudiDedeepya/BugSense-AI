@@ -633,23 +633,38 @@ def run_pipeline(
         try:
             if Path(problem).name != problem or problem in {".", ".."}:
                 raise ValueError(f"invalid problem name: {problem}")
-            generator_path = base_dir / "data" / "generators" / f"{problem}.py"
-            if not generator_path.is_file():
-                print(
-                    f"Warning: skipping {problem}: generator not found at "
-                    f"{generator_path}."
+            tests_path = base_dir / "data" / "tests" / f"{problem}.json"
+            if tests_path.is_file():
+                accepted_solutions = _ordered_solutions(
+                    base_dir / "data" / "correct" / problem
                 )
-                continue
+                excluded_solutions = []
+                if not accepted_solutions:
+                    print(
+                        f"Warning: skipping {problem}: tests exist but no "
+                        "correct solutions were found."
+                    )
+                    continue
+            else:
+                generator_path = (
+                    base_dir / "data" / "generators" / f"{problem}.py"
+                )
+                if not generator_path.is_file():
+                    print(
+                        f"Warning: skipping {problem}: generator not found at "
+                        f"{generator_path}."
+                    )
+                    continue
 
-            generate = load_generator(generator_path)
-            accepted_solutions, excluded_solutions = check_reference(
-                problem,
-                base_dir,
-                generate,
-                trials=50,
-                keep_disagreeing=keep_disagreeing,
-                timings=timings,
-            )
+                generate = load_generator(generator_path)
+                accepted_solutions, excluded_solutions = check_reference(
+                    problem,
+                    base_dir,
+                    generate,
+                    trials=50,
+                    keep_disagreeing=keep_disagreeing,
+                    timings=timings,
+                )
             result.excluded_solutions = [
                 solution.name for solution in excluded_solutions
             ]

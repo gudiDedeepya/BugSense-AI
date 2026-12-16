@@ -90,7 +90,7 @@ def compile_cpp(
     command.extend([str(source), "-o", str(out)])
     result = subprocess.run(
         command,
-        capture_output=True, text=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     return result.returncode == 0, result.stderr
 
@@ -148,7 +148,7 @@ def run_exe(exe: Path, input_text: str, timeout: float = 2.0) -> tuple[str, str]
         r = retry_io(
             lambda: subprocess.run(
                 [str(exe)], input=input_text, capture_output=True,
-                text=True, timeout=timeout,
+                text=True, encoding="utf-8", errors="replace", timeout=timeout,
             )
         )
     except subprocess.TimeoutExpired:

@@ -40,6 +40,24 @@ _ABNORMAL_STATUSES = {"runtime_error", "timeout"}
 _COMPLETES_NORMALLY_REASON = "completes normally on some runs"
 
 
+def _load_test_cases(path: Path) -> list[dict[str, str]]:
+    """Load input/expected-output pairs saved for deterministic test mode."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, list):
+        raise ValueError(f"tests file must contain a JSON list: {path}")
+    test_cases = []
+    for test in payload[:30]:
+        if not isinstance(test, dict):
+            continue
+        input_text = test.get("input")
+        expected = test.get("output", test.get("expected_output"))
+        if isinstance(input_text, str) and isinstance(expected, str):
+            test_cases.append({"input": input_text, "output": expected})
+    if not test_cases:
+        raise ValueError(f"tests file contains no usable tests: {path}")
+    return test_cases
+
+
 def is_ambiguous(record: dict[str, Any]) -> bool:
     """Return whether an edit may belong to multiple bug categories.
 
@@ -98,6 +116,8 @@ def _compile_o0_timed(
         ],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     return result.returncode == 0, result.stderr, time.perf_counter() - started
 
@@ -465,11 +485,33 @@ def validate_problem(
         timeout = 5.0 if extra_flags and os.name == "nt" else 2.0
     build_flags = " ".join(["-O2", "-std=c++17", *extra_flags])
 
-    random.seed(seed)
     project_root = data_dir.resolve().parent
     problem_dir = data_dir / "mutants" / problem_name
     metadata_path = problem_dir / "meta.jsonl"
-    generator = load_generator(data_dir / "generators" / f"{problem_name}.py")
+    tests_path = data_dir / "tests" / f"{problem_name}.json"
+    tests_mode = tests_path.is_file()
+    if tests_mode:
+        test_cases = _load_test_cases(tests_path)
+        n_total = len(test_cases)
+        inputs = [test["input"] for test in test_cases]
+        effective_stage_a = min(10, n_total)
+        _accumulate_timing(timings, "input_generation_seconds", 0.0)
+    else:
+        random.seed(seed)
+        generator = load_generator(data_dir / "generators" / f"{problem_name}.py")
+        n_total = trials
+        effective_stage_a = min(stage_a, n_total)
+        inputs = []
+        input_generation_seconds = 0.0
+        for _ in range(n_total):
+            started = time.perf_counter()
+            try:
+                inputs.append(generator())
+            finally:
+                input_generation_seconds += time.perf_counter() - started
+        _accumulate_timing(
+            timings, "input_generation_seconds", input_generation_seconds
+        )
     records = [
         json.loads(line)
         for line in metadata_path.read_text(encoding="utf-8").splitlines()
@@ -481,20 +523,6 @@ def validate_problem(
             Path(str(record["file"])).name,
             str(record["file"]),
         )
-    )
-
-    n_total = trials
-    effective_stage_a = min(stage_a, n_total)
-    inputs: list[str] = []
-    input_generation_seconds = 0.0
-    for _ in range(n_total):
-        started = time.perf_counter()
-        try:
-            inputs.append(generator())
-        finally:
-            input_generation_seconds += time.perf_counter() - started
-    _accumulate_timing(
-        timings, "input_generation_seconds", input_generation_seconds
     )
 
     temp_root = project_root / "tmp"
@@ -569,33 +597,46 @@ def validate_problem(
                         f"reference failed to compile ({source}):\n{message}"
                     )
 
-            reference_futures = {
-                executor.submit(
-                    _run_reference,
-                    parent_sources[parent_key],
-                    parent_executables[parent_key],
-                    inputs,
-                    timeout,
-                ): parent_key
-                for parent_key in parent_sources
-            }
-            reference_outputs: dict[str, list[tuple[str, str]]] = {}
-            reference_errors: list[str] = []
-            for future in as_completed(reference_futures):
-                parent_key = reference_futures[future]
-                outputs, seconds, launches, error = future.result()
-                _accumulate_timing(
-                    timings, "run_seconds", seconds, "program_launches", launches
-                )
-                if timings is not None:
-                    timings["reference_launches"] = (
-                        int(timings.get("reference_launches", 0)) + launches
+            if tests_mode:
+                expected_outputs = [
+                    ("ok", test["output"]) for test in test_cases
+                ]
+                reference_outputs = {
+                    parent_key: expected_outputs
+                    for parent_key in parent_sources
+                }
+            else:
+                reference_futures = {
+                    executor.submit(
+                        _run_reference,
+                        parent_sources[parent_key],
+                        parent_executables[parent_key],
+                        inputs,
+                        timeout,
+                    ): parent_key
+                    for parent_key in parent_sources
+                }
+                reference_outputs: dict[str, list[tuple[str, str]]] = {}
+                reference_errors: list[str] = []
+                for future in as_completed(reference_futures):
+                    parent_key = reference_futures[future]
+                    outputs, seconds, launches, error = future.result()
+                    _accumulate_timing(
+                        timings,
+                        "run_seconds",
+                        seconds,
+                        "program_launches",
+                        launches,
                     )
-                reference_outputs[parent_key] = outputs
-                if error is not None:
-                    reference_errors.append(error)
-            if reference_errors:
-                raise RuntimeError(sorted(reference_errors)[0])
+                    if timings is not None:
+                        timings["reference_launches"] = (
+                            int(timings.get("reference_launches", 0)) + launches
+                        )
+                    reference_outputs[parent_key] = outputs
+                    if error is not None:
+                        reference_errors.append(error)
+                if reference_errors:
+                    raise RuntimeError(sorted(reference_errors)[0])
 
             validated_by_index: dict[int, dict[str, Any]] = {}
             failure_details_by_index: dict[int, list[dict[str, Any]]] = {}
@@ -774,15 +815,21 @@ def _recheck_record_stability(
     if n_total < 1:
         raise ValueError(f"invalid n_total for {record.get('file')}: {n_total}")
 
-    generator = load_generator(
-        data_dir / "generators" / f"{problem_name}.py"
-    )
-    random_state = random.getstate()
-    try:
-        random.seed(seed)
-        inputs = [generator() for _ in range(n_total)]
-    finally:
-        random.setstate(random_state)
+    tests_path = data_dir / "tests" / f"{problem_name}.json"
+    tests_mode = tests_path.is_file()
+    if tests_mode:
+        test_cases = _load_test_cases(tests_path)
+        inputs = [test["input"] for test in test_cases]
+    else:
+        generator = load_generator(
+            data_dir / "generators" / f"{problem_name}.py"
+        )
+        random_state = random.getstate()
+        try:
+            random.seed(seed)
+            inputs = [generator() for _ in range(n_total)]
+        finally:
+            random.setstate(random_state)
 
     first_fail_trial = record.get("first_fail_trial")
     if first_fail_trial is None:
@@ -830,13 +877,17 @@ def _recheck_record_stability(
                 f"mutant failed to compile for recheck: {mutant_message}"
             )
 
-        reference_status, expected = run_exe(
-            parent_executable, inputs[0], timeout=timeout
-        )
-        if reference_status != "ok":
-            raise RuntimeError(
-                f"reference returned {reference_status} on recheck input"
+        if tests_mode:
+            reference_status = "ok"
+            expected = test_cases[first_fail_trial]["output"]
+        else:
+            reference_status, expected = run_exe(
+                parent_executable, inputs[0], timeout=timeout
             )
+            if reference_status != "ok":
+                raise RuntimeError(
+                    f"reference returned {reference_status} on recheck input"
+                )
         status, actual = run_exe(
             mutant_executable, inputs[0], timeout=timeout
         )
