@@ -313,6 +313,15 @@ def prepare_real_rows(real_test_path: Path = REAL_TEST_PATH) -> list[dict[str, A
     return rows
 
 
+def real_target_subset_indices(real_rows: Sequence[dict[str, Any]]) -> list[int]:
+    """Return real-row indices with 1-3 targets from the normalized source diff."""
+    return [
+        index
+        for index, row in enumerate(real_rows)
+        if 1 <= len(row["normalized_targets"]) <= 3
+    ]
+
+
 def heuristic_rankings(rows: Sequence[dict[str, Any]]) -> dict[str, list[list[int]]]:
     """Run all four no-training baselines and map predictions to original lines."""
     random_normalized = random_line_rankings(
@@ -355,7 +364,7 @@ def evaluate_baselines(
         ("synthetic_test", [row for row in synthetic_rows if row["split"] == "test"]),
         (
             "real_1_to_3_targets",
-            [row for row in real_rows if 1 <= len(row["targets"]) <= 3],
+            [real_rows[index] for index in real_target_subset_indices(real_rows)],
         ),
         (
             "real_all_with_targets",

@@ -9,6 +9,7 @@ data/external/bugnet/
 data/real_test/real_test_v1.csv
 data/external/prg_bench/
 results/runs/*/checkpoint*
+results/runs/localizer_len*_seed*/checkpoint*
 data/correct/cc_*
 data/tests/cc_*
 *_log.txt

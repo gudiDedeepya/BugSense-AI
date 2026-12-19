@@ -2,10 +2,13 @@
 
 from src.localization import (
     extract_real_changed_lines,
+    evaluate_baselines,
     localization_metrics,
     map_targets_to_normalized,
     normalize_real_pair,
+    real_target_subset_indices,
 )
+from tools.localization_diagnostic import classify_line_type
 from src.preprocess import normalize_code
 from src.train_localizer import map_offsets_to_lines
 
@@ -76,6 +79,53 @@ def test_normalized_real_diff_ignores_comment_and_blank_line_only_changes() -> N
 
     assert normalized_fail == normalized_pass
     assert extract_real_changed_lines(normalized_fail, normalized_pass) == []
+
+
+def test_trainer_and_baselines_share_normalized_real_target_subset() -> None:
+    rows = [
+        {
+            "id": "a", "normalized_targets": [2], "n_changed_lines": 12,
+            "split": "real", "line_count": 3, "line_map": [1, 2, 3],
+            "normalized_code": "int a = 0;\na++;\nreturn a;\n",
+            "targets": [2], "tolerance": 0,
+        },
+        {
+            "id": "b", "normalized_targets": [1, 3, 5], "n_changed_lines": 0,
+            "split": "real", "line_count": 5, "line_map": [1, 2, 3, 4, 5],
+            "normalized_code": "int a = 0;\na++;\na++;\na++;\nreturn a;\n",
+            "targets": [1, 3, 5], "tolerance": 0,
+        },
+        {
+            "id": "c", "normalized_targets": [1, 2, 3, 4], "n_changed_lines": 1,
+            "split": "real", "line_count": 4, "line_map": [1, 2, 3, 4],
+            "normalized_code": "int a = 0;\na++;\na++;\nreturn a;\n",
+            "targets": [1, 2, 3, 4], "tolerance": 0,
+        },
+        {
+            "id": "d", "normalized_targets": [], "n_changed_lines": 2,
+            "split": "real", "line_count": 1, "line_map": [1],
+            "normalized_code": "return 0;\n", "targets": [], "tolerance": 0,
+        },
+    ]
+
+    selected_indices = real_target_subset_indices(rows)
+    baseline_metrics = evaluate_baselines([], rows)["real_1_to_3_targets"]
+
+    assert selected_indices == [0, 1]
+    assert baseline_metrics["random_line"]["rows"] == len(selected_indices)
+
+
+def test_localization_line_type_classifier() -> None:
+    assert classify_line_type("int values[capacity];") == "array declaration"
+    assert classify_line_type("unionfind groups[200001];") == "array declaration"
+    assert classify_line_type("long long n, values[1000];") == "array declaration"
+    assert classify_line_type("for (int i = 0; i < n; ++i) values[i]++;") == "loop header"
+    assert classify_line_type("return values[index];") == "subscript expression"
+    assert classify_line_type("#define LIMIT 100") == "#define or constant"
+    assert classify_line_type("const int limit = 10;") == "#define or constant"
+    assert classify_line_type("for (int i = 0; i < n; ++i)") == "loop header"
+    assert classify_line_type("total += values[index];") == "subscript expression"
+    assert classify_line_type("return total;") == "other"
 
 
 def test_top_k_and_bootstrap_metrics_on_toy_rankings() -> None:

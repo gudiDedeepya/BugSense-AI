@@ -22,6 +22,7 @@ from src.localization import (
     localization_metrics,
     map_targets_to_normalized,
     prepare_real_rows,
+    real_target_subset_indices,
 )
 from src.preprocess import normalize_code
 
@@ -488,10 +489,7 @@ def run_training(args: argparse.Namespace) -> Path:
     real_predictions = _predict(model, real_examples, args.batch_size, device)
 
     real_all_metrics = _score_examples(real_examples, real_predictions)
-    real_small_indices = [
-        index for index, row in enumerate(real_rows)
-        if row["n_changed_lines"] <= 3
-    ]
+    real_small_indices = real_target_subset_indices(real_rows)
     real_small_metrics = _score_examples(
         [real_examples[index] for index in real_small_indices],
         [real_predictions[index] for index in real_small_indices],
